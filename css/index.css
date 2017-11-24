@@ -1,0 +1,26 @@
+body {
+    margin: 0 auto;
+    background-color: #2e3336;
+    color: #a7a7a7;
+    text-align: center;
+}
+
+html, body {
+    height: 100%;
+}
+
+.icons {
+  position: absolute;
+  top: 40%;
+  left: 15%;
+  width: 75%;
+  text-align: center;
+}
+
+h1 {
+  font-family: Roboto,sans-serif;
+  font-style: normal;
+  font-weight: 100;
+  color: inherit;
+  text-rendering: optimizeLegibility;
+}
