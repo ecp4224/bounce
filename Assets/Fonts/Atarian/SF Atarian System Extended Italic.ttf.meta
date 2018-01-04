@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 989d52350e2eb4bb6b5613e0d425bc6f
+timeCreated: 1514087585
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: SF Atarian System Extended
+  fontNames:
+  - SF Atarian System Extended
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 9374f7a425d1b4ecda663c6329a18261, type: 3}
+  - {fileID: 12800000, guid: 8685ca77754954c46830c49c5eb8b313, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
