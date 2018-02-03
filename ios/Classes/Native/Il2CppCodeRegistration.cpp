@@ -13,7 +13,7 @@
 #include <limits>
 #include <assert.h>
 
-#include "class-internals.h"
+#include "il2cpp-class-internals.h"
 #include "codegen/il2cpp-codegen.h"
 
 
@@ -24,7 +24,9 @@
 
 
 
+
 extern const Il2CppMethodPointer g_MethodPointers[];
+extern const Il2CppMethodPointer g_ReversePInvokeWrapperPointers[];
 extern const Il2CppMethodPointer g_Il2CppGenericMethodPointers[];
 extern const InvokerMethod g_Il2CppInvokerPointers[];
 extern const CustomAttributesCacheGenerator g_AttributeGenerators[];
@@ -32,19 +34,19 @@ extern const Il2CppMethodPointer g_UnresolvedVirtualMethodPointers[];
 extern Il2CppInteropData g_Il2CppInteropData[];
 extern const Il2CppCodeRegistration g_CodeRegistration = 
 {
-	11202,
+	14800,
 	g_MethodPointers,
-	0,
-	NULL,
-	4341,
+	28,
+	g_ReversePInvokeWrapperPointers,
+	6383,
 	g_Il2CppGenericMethodPointers,
-	1738,
+	1989,
 	g_Il2CppInvokerPointers,
-	2746,
+	4051,
 	g_AttributeGenerators,
-	244,
+	293,
 	g_UnresolvedVirtualMethodPointers,
-	98,
+	142,
 	g_Il2CppInteropData,
 };
 extern const Il2CppMetadataRegistration g_MetadataRegistration;

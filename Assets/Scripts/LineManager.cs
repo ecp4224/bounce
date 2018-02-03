@@ -5,12 +5,19 @@ using UnityEngine;
 public class LineManager : MonoBehaviour {
 
 	public GameObject linePrefab;
-	//public GameObject hoveringLinePrefab;
+	public GameObject hoveringLinePrefab;
 
 	Line activeLine;
-	//Line hoveringLine;
+	Line hoveringLine;
 
-	Vector2 mousePos;
+	GameObject hoverLine;
+
+	Vector2 drawPos;
+	public static LineManager instance;
+
+	void Awake(){
+		instance = this;
+	}
 
 	void Update(){
 
@@ -19,37 +26,129 @@ public class LineManager : MonoBehaviour {
 			
 			GameObject line = Instantiate (linePrefab);
 			activeLine = line.GetComponent<Line> ();
+
+			hoverLine = Instantiate (hoveringLinePrefab);
+			hoveringLine = hoverLine.GetComponent<Line> ();
+
+			drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+			activeLine.UpdateLine (drawPos);
 		
 		}
 
 		if (Input.GetMouseButtonUp (0)) {
+
+			if(activeLine!=null){
+			drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+			activeLine.UpdateLine (drawPos);
+			}
+
+			Destroy(hoverLine);
+			GameSystem.instance.assets.linesDrawn++;
+
+			activeLine = null;
+			hoveringLine = null;
+		}
+
+
+		if (hoveringLine != null) {
+			
+			drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+			hoveringLine.UpdateLine (drawPos);
+
+		}
+		if (Input.GetMouseButton(0) && hoveringLine==null){
 			activeLine = null;
 		}
 
-
-		if (activeLine != null) {
-			mousePos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
-			activeLine.UpdateLine (mousePos);
-
-		}
 		#endif
 		  
 		#if UNITY_IOS
-		if (Input.touchCount > 0 && Input.GetTouch (0).phase == TouchPhase.Moved) {
-		
-			GameObject line = Instantiate (linePrefab);
-			activeLine = line.GetComponent<Line> ();
 
+		//start new touch code
+
+		if(Input.touchCount>0){
+			if(Input.GetTouch(0).phase == TouchPhase.Began){
+				
+				GameObject line = Instantiate (linePrefab);
+				activeLine = line.GetComponent<Line> ();
+
+				hoverLine = Instantiate (hoveringLinePrefab);
+				hoveringLine = hoverLine.GetComponent<Line> ();
+
+				drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+				activeLine.UpdateLine (drawPos);
+
+			}
 		}
 
-		if (Input.GetTouch (0).phase == TouchPhase.Ended) {
+		if(Input.touchCount<1){
+			if(activeLine!=null){
+				drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+				activeLine.UpdateLine (drawPos);
+				GameSystem.instance.assets.linesDrawn++;
 
+				Destroy(hoverLine);
+
+				activeLine = null;
+				hoveringLine = null;
+			}
+		}
+
+		if (hoveringLine != null) {
+			drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+			hoveringLine.UpdateLine (drawPos);
+		}
+
+		if (Input.touchCount>0 && hoveringLine==null){
 			activeLine = null;
 		}
 
-		if (activeLine != null) {
-			mousePos = Input.GetTouch (0).position;
+		//Debug.Log("Is Touching: ");
+
+		#endif
+
+		#if UNITY_ANDROID
+
+		if(Input.touchCount>0){
+		if(Input.GetTouch(0).phase == TouchPhase.Began){
+
+		GameObject line = Instantiate (linePrefab);
+		activeLine = line.GetComponent<Line> ();
+
+		hoverLine = Instantiate (hoveringLinePrefab);
+		hoveringLine = hoverLine.GetComponent<Line> ();
+
+		drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+		activeLine.UpdateLine (drawPos);
+
 		}
+		}
+
+		if(Input.touchCount<1){
+		if(activeLine!=null){
+		drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+		activeLine.UpdateLine (drawPos);
+		GameSystem.instance.assets.linesDrawn++;
+
+		Destroy(hoverLine);
+
+		activeLine = null;
+		hoveringLine = null;
+		}
+		}
+
+		if (hoveringLine != null) {
+		drawPos = Camera.main.ScreenToWorldPoint (Input.mousePosition);
+		hoveringLine.UpdateLine (drawPos);
+		}
+
+		if (Input.touchCount>0 && hoveringLine==null){
+		activeLine = null;
+		}
+
+		//ßDebug.Log("Is Touching: ");
+
+
 		#endif
 	}
 }

@@ -1,6 +1,5 @@
-#import <XCTest/XCTest.h>
-
 #import "Preprocessor.h"
+#import <XCTest/XCTest.h>
 #import "UnityAppController+Rendering.h"
 
 @interface UnityTest : XCTestCase

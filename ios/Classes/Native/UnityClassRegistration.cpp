@@ -1,5 +1,5 @@
 template <typename T> void RegisterClass();
-template <typename T> void RegisterStrippedTypeInfo(int, const char*, const char*);
+template <typename T> void RegisterStrippedType(int, const char*, const char*);
 
 void InvokeRegisterStaticallyLinkedModuleClasses()
 {
@@ -38,8 +38,8 @@ void RegisterStaticallyLinkedModulesGranular()
 	void RegisterModule_IMGUI();
 	RegisterModule_IMGUI();
 
-	void RegisterModule_GameCenter();
-	RegisterModule_GameCenter();
+	void RegisterModule_ImageConversion();
+	RegisterModule_ImageConversion();
 
 	void RegisterModule_JSONSerialize();
 	RegisterModule_JSONSerialize();
@@ -47,8 +47,23 @@ void RegisterStaticallyLinkedModulesGranular()
 	void RegisterModule_UnityWebRequest();
 	RegisterModule_UnityWebRequest();
 
-	void RegisterModule_ImageConversion();
-	RegisterModule_ImageConversion();
+	void RegisterModule_Physics();
+	RegisterModule_Physics();
+
+	void RegisterModule_GameCenter();
+	RegisterModule_GameCenter();
+
+	void RegisterModule_VR();
+	RegisterModule_VR();
+
+	void RegisterModule_Input();
+	RegisterModule_Input();
+
+	void RegisterModule_Core();
+	RegisterModule_Core();
+
+	void RegisterModule_SharedInternals();
+	RegisterModule_SharedInternals();
 
 }
 
@@ -59,7 +74,7 @@ class Animation;
 class Animator; template <> void RegisterClass<Animator>();
 class AudioBehaviour; template <> void RegisterClass<AudioBehaviour>();
 class AudioListener; template <> void RegisterClass<AudioListener>();
-class AudioSource; 
+class AudioSource; template <> void RegisterClass<AudioSource>();
 class AudioFilter; 
 class AudioChorusFilter; 
 class AudioDistortionFilter; 
@@ -79,6 +94,7 @@ class CircleCollider2D; template <> void RegisterClass<CircleCollider2D>();
 class CompositeCollider2D; 
 class EdgeCollider2D; template <> void RegisterClass<EdgeCollider2D>();
 class PolygonCollider2D; 
+class TilemapCollider2D; 
 class ConstantForce; 
 class Effector2D; 
 class AreaEffector2D; 
@@ -87,10 +103,13 @@ class PlatformEffector2D;
 class PointEffector2D; 
 class SurfaceEffector2D; 
 class FlareLayer; template <> void RegisterClass<FlareLayer>();
-class GUIElement; 
+class GUIElement; template <> void RegisterClass<GUIElement>();
 namespace TextRenderingPrivate { class GUIText; } 
 class GUITexture; 
 class GUILayer; template <> void RegisterClass<GUILayer>();
+class GridLayout; 
+class Grid; 
+class Tilemap; 
 class Halo; 
 class HaloLayer; 
 class Joint2D; 
@@ -111,7 +130,7 @@ class LightProbeProxyVolume;
 class MonoBehaviour; template <> void RegisterClass<MonoBehaviour>();
 class NavMeshAgent; 
 class NavMeshObstacle; 
-class NetworkView; template <> void RegisterClass<NetworkView>();
+class NetworkView; 
 class OffMeshLink; 
 class PhysicsUpdateBehaviour2D; 
 class ConstantForce2D; 
@@ -156,6 +175,7 @@ class ParticleSystemRenderer;
 class SkinnedMeshRenderer; 
 class SpriteMask; 
 class SpriteRenderer; template <> void RegisterClass<SpriteRenderer>();
+class TilemapRenderer; 
 class TrailRenderer; template <> void RegisterClass<TrailRenderer>();
 class Rigidbody; 
 class Rigidbody2D; template <> void RegisterClass<Rigidbody2D>();
@@ -170,7 +190,6 @@ class NamedObject; template <> void RegisterClass<NamedObject>();
 class AssetBundle; 
 class AssetBundleManifest; 
 class ScriptedImporter; 
-class StyleSheetImporter; 
 class AudioMixer; 
 class AudioMixerController; 
 class AudioMixerGroup; 
@@ -241,7 +260,7 @@ class NavMeshProjectSettings;
 class NetworkManager; template <> void RegisterClass<NetworkManager>();
 class PerformanceReportingManager; template <> void RegisterClass<PerformanceReportingManager>();
 class Physics2DSettings; template <> void RegisterClass<Physics2DSettings>();
-class PhysicsManager; 
+class PhysicsManager; template <> void RegisterClass<PhysicsManager>();
 class PlayerSettings; template <> void RegisterClass<PlayerSettings>();
 class QualitySettings; template <> void RegisterClass<QualitySettings>();
 class ResourceManager; template <> void RegisterClass<ResourceManager>();
@@ -256,13 +275,13 @@ class LightmapSettings; template <> void RegisterClass<LightmapSettings>();
 class NavMeshSettings; 
 class OcclusionCullingSettings; 
 class RenderSettings; template <> void RegisterClass<RenderSettings>();
-class NScreenBridge; 
+class RenderPassAttachment; 
 
 void RegisterAllClasses()
 {
 void RegisterBuiltinTypes();
 RegisterBuiltinTypes();
-	//Total: 76 non stripped classes
+	//Total: 78 non stripped classes
 	//0. Behaviour
 	RegisterClass<Behaviour>();
 	//1. Unity::Component
@@ -275,145 +294,149 @@ RegisterBuiltinTypes();
 	RegisterClass<GameObject>();
 	//5. Renderer
 	RegisterClass<Renderer>();
-	//6. LineRenderer
+	//6. TrailRenderer
+	RegisterClass<TrailRenderer>();
+	//7. LineRenderer
 	RegisterClass<LineRenderer>();
-	//7. GUILayer
+	//8. GUIElement
+	RegisterClass<GUIElement>();
+	//9. GUILayer
 	RegisterClass<GUILayer>();
-	//8. Mesh
-	RegisterClass<Mesh>();
-	//9. NamedObject
-	RegisterClass<NamedObject>();
 	//10. MonoBehaviour
 	RegisterClass<MonoBehaviour>();
-	//11. NetworkView
-	RegisterClass<NetworkView>();
-	//12. Shader
+	//11. Shader
 	RegisterClass<Shader>();
+	//12. NamedObject
+	RegisterClass<NamedObject>();
 	//13. Material
 	RegisterClass<Material>();
 	//14. Sprite
 	RegisterClass<Sprite>();
-	//15. Texture
-	RegisterClass<Texture>();
-	//16. Texture2D
-	RegisterClass<Texture2D>();
-	//17. RenderTexture
-	RegisterClass<RenderTexture>();
-	//18. Transform
-	RegisterClass<Transform>();
-	//19. UI::RectTransform
-	RegisterClass<UI::RectTransform>();
-	//20. Rigidbody2D
-	RegisterClass<Rigidbody2D>();
-	//21. EdgeCollider2D
-	RegisterClass<EdgeCollider2D>();
-	//22. Collider2D
-	RegisterClass<Collider2D>();
-	//23. AudioClip
-	RegisterClass<AudioClip>();
-	//24. SampleClip
-	RegisterClass<SampleClip>();
-	//25. Animator
-	RegisterClass<Animator>();
-	//26. TextRendering::Font
-	RegisterClass<TextRendering::Font>();
-	//27. UI::Canvas
-	RegisterClass<UI::Canvas>();
-	//28. UI::CanvasGroup
-	RegisterClass<UI::CanvasGroup>();
-	//29. UI::CanvasRenderer
-	RegisterClass<UI::CanvasRenderer>();
-	//30. PreloadData
-	RegisterClass<PreloadData>();
-	//31. Cubemap
-	RegisterClass<Cubemap>();
-	//32. Texture3D
-	RegisterClass<Texture3D>();
-	//33. Texture2DArray
-	RegisterClass<Texture2DArray>();
-	//34. MeshFilter
-	RegisterClass<MeshFilter>();
-	//35. MeshRenderer
-	RegisterClass<MeshRenderer>();
-	//36. LowerResBlitTexture
-	RegisterClass<LowerResBlitTexture>();
-	//37. MonoScript
-	RegisterClass<MonoScript>();
-	//38. TextAsset
+	//15. TextAsset
 	RegisterClass<TextAsset>();
-	//39. NetworkManager
-	RegisterClass<NetworkManager>();
-	//40. GlobalGameManager
-	RegisterClass<GlobalGameManager>();
-	//41. GameManager
-	RegisterClass<GameManager>();
-	//42. AudioManager
-	RegisterClass<AudioManager>();
-	//43. PlayerSettings
-	RegisterClass<PlayerSettings>();
-	//44. BuildSettings
-	RegisterClass<BuildSettings>();
-	//45. InputManager
-	RegisterClass<InputManager>();
-	//46. RuntimeInitializeOnLoadManager
-	RegisterClass<RuntimeInitializeOnLoadManager>();
-	//47. TimeManager
-	RegisterClass<TimeManager>();
-	//48. TagManager
-	RegisterClass<TagManager>();
-	//49. GraphicsSettings
-	RegisterClass<GraphicsSettings>();
-	//50. CloudWebServicesManager
-	RegisterClass<CloudWebServicesManager>();
-	//51. DelayedCallManager
-	RegisterClass<DelayedCallManager>();
-	//52. QualitySettings
-	RegisterClass<QualitySettings>();
-	//53. ResourceManager
-	RegisterClass<ResourceManager>();
-	//54. MonoManager
-	RegisterClass<MonoManager>();
-	//55. MasterServerInterface
-	RegisterClass<MasterServerInterface>();
-	//56. PerformanceReportingManager
-	RegisterClass<PerformanceReportingManager>();
-	//57. Physics2DSettings
-	RegisterClass<Physics2DSettings>();
-	//58. ScriptMapper
-	RegisterClass<ScriptMapper>();
-	//59. UnityAnalyticsManager
-	RegisterClass<UnityAnalyticsManager>();
-	//60. UnityConnectSettings
-	RegisterClass<UnityConnectSettings>();
-	//61. RenderSettings
-	RegisterClass<RenderSettings>();
-	//62. LevelGameManager
-	RegisterClass<LevelGameManager>();
-	//63. SpriteRenderer
-	RegisterClass<SpriteRenderer>();
-	//64. PhysicsMaterial2D
-	RegisterClass<PhysicsMaterial2D>();
-	//65. TrailRenderer
-	RegisterClass<TrailRenderer>();
-	//66. BoxCollider2D
-	RegisterClass<BoxCollider2D>();
-	//67. LightmapSettings
-	RegisterClass<LightmapSettings>();
-	//68. AudioBehaviour
-	RegisterClass<AudioBehaviour>();
-	//69. AudioListener
+	//16. Texture
+	RegisterClass<Texture>();
+	//17. Texture2D
+	RegisterClass<Texture2D>();
+	//18. RenderTexture
+	RegisterClass<RenderTexture>();
+	//19. Transform
+	RegisterClass<Transform>();
+	//20. UI::RectTransform
+	RegisterClass<UI::RectTransform>();
+	//21. MeshFilter
+	RegisterClass<MeshFilter>();
+	//22. Mesh
+	RegisterClass<Mesh>();
+	//23. TextRendering::Font
+	RegisterClass<TextRendering::Font>();
+	//24. Animator
+	RegisterClass<Animator>();
+	//25. UI::Canvas
+	RegisterClass<UI::Canvas>();
+	//26. UI::CanvasGroup
+	RegisterClass<UI::CanvasGroup>();
+	//27. UI::CanvasRenderer
+	RegisterClass<UI::CanvasRenderer>();
+	//28. AudioClip
+	RegisterClass<AudioClip>();
+	//29. SampleClip
+	RegisterClass<SampleClip>();
+	//30. AudioListener
 	RegisterClass<AudioListener>();
-	//70. FlareLayer
+	//31. AudioBehaviour
+	RegisterClass<AudioBehaviour>();
+	//32. AudioSource
+	RegisterClass<AudioSource>();
+	//33. Rigidbody2D
+	RegisterClass<Rigidbody2D>();
+	//34. EdgeCollider2D
+	RegisterClass<EdgeCollider2D>();
+	//35. Collider2D
+	RegisterClass<Collider2D>();
+	//36. MeshRenderer
+	RegisterClass<MeshRenderer>();
+	//37. SpriteRenderer
+	RegisterClass<SpriteRenderer>();
+	//38. PreloadData
+	RegisterClass<PreloadData>();
+	//39. Cubemap
+	RegisterClass<Cubemap>();
+	//40. Texture3D
+	RegisterClass<Texture3D>();
+	//41. Texture2DArray
+	RegisterClass<Texture2DArray>();
+	//42. LowerResBlitTexture
+	RegisterClass<LowerResBlitTexture>();
+	//43. BuildSettings
+	RegisterClass<BuildSettings>();
+	//44. GlobalGameManager
+	RegisterClass<GlobalGameManager>();
+	//45. GameManager
+	RegisterClass<GameManager>();
+	//46. DelayedCallManager
+	RegisterClass<DelayedCallManager>();
+	//47. GraphicsSettings
+	RegisterClass<GraphicsSettings>();
+	//48. InputManager
+	RegisterClass<InputManager>();
+	//49. PlayerSettings
+	RegisterClass<PlayerSettings>();
+	//50. ResourceManager
+	RegisterClass<ResourceManager>();
+	//51. RuntimeInitializeOnLoadManager
+	RegisterClass<RuntimeInitializeOnLoadManager>();
+	//52. ScriptMapper
+	RegisterClass<ScriptMapper>();
+	//53. TagManager
+	RegisterClass<TagManager>();
+	//54. TimeManager
+	RegisterClass<TimeManager>();
+	//55. QualitySettings
+	RegisterClass<QualitySettings>();
+	//56. MonoManager
+	RegisterClass<MonoManager>();
+	//57. MasterServerInterface
+	RegisterClass<MasterServerInterface>();
+	//58. NetworkManager
+	RegisterClass<NetworkManager>();
+	//59. MonoScript
+	RegisterClass<MonoScript>();
+	//60. PhysicsManager
+	RegisterClass<PhysicsManager>();
+	//61. UnityAnalyticsManager
+	RegisterClass<UnityAnalyticsManager>();
+	//62. PerformanceReportingManager
+	RegisterClass<PerformanceReportingManager>();
+	//63. UnityConnectSettings
+	RegisterClass<UnityConnectSettings>();
+	//64. CloudWebServicesManager
+	RegisterClass<CloudWebServicesManager>();
+	//65. AudioManager
+	RegisterClass<AudioManager>();
+	//66. Physics2DSettings
+	RegisterClass<Physics2DSettings>();
+	//67. RuntimeAnimatorController
+	RegisterClass<RuntimeAnimatorController>();
+	//68. AnimatorController
+	RegisterClass<AnimatorController>();
+	//69. FlareLayer
 	RegisterClass<FlareLayer>();
-	//71. CircleCollider2D
-	RegisterClass<CircleCollider2D>();
-	//72. Motion
-	RegisterClass<Motion>();
+	//70. RenderSettings
+	RegisterClass<RenderSettings>();
+	//71. LevelGameManager
+	RegisterClass<LevelGameManager>();
+	//72. LightmapSettings
+	RegisterClass<LightmapSettings>();
 	//73. AnimationClip
 	RegisterClass<AnimationClip>();
-	//74. AnimatorController
-	RegisterClass<AnimatorController>();
-	//75. RuntimeAnimatorController
-	RegisterClass<RuntimeAnimatorController>();
+	//74. Motion
+	RegisterClass<Motion>();
+	//75. PhysicsMaterial2D
+	RegisterClass<PhysicsMaterial2D>();
+	//76. CircleCollider2D
+	RegisterClass<CircleCollider2D>();
+	//77. BoxCollider2D
+	RegisterClass<BoxCollider2D>();
 
 }

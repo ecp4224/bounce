@@ -13,8 +13,9 @@
 #include <limits>
 #include <assert.h>
 
-#include "class-internals.h"
+#include "il2cpp-class-internals.h"
 #include "codegen/il2cpp-codegen.h"
+
 
 
 
@@ -34,20 +35,20 @@ extern const Il2CppTypeDefinitionSizes* g_Il2CppTypeDefinitionSizesTable[];
 extern void** const g_MetadataUsages[];
 extern const Il2CppMetadataRegistration g_MetadataRegistration = 
 {
-	2037,
+	3932,
 	s_Il2CppGenericTypes,
-	567,
+	1085,
 	g_Il2CppGenericInstTable,
-	4743,
+	7287,
 	s_Il2CppGenericMethodFunctions,
-	7658,
+	11761,
 	g_Il2CppTypeTable,
-	5047,
+	7713,
 	g_Il2CppMethodSpecTable,
-	1766,
+	2485,
 	g_FieldOffsetTable,
-	1766,
+	2485,
 	g_Il2CppTypeDefinitionSizesTable,
-	6896,
+	9464,
 	g_MetadataUsages,
 };

@@ -6,29 +6,102 @@ public class BouncingBall : MonoBehaviour {
 
 	public Rigidbody2D rigidbody;
 	public float bounceForce;
+	public float initialForce;
 
-	void Start(){
-		this.rigidbody.AddForce (new Vector2 (0, -bounceForce));
+
+	public List<Color> colors;
+	public List<Color> endColors; //for flatfx only
+
+	public int colorIndex;
+
+	public Material[] rendColors;//for spriterenderer
+
+	public TrailRenderer ballTrail;
+	public SpriteRenderer ballRenderer;
+
+	bool shouldUpdate;
+	bool isDed = false;
+
+	public FlatFX flatfx;
+	public bool isMenu {
+		get {
+			return GameSystem.instance.isMenu;
+		}
 	}
 
-	void Update(){
-	
+	void Start(){
+		flatfx = GameObject.Find("FlatFX").GetComponent<FlatFX>();
+
+		if (!isMenu) {
+			this.rigidbody.AddForce (new Vector2 (0, -initialForce));
+
+			//asethetics (GAME ONLY)
+
+			colorIndex = 0;
+
+			//ballTrail.endColor = Color.white;
+			//ballTrail.startColor = colors [colorIndex];
+
+			ballRenderer.material = rendColors [colorIndex];
+		} else {
+			this.rigidbody.AddForce (new Vector2 (initialForce, initialForce));
+		}
+
 	}
 
 	void OnTriggerEnter2D(Collider2D other){
 
-		if (other.CompareTag ("Wall")) {
-			GameManager.instance.gameOver = true;
+		if (!isMenu) {
+			if (!isDed) {
+				if (other.CompareTag ("Wall")) {
+					//			var screenPos = Camera.main.WorldToScreenPoint (this.transform.position);
+					//
+					//			GlobalThings.Particles.AddEffect (screenPos, 1);
+					GameManager.instance.LoseHealth ();
+					//Debug.Log (GameManager.health);
+					isDed = true;
+					return;
+				}
+			}
 		}
 
-		if (other.CompareTag ("Line")) {
-			Debug.Log ("Line Hit!");
-			GameManager.instance.score++;
-			Destroy (other.gameObject, 0.1f);
-			Debug.Log ("Score: " + GameManager.instance.score);
 
-			if (GameManager.instance.score % 5 == 0) {
-				Instantiate (this.gameObject, GameManager.instance.ballSpawnPosition.position, Quaternion.identity);
+		if (!other.CompareTag ("Ball")) {
+			GameSystem.instance.assets.totalBounce++;
+			AudioManager.instance.PlaySound (AudioManager.instance.ballBounce, Camera.main.transform.position, 0.4f);
+		} else {
+			GameSystem.instance.assets.totalBounce++;
+			AudioManager.instance.PlaySound (AudioManager.instance.ballBounce, Camera.main.transform.position, 0.15f);
+		}
+
+		//check if the ball is in the menu or game screen
+		//WHEN WORLDS COLLIDE
+		if (other.CompareTag ("Ball")) {
+
+
+			if (other != null) {
+				var ball = other.GetComponent<BouncingBall> ();
+
+				flatfx.settings [1].start.innerColor = Color.yellow;
+				flatfx.settings [1].start.outerColor = Color.yellow;
+
+				flatfx.settings [1].end.innerColor = Color.yellow;
+				flatfx.settings [1].end.outerColor = Color.yellow;
+
+				flatfx.AddEffect (this.transform.position, 1);
+				//flatfx.AddEffect (this.transform.position, 3);
+				Destroy (this.gameObject);
+
+				if (!isDed && !isMenu) {
+					GameManager.instance.ClashBall (this.gameObject, other.gameObject, flatfx, this.transform.position);
+				} else if (isMenu && !isDed) {
+					GameSystem.instance.assets.money += 50;
+				}
+
+				isDed = true;
+				ball.isDed = true;
+
+
 			}
 		}
 	}

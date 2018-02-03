@@ -70,6 +70,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Analytics_UnityAnalyticsHandler_InternalDestroy();
 		Register_UnityEngine_Analytics_UnityAnalyticsHandler_InternalDestroy();
 
+		//UnityEngine.Analytics.AnalyticsResult UnityEngine.Analytics.UnityAnalyticsHandler::InternalTransaction(System.String,System.Double,System.String,System.String,System.String,System.Boolean)
+		void Register_UnityEngine_Analytics_UnityAnalyticsHandler_InternalTransaction();
+		Register_UnityEngine_Analytics_UnityAnalyticsHandler_InternalTransaction();
+
 		//UnityEngine.Analytics.AnalyticsResult UnityEngine.Analytics.UnityAnalyticsHandler::SendCustomEvent(UnityEngine.Analytics.CustomEventData)
 		void Register_UnityEngine_Analytics_UnityAnalyticsHandler_SendCustomEvent();
 		Register_UnityEngine_Analytics_UnityAnalyticsHandler_SendCustomEvent();
@@ -79,6 +83,338 @@ void RegisterAllStrippedInternalCalls()
 		Register_UnityEngine_Analytics_UnityAnalyticsHandler_SendCustomEventName();
 
 	//End Registrations for type : UnityEngine.Analytics.UnityAnalyticsHandler
+
+	//Start Registrations for type : UnityEngine.AndroidJNI
+
+		//System.Boolean UnityEngine.AndroidJNI::CallBooleanMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallBooleanMethod();
+		Register_UnityEngine_AndroidJNI_CallBooleanMethod();
+
+		//System.Boolean UnityEngine.AndroidJNI::CallStaticBooleanMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticBooleanMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticBooleanMethod();
+
+		//System.Boolean UnityEngine.AndroidJNI::GetStaticBooleanField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticBooleanField();
+		Register_UnityEngine_AndroidJNI_GetStaticBooleanField();
+
+		//System.Boolean[] UnityEngine.AndroidJNI::FromBooleanArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromBooleanArray();
+		Register_UnityEngine_AndroidJNI_FromBooleanArray();
+
+		//System.Byte UnityEngine.AndroidJNI::CallByteMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallByteMethod();
+		Register_UnityEngine_AndroidJNI_CallByteMethod();
+
+		//System.Byte UnityEngine.AndroidJNI::CallStaticByteMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticByteMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticByteMethod();
+
+		//System.Byte UnityEngine.AndroidJNI::GetStaticByteField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticByteField();
+		Register_UnityEngine_AndroidJNI_GetStaticByteField();
+
+		//System.Byte[] UnityEngine.AndroidJNI::FromByteArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromByteArray();
+		Register_UnityEngine_AndroidJNI_FromByteArray();
+
+		//System.Char UnityEngine.AndroidJNI::CallCharMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallCharMethod();
+		Register_UnityEngine_AndroidJNI_CallCharMethod();
+
+		//System.Char UnityEngine.AndroidJNI::CallStaticCharMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticCharMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticCharMethod();
+
+		//System.Char UnityEngine.AndroidJNI::GetStaticCharField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticCharField();
+		Register_UnityEngine_AndroidJNI_GetStaticCharField();
+
+		//System.Char[] UnityEngine.AndroidJNI::FromCharArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromCharArray();
+		Register_UnityEngine_AndroidJNI_FromCharArray();
+
+		//System.Double UnityEngine.AndroidJNI::CallDoubleMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallDoubleMethod();
+		Register_UnityEngine_AndroidJNI_CallDoubleMethod();
+
+		//System.Double UnityEngine.AndroidJNI::CallStaticDoubleMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticDoubleMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticDoubleMethod();
+
+		//System.Double UnityEngine.AndroidJNI::GetStaticDoubleField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticDoubleField();
+		Register_UnityEngine_AndroidJNI_GetStaticDoubleField();
+
+		//System.Double[] UnityEngine.AndroidJNI::FromDoubleArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromDoubleArray();
+		Register_UnityEngine_AndroidJNI_FromDoubleArray();
+
+		//System.Int16 UnityEngine.AndroidJNI::CallShortMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallShortMethod();
+		Register_UnityEngine_AndroidJNI_CallShortMethod();
+
+		//System.Int16 UnityEngine.AndroidJNI::CallStaticShortMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticShortMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticShortMethod();
+
+		//System.Int16 UnityEngine.AndroidJNI::GetStaticShortField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticShortField();
+		Register_UnityEngine_AndroidJNI_GetStaticShortField();
+
+		//System.Int16[] UnityEngine.AndroidJNI::FromShortArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromShortArray();
+		Register_UnityEngine_AndroidJNI_FromShortArray();
+
+		//System.Int32 UnityEngine.AndroidJNI::CallIntMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallIntMethod();
+		Register_UnityEngine_AndroidJNI_CallIntMethod();
+
+		//System.Int32 UnityEngine.AndroidJNI::CallStaticIntMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticIntMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticIntMethod();
+
+		//System.Int32 UnityEngine.AndroidJNI::GetArrayLength(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetArrayLength();
+		Register_UnityEngine_AndroidJNI_GetArrayLength();
+
+		//System.Int32 UnityEngine.AndroidJNI::GetStaticIntField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticIntField();
+		Register_UnityEngine_AndroidJNI_GetStaticIntField();
+
+		//System.Int32[] UnityEngine.AndroidJNI::FromIntArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromIntArray();
+		Register_UnityEngine_AndroidJNI_FromIntArray();
+
+		//System.Int64 UnityEngine.AndroidJNI::CallLongMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallLongMethod();
+		Register_UnityEngine_AndroidJNI_CallLongMethod();
+
+		//System.Int64 UnityEngine.AndroidJNI::CallStaticLongMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticLongMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticLongMethod();
+
+		//System.Int64 UnityEngine.AndroidJNI::GetStaticLongField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticLongField();
+		Register_UnityEngine_AndroidJNI_GetStaticLongField();
+
+		//System.Int64[] UnityEngine.AndroidJNI::FromLongArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromLongArray();
+		Register_UnityEngine_AndroidJNI_FromLongArray();
+
+		//System.Single UnityEngine.AndroidJNI::CallFloatMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallFloatMethod();
+		Register_UnityEngine_AndroidJNI_CallFloatMethod();
+
+		//System.Single UnityEngine.AndroidJNI::CallStaticFloatMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticFloatMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticFloatMethod();
+
+		//System.Single UnityEngine.AndroidJNI::GetStaticFloatField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticFloatField();
+		Register_UnityEngine_AndroidJNI_GetStaticFloatField();
+
+		//System.Single[] UnityEngine.AndroidJNI::FromFloatArray(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_FromFloatArray();
+		Register_UnityEngine_AndroidJNI_FromFloatArray();
+
+		//System.String UnityEngine.AndroidJNI::CallStaticStringMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticStringMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticStringMethod();
+
+		//System.String UnityEngine.AndroidJNI::CallStringMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStringMethod();
+		Register_UnityEngine_AndroidJNI_CallStringMethod();
+
+		//System.String UnityEngine.AndroidJNI::GetStaticStringField(System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStaticStringField();
+		Register_UnityEngine_AndroidJNI_GetStaticStringField();
+
+		//System.String UnityEngine.AndroidJNI::GetStringUTFChars(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_GetStringUTFChars();
+		Register_UnityEngine_AndroidJNI_GetStringUTFChars();
+
+		//System.Void UnityEngine.AndroidJNI::CallStaticVoidMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallStaticVoidMethod();
+		Register_UnityEngine_AndroidJNI_CallStaticVoidMethod();
+
+		//System.Void UnityEngine.AndroidJNI::CallVoidMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[])
+		void Register_UnityEngine_AndroidJNI_CallVoidMethod();
+		Register_UnityEngine_AndroidJNI_CallVoidMethod();
+
+		//System.Void UnityEngine.AndroidJNI::DeleteGlobalRef(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_DeleteGlobalRef();
+		Register_UnityEngine_AndroidJNI_DeleteGlobalRef();
+
+		//System.Void UnityEngine.AndroidJNI::DeleteLocalRef(System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_DeleteLocalRef();
+		Register_UnityEngine_AndroidJNI_DeleteLocalRef();
+
+		//System.Void UnityEngine.AndroidJNI::ExceptionClear()
+		void Register_UnityEngine_AndroidJNI_ExceptionClear();
+		Register_UnityEngine_AndroidJNI_ExceptionClear();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_CallObjectMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_CallObjectMethod();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_CallObjectMethod();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_CallStaticObjectMethod(System.IntPtr,System.IntPtr,UnityEngine.jvalue[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_CallStaticObjectMethod();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_CallStaticObjectMethod();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ExceptionOccurred(System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ExceptionOccurred();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ExceptionOccurred();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_FindClass(System.String,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_FindClass();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_FindClass();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_FromReflectedField(System.IntPtr,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_FromReflectedField();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_FromReflectedField();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_FromReflectedMethod(System.IntPtr,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_FromReflectedMethod();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_FromReflectedMethod();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_GetFieldID(System.IntPtr,System.String,System.String,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetFieldID();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetFieldID();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_GetMethodID(System.IntPtr,System.String,System.String,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetMethodID();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetMethodID();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_GetObjectArrayElement(System.IntPtr,System.Int32,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetObjectArrayElement();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetObjectArrayElement();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_GetObjectClass(System.IntPtr,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetObjectClass();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetObjectClass();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_GetStaticFieldID(System.IntPtr,System.String,System.String,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetStaticFieldID();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetStaticFieldID();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_GetStaticMethodID(System.IntPtr,System.String,System.String,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetStaticMethodID();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetStaticMethodID();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_GetStaticObjectField(System.IntPtr,System.IntPtr,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetStaticObjectField();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_GetStaticObjectField();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_NewGlobalRef(System.IntPtr,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewGlobalRef();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewGlobalRef();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_NewObject(System.IntPtr,System.IntPtr,UnityEngine.jvalue[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewObject();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewObject();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_NewObjectArray(System.Int32,System.IntPtr,System.IntPtr,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewObjectArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewObjectArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_NewStringUTF(System.String,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewStringUTF();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_NewStringUTF();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToBooleanArray(System.Boolean[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToBooleanArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToBooleanArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToByteArray(System.Byte[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToByteArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToByteArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToCharArray(System.Char[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToCharArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToCharArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToDoubleArray(System.Double[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToDoubleArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToDoubleArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToFloatArray(System.Single[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToFloatArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToFloatArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToIntArray(System.Int32[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToIntArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToIntArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToLongArray(System.Int64[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToLongArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToLongArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToObjectArray(System.IntPtr[],System.IntPtr,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToObjectArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToObjectArray();
+
+		//System.Void UnityEngine.AndroidJNI::INTERNAL_CALL_ToShortArray(System.Int16[],System.IntPtr&)
+		void Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToShortArray();
+		Register_UnityEngine_AndroidJNI_INTERNAL_CALL_ToShortArray();
+
+		//System.Void UnityEngine.AndroidJNI::SetBooleanField(System.IntPtr,System.IntPtr,System.Boolean)
+		void Register_UnityEngine_AndroidJNI_SetBooleanField();
+		Register_UnityEngine_AndroidJNI_SetBooleanField();
+
+		//System.Void UnityEngine.AndroidJNI::SetByteField(System.IntPtr,System.IntPtr,System.Byte)
+		void Register_UnityEngine_AndroidJNI_SetByteField();
+		Register_UnityEngine_AndroidJNI_SetByteField();
+
+		//System.Void UnityEngine.AndroidJNI::SetCharField(System.IntPtr,System.IntPtr,System.Char)
+		void Register_UnityEngine_AndroidJNI_SetCharField();
+		Register_UnityEngine_AndroidJNI_SetCharField();
+
+		//System.Void UnityEngine.AndroidJNI::SetDoubleField(System.IntPtr,System.IntPtr,System.Double)
+		void Register_UnityEngine_AndroidJNI_SetDoubleField();
+		Register_UnityEngine_AndroidJNI_SetDoubleField();
+
+		//System.Void UnityEngine.AndroidJNI::SetFloatField(System.IntPtr,System.IntPtr,System.Single)
+		void Register_UnityEngine_AndroidJNI_SetFloatField();
+		Register_UnityEngine_AndroidJNI_SetFloatField();
+
+		//System.Void UnityEngine.AndroidJNI::SetIntField(System.IntPtr,System.IntPtr,System.Int32)
+		void Register_UnityEngine_AndroidJNI_SetIntField();
+		Register_UnityEngine_AndroidJNI_SetIntField();
+
+		//System.Void UnityEngine.AndroidJNI::SetLongField(System.IntPtr,System.IntPtr,System.Int64)
+		void Register_UnityEngine_AndroidJNI_SetLongField();
+		Register_UnityEngine_AndroidJNI_SetLongField();
+
+		//System.Void UnityEngine.AndroidJNI::SetObjectArrayElement(System.IntPtr,System.Int32,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_SetObjectArrayElement();
+		Register_UnityEngine_AndroidJNI_SetObjectArrayElement();
+
+		//System.Void UnityEngine.AndroidJNI::SetObjectField(System.IntPtr,System.IntPtr,System.IntPtr)
+		void Register_UnityEngine_AndroidJNI_SetObjectField();
+		Register_UnityEngine_AndroidJNI_SetObjectField();
+
+		//System.Void UnityEngine.AndroidJNI::SetShortField(System.IntPtr,System.IntPtr,System.Int16)
+		void Register_UnityEngine_AndroidJNI_SetShortField();
+		Register_UnityEngine_AndroidJNI_SetShortField();
+
+		//System.Void UnityEngine.AndroidJNI::SetStringField(System.IntPtr,System.IntPtr,System.String)
+		void Register_UnityEngine_AndroidJNI_SetStringField();
+		Register_UnityEngine_AndroidJNI_SetStringField();
+
+	//End Registrations for type : UnityEngine.AndroidJNI
+
+	//Start Registrations for type : UnityEngine.AndroidJNIHelper
+
+		//System.Void UnityEngine.AndroidJNIHelper::INTERNAL_CALL_CreateJavaProxy(UnityEngine.AndroidJavaProxy,System.IntPtr&)
+		void Register_UnityEngine_AndroidJNIHelper_INTERNAL_CALL_CreateJavaProxy();
+		Register_UnityEngine_AndroidJNIHelper_INTERNAL_CALL_CreateJavaProxy();
+
+		//System.Void UnityEngine.AndroidJNIHelper::set_debug(System.Boolean)
+		void Register_UnityEngine_AndroidJNIHelper_set_debug();
+		Register_UnityEngine_AndroidJNIHelper_set_debug();
+
+	//End Registrations for type : UnityEngine.AndroidJNIHelper
 
 	//Start Registrations for type : UnityEngine.AnimationCurve
 
@@ -92,287 +428,11 @@ void RegisterAllStrippedInternalCalls()
 
 	//End Registrations for type : UnityEngine.AnimationCurve
 
-	//Start Registrations for type : UnityEngine.Animations.AnimationClipPlayable
-
-		//System.Boolean UnityEngine.Animations.AnimationClipPlayable::INTERNAL_CALL_CreateHandleInternal(UnityEngine.Playables.PlayableGraph&,UnityEngine.AnimationClip,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_CreateHandleInternal();
-		Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_CreateHandleInternal();
-
-		//System.Boolean UnityEngine.Animations.AnimationClipPlayable::INTERNAL_CALL_GetApplyFootIKInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_GetApplyFootIKInternal();
-		Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_GetApplyFootIKInternal();
-
-		//System.Boolean UnityEngine.Animations.AnimationClipPlayable::INTERNAL_CALL_GetRemoveStartOffsetInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_GetRemoveStartOffsetInternal();
-		Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_GetRemoveStartOffsetInternal();
-
-		//System.Void UnityEngine.Animations.AnimationClipPlayable::INTERNAL_CALL_SetApplyFootIKInternal(UnityEngine.Playables.PlayableHandle&,System.Boolean)
-		void Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_SetApplyFootIKInternal();
-		Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_SetApplyFootIKInternal();
-
-		//System.Void UnityEngine.Animations.AnimationClipPlayable::INTERNAL_CALL_SetRemoveStartOffsetInternal(UnityEngine.Playables.PlayableHandle&,System.Boolean)
-		void Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_SetRemoveStartOffsetInternal();
-		Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_SetRemoveStartOffsetInternal();
-
-		//UnityEngine.AnimationClip UnityEngine.Animations.AnimationClipPlayable::INTERNAL_CALL_GetAnimationClipInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_GetAnimationClipInternal();
-		Register_UnityEngine_Animations_AnimationClipPlayable_INTERNAL_CALL_GetAnimationClipInternal();
-
-	//End Registrations for type : UnityEngine.Animations.AnimationClipPlayable
-
-	//Start Registrations for type : UnityEngine.Animations.AnimationLayerMixerPlayable
-
-		//System.Boolean UnityEngine.Animations.AnimationLayerMixerPlayable::INTERNAL_CALL_CreateHandleInternal(UnityEngine.Playables.PlayableGraph&,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_CreateHandleInternal();
-		Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_CreateHandleInternal();
-
-		//System.Boolean UnityEngine.Animations.AnimationLayerMixerPlayable::INTERNAL_CALL_IsLayerAdditiveInternal(UnityEngine.Playables.PlayableHandle&,System.UInt32)
-		void Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_IsLayerAdditiveInternal();
-		Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_IsLayerAdditiveInternal();
-
-		//System.Void UnityEngine.Animations.AnimationLayerMixerPlayable::INTERNAL_CALL_SetLayerAdditiveInternal(UnityEngine.Playables.PlayableHandle&,System.UInt32,System.Boolean)
-		void Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_SetLayerAdditiveInternal();
-		Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_SetLayerAdditiveInternal();
-
-		//System.Void UnityEngine.Animations.AnimationLayerMixerPlayable::INTERNAL_CALL_SetLayerMaskFromAvatarMaskInternal(UnityEngine.Playables.PlayableHandle&,System.UInt32,UnityEngine.AvatarMask)
-		void Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_SetLayerMaskFromAvatarMaskInternal();
-		Register_UnityEngine_Animations_AnimationLayerMixerPlayable_INTERNAL_CALL_SetLayerMaskFromAvatarMaskInternal();
-
-	//End Registrations for type : UnityEngine.Animations.AnimationLayerMixerPlayable
-
-	//Start Registrations for type : UnityEngine.Animations.AnimationMixerPlayable
-
-		//System.Boolean UnityEngine.Animations.AnimationMixerPlayable::INTERNAL_CALL_CreateHandleInternal(UnityEngine.Playables.PlayableGraph&,System.Int32,System.Boolean,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimationMixerPlayable_INTERNAL_CALL_CreateHandleInternal();
-		Register_UnityEngine_Animations_AnimationMixerPlayable_INTERNAL_CALL_CreateHandleInternal();
-
-	//End Registrations for type : UnityEngine.Animations.AnimationMixerPlayable
-
-	//Start Registrations for type : UnityEngine.Animations.AnimationOffsetPlayable
-
-		//System.Boolean UnityEngine.Animations.AnimationOffsetPlayable::INTERNAL_CALL_CreateHandleInternal(UnityEngine.Playables.PlayableGraph&,UnityEngine.Vector3&,UnityEngine.Quaternion&,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_CreateHandleInternal();
-		Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_CreateHandleInternal();
-
-		//System.Void UnityEngine.Animations.AnimationOffsetPlayable::INTERNAL_CALL_GetPositionInternal(UnityEngine.Playables.PlayableHandle&,UnityEngine.Vector3&)
-		void Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_GetPositionInternal();
-		Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_GetPositionInternal();
-
-		//System.Void UnityEngine.Animations.AnimationOffsetPlayable::INTERNAL_CALL_GetRotationInternal(UnityEngine.Playables.PlayableHandle&,UnityEngine.Quaternion&)
-		void Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_GetRotationInternal();
-		Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_GetRotationInternal();
-
-		//System.Void UnityEngine.Animations.AnimationOffsetPlayable::INTERNAL_CALL_SetPositionInternal(UnityEngine.Playables.PlayableHandle&,UnityEngine.Vector3&)
-		void Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_SetPositionInternal();
-		Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_SetPositionInternal();
-
-		//System.Void UnityEngine.Animations.AnimationOffsetPlayable::INTERNAL_CALL_SetRotationInternal(UnityEngine.Playables.PlayableHandle&,UnityEngine.Quaternion&)
-		void Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_SetRotationInternal();
-		Register_UnityEngine_Animations_AnimationOffsetPlayable_INTERNAL_CALL_SetRotationInternal();
-
-	//End Registrations for type : UnityEngine.Animations.AnimationOffsetPlayable
-
-	//Start Registrations for type : UnityEngine.Animations.AnimationPlayableGraphExtensions
-
-		//System.Boolean UnityEngine.Animations.AnimationPlayableGraphExtensions::INTERNAL_CALL_InternalCreateAnimationOutput(UnityEngine.Playables.PlayableGraph&,System.String,UnityEngine.Playables.PlayableOutputHandle&)
-		void Register_UnityEngine_Animations_AnimationPlayableGraphExtensions_INTERNAL_CALL_InternalCreateAnimationOutput();
-		Register_UnityEngine_Animations_AnimationPlayableGraphExtensions_INTERNAL_CALL_InternalCreateAnimationOutput();
-
-	//End Registrations for type : UnityEngine.Animations.AnimationPlayableGraphExtensions
-
-	//Start Registrations for type : UnityEngine.Animations.AnimationPlayableOutput
-
-		//System.Void UnityEngine.Animations.AnimationPlayableOutput::INTERNAL_CALL_InternalSetTarget(UnityEngine.Playables.PlayableOutputHandle&,UnityEngine.Animator)
-		void Register_UnityEngine_Animations_AnimationPlayableOutput_INTERNAL_CALL_InternalSetTarget();
-		Register_UnityEngine_Animations_AnimationPlayableOutput_INTERNAL_CALL_InternalSetTarget();
-
-		//UnityEngine.Animator UnityEngine.Animations.AnimationPlayableOutput::INTERNAL_CALL_InternalGetTarget(UnityEngine.Playables.PlayableOutputHandle&)
-		void Register_UnityEngine_Animations_AnimationPlayableOutput_INTERNAL_CALL_InternalGetTarget();
-		Register_UnityEngine_Animations_AnimationPlayableOutput_INTERNAL_CALL_InternalGetTarget();
-
-	//End Registrations for type : UnityEngine.Animations.AnimationPlayableOutput
-
-	//Start Registrations for type : UnityEngine.Animations.AnimatorControllerPlayable
-
-		//System.Boolean UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_CreateHandleInternal(UnityEngine.Playables.PlayableGraph&,UnityEngine.RuntimeAnimatorController,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_CreateHandleInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_CreateHandleInternal();
-
-		//System.Boolean UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetBoolID(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetBoolID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetBoolID();
-
-		//System.Boolean UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetBoolString(UnityEngine.Playables.PlayableHandle&,System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetBoolString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetBoolString();
-
-		//System.Boolean UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_HasStateInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_HasStateInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_HasStateInternal();
-
-		//System.Boolean UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_IsInTransitionInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_IsInTransitionInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_IsInTransitionInternal();
-
-		//System.Boolean UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_IsParameterControlledByCurveID(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_IsParameterControlledByCurveID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_IsParameterControlledByCurveID();
-
-		//System.Boolean UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_IsParameterControlledByCurveString(UnityEngine.Playables.PlayableHandle&,System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_IsParameterControlledByCurveString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_IsParameterControlledByCurveString();
-
-		//System.Int32 UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetAnimatorClipInfoCountInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Boolean)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorClipInfoCountInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorClipInfoCountInternal();
-
-		//System.Int32 UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetIntegerID(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetIntegerID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetIntegerID();
-
-		//System.Int32 UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetIntegerString(UnityEngine.Playables.PlayableHandle&,System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetIntegerString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetIntegerString();
-
-		//System.Int32 UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetLayerCountInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerCountInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerCountInternal();
-
-		//System.Int32 UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetLayerIndexInternal(UnityEngine.Playables.PlayableHandle&,System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerIndexInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerIndexInternal();
-
-		//System.Int32 UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetParameterCountInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetParameterCountInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetParameterCountInternal();
-
-		//System.Int32 UnityEngine.Animations.AnimatorControllerPlayable::StringToHash(System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_StringToHash();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_StringToHash();
-
-		//System.Single UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetFloatID(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetFloatID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetFloatID();
-
-		//System.Single UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetFloatString(UnityEngine.Playables.PlayableHandle&,System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetFloatString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetFloatString();
-
-		//System.Single UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetLayerWeightInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerWeightInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerWeightInternal();
-
-		//System.String UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetLayerNameInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerNameInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetLayerNameInternal();
-
-		//System.String UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_ResolveHashInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_ResolveHashInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_ResolveHashInternal();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_CrossFadeInFixedTimeInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Single,System.Int32,System.Single)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_CrossFadeInFixedTimeInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_CrossFadeInFixedTimeInternal();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_CrossFadeInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Single,System.Int32,System.Single)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_CrossFadeInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_CrossFadeInternal();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetAnimatorClipInfoInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Boolean,System.Object)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorClipInfoInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorClipInfoInternal();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_PlayInFixedTimeInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Int32,System.Single)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_PlayInFixedTimeInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_PlayInFixedTimeInternal();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_PlayInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Int32,System.Single)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_PlayInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_PlayInternal();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_ResetTriggerID(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_ResetTriggerID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_ResetTriggerID();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_ResetTriggerString(UnityEngine.Playables.PlayableHandle&,System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_ResetTriggerString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_ResetTriggerString();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetBoolID(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Boolean)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetBoolID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetBoolID();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetBoolString(UnityEngine.Playables.PlayableHandle&,System.String,System.Boolean)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetBoolString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetBoolString();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetFloatID(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Single)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetFloatID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetFloatID();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetFloatString(UnityEngine.Playables.PlayableHandle&,System.String,System.Single)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetFloatString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetFloatString();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetIntegerID(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetIntegerID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetIntegerID();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetIntegerString(UnityEngine.Playables.PlayableHandle&,System.String,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetIntegerString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetIntegerString();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetLayerWeightInternal(UnityEngine.Playables.PlayableHandle&,System.Int32,System.Single)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetLayerWeightInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetLayerWeightInternal();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetTriggerID(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetTriggerID();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetTriggerID();
-
-		//System.Void UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_SetTriggerString(UnityEngine.Playables.PlayableHandle&,System.String)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetTriggerString();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_SetTriggerString();
-
-		//UnityEngine.AnimatorClipInfo[] UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetCurrentAnimatorClipInfoInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetCurrentAnimatorClipInfoInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetCurrentAnimatorClipInfoInternal();
-
-		//UnityEngine.AnimatorClipInfo[] UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetNextAnimatorClipInfoInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetNextAnimatorClipInfoInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetNextAnimatorClipInfoInternal();
-
-		//UnityEngine.AnimatorControllerParameter[] UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetParametersArrayInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetParametersArrayInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetParametersArrayInternal();
-
-		//UnityEngine.AnimatorStateInfo UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetCurrentAnimatorStateInfoInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetCurrentAnimatorStateInfoInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetCurrentAnimatorStateInfoInternal();
-
-		//UnityEngine.AnimatorStateInfo UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetNextAnimatorStateInfoInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetNextAnimatorStateInfoInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetNextAnimatorStateInfoInternal();
-
-		//UnityEngine.AnimatorTransitionInfo UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetAnimatorTransitionInfoInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorTransitionInfoInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorTransitionInfoInternal();
-
-		//UnityEngine.RuntimeAnimatorController UnityEngine.Animations.AnimatorControllerPlayable::INTERNAL_CALL_GetAnimatorControllerInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorControllerInternal();
-		Register_UnityEngine_Animations_AnimatorControllerPlayable_INTERNAL_CALL_GetAnimatorControllerInternal();
-
-	//End Registrations for type : UnityEngine.Animations.AnimatorControllerPlayable
-
 	//Start Registrations for type : UnityEngine.Animator
 
 		//System.Boolean UnityEngine.Animator::get_hasBoundPlayables()
 		void Register_UnityEngine_Animator_get_hasBoundPlayables();
 		Register_UnityEngine_Animator_get_hasBoundPlayables();
-
-		//System.Int32 UnityEngine.Animator::StringToHash(System.String)
-		void Register_UnityEngine_Animator_StringToHash();
-		Register_UnityEngine_Animator_StringToHash();
 
 		//System.Void UnityEngine.Animator::ResetTriggerString(System.String)
 		void Register_UnityEngine_Animator_ResetTriggerString();
@@ -394,151 +454,155 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Application_get_isPlaying();
 		Register_UnityEngine_Application_get_isPlaying();
 
+		//System.String UnityEngine.Application::get_cloudProjectId()
+		void Register_UnityEngine_Application_get_cloudProjectId();
+		Register_UnityEngine_Application_get_cloudProjectId();
+
+		//System.String UnityEngine.Application::get_identifier()
+		void Register_UnityEngine_Application_get_identifier();
+		Register_UnityEngine_Application_get_identifier();
+
+		//System.String UnityEngine.Application::get_persistentDataPath()
+		void Register_UnityEngine_Application_get_persistentDataPath();
+		Register_UnityEngine_Application_get_persistentDataPath();
+
+		//System.String UnityEngine.Application::get_unityVersion()
+		void Register_UnityEngine_Application_get_unityVersion();
+		Register_UnityEngine_Application_get_unityVersion();
+
+		//System.Void UnityEngine.Application::Internal_ExternalCall(System.String)
+		void Register_UnityEngine_Application_Internal_ExternalCall();
+		Register_UnityEngine_Application_Internal_ExternalCall();
+
+		//System.Void UnityEngine.Application::OpenURL(System.String)
+		void Register_UnityEngine_Application_OpenURL();
+		Register_UnityEngine_Application_OpenURL();
+
+		//System.Void UnityEngine.Application::set_targetFrameRate(System.Int32)
+		void Register_UnityEngine_Application_set_targetFrameRate();
+		Register_UnityEngine_Application_set_targetFrameRate();
+
 		//UnityEngine.RuntimePlatform UnityEngine.Application::get_platform()
 		void Register_UnityEngine_Application_get_platform();
 		Register_UnityEngine_Application_get_platform();
 
 	//End Registrations for type : UnityEngine.Application
 
-	//Start Registrations for type : UnityEngine.AssetBundleCreateRequest
-
-		//System.Void UnityEngine.AssetBundleCreateRequest::DisableCompatibilityChecks()
-		void Register_UnityEngine_AssetBundleCreateRequest_DisableCompatibilityChecks();
-		Register_UnityEngine_AssetBundleCreateRequest_DisableCompatibilityChecks();
-
-		//UnityEngine.AssetBundle UnityEngine.AssetBundleCreateRequest::get_assetBundle()
-		void Register_UnityEngine_AssetBundleCreateRequest_get_assetBundle();
-		Register_UnityEngine_AssetBundleCreateRequest_get_assetBundle();
-
-	//End Registrations for type : UnityEngine.AssetBundleCreateRequest
-
-	//Start Registrations for type : UnityEngine.AssetBundleRequest
-
-		//UnityEngine.Object UnityEngine.AssetBundleRequest::get_asset()
-		void Register_UnityEngine_AssetBundleRequest_get_asset();
-		Register_UnityEngine_AssetBundleRequest_get_asset();
-
-		//UnityEngine.Object[] UnityEngine.AssetBundleRequest::get_allAssets()
-		void Register_UnityEngine_AssetBundleRequest_get_allAssets();
-		Register_UnityEngine_AssetBundleRequest_get_allAssets();
-
-	//End Registrations for type : UnityEngine.AssetBundleRequest
-
 	//Start Registrations for type : UnityEngine.AsyncOperation
-
-		//System.Boolean UnityEngine.AsyncOperation::get_allowSceneActivation()
-		void Register_UnityEngine_AsyncOperation_get_allowSceneActivation();
-		Register_UnityEngine_AsyncOperation_get_allowSceneActivation();
-
-		//System.Boolean UnityEngine.AsyncOperation::get_isDone()
-		void Register_UnityEngine_AsyncOperation_get_isDone();
-		Register_UnityEngine_AsyncOperation_get_isDone();
-
-		//System.Int32 UnityEngine.AsyncOperation::get_priority()
-		void Register_UnityEngine_AsyncOperation_get_priority();
-		Register_UnityEngine_AsyncOperation_get_priority();
-
-		//System.Single UnityEngine.AsyncOperation::get_progress()
-		void Register_UnityEngine_AsyncOperation_get_progress();
-		Register_UnityEngine_AsyncOperation_get_progress();
 
 		//System.Void UnityEngine.AsyncOperation::InternalDestroy()
 		void Register_UnityEngine_AsyncOperation_InternalDestroy();
 		Register_UnityEngine_AsyncOperation_InternalDestroy();
 
-		//System.Void UnityEngine.AsyncOperation::set_allowSceneActivation(System.Boolean)
-		void Register_UnityEngine_AsyncOperation_set_allowSceneActivation();
-		Register_UnityEngine_AsyncOperation_set_allowSceneActivation();
-
-		//System.Void UnityEngine.AsyncOperation::set_priority(System.Int32)
-		void Register_UnityEngine_AsyncOperation_set_priority();
-		Register_UnityEngine_AsyncOperation_set_priority();
-
 	//End Registrations for type : UnityEngine.AsyncOperation
 
-	//Start Registrations for type : UnityEngine.Audio.AudioClipPlayable
-
-		//System.Boolean UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_GetIsPlayingInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetIsPlayingInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetIsPlayingInternal();
-
-		//System.Boolean UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_GetLoopedInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetLoopedInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetLoopedInternal();
-
-		//System.Boolean UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_InternalCreateAudioClipPlayable(UnityEngine.Playables.PlayableGraph&,UnityEngine.AudioClip,System.Boolean,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_InternalCreateAudioClipPlayable();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_InternalCreateAudioClipPlayable();
-
-		//System.Boolean UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_ValidateType(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_ValidateType();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_ValidateType();
-
-		//System.Double UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_GetPauseDelayInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetPauseDelayInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetPauseDelayInternal();
-
-		//System.Double UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_GetStartDelayInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetStartDelayInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetStartDelayInternal();
-
-		//System.Void UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_SetClipInternal(UnityEngine.Playables.PlayableHandle&,UnityEngine.AudioClip)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetClipInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetClipInternal();
-
-		//System.Void UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_SetLoopedInternal(UnityEngine.Playables.PlayableHandle&,System.Boolean)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetLoopedInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetLoopedInternal();
-
-		//System.Void UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_SetPauseDelayInternal(UnityEngine.Playables.PlayableHandle&,System.Double)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetPauseDelayInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetPauseDelayInternal();
-
-		//System.Void UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_SetStartDelayInternal(UnityEngine.Playables.PlayableHandle&,System.Double)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetStartDelayInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_SetStartDelayInternal();
-
-		//UnityEngine.AudioClip UnityEngine.Audio.AudioClipPlayable::INTERNAL_CALL_GetClipInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetClipInternal();
-		Register_UnityEngine_Audio_AudioClipPlayable_INTERNAL_CALL_GetClipInternal();
-
-	//End Registrations for type : UnityEngine.Audio.AudioClipPlayable
-
-	//Start Registrations for type : UnityEngine.Audio.AudioMixerPlayable
-
-		//System.Boolean UnityEngine.Audio.AudioMixerPlayable::INTERNAL_CALL_CreateAudioMixerPlayableInternal(UnityEngine.Playables.PlayableGraph&,System.Int32,System.Boolean,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioMixerPlayable_INTERNAL_CALL_CreateAudioMixerPlayableInternal();
-		Register_UnityEngine_Audio_AudioMixerPlayable_INTERNAL_CALL_CreateAudioMixerPlayableInternal();
-
-		//System.Boolean UnityEngine.Audio.AudioMixerPlayable::INTERNAL_CALL_GetAutoNormalizeInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Audio_AudioMixerPlayable_INTERNAL_CALL_GetAutoNormalizeInternal();
-		Register_UnityEngine_Audio_AudioMixerPlayable_INTERNAL_CALL_GetAutoNormalizeInternal();
-
-		//System.Void UnityEngine.Audio.AudioMixerPlayable::INTERNAL_CALL_SetAutoNormalizeInternal(UnityEngine.Playables.PlayableHandle&,System.Boolean)
-		void Register_UnityEngine_Audio_AudioMixerPlayable_INTERNAL_CALL_SetAutoNormalizeInternal();
-		Register_UnityEngine_Audio_AudioMixerPlayable_INTERNAL_CALL_SetAutoNormalizeInternal();
-
-	//End Registrations for type : UnityEngine.Audio.AudioMixerPlayable
-
-	//Start Registrations for type : UnityEngine.Audio.AudioPlayableOutput
-
-		//System.Void UnityEngine.Audio.AudioPlayableOutput::INTERNAL_CALL_InternalSetTarget(UnityEngine.Playables.PlayableOutputHandle&,UnityEngine.AudioSource)
-		void Register_UnityEngine_Audio_AudioPlayableOutput_INTERNAL_CALL_InternalSetTarget();
-		Register_UnityEngine_Audio_AudioPlayableOutput_INTERNAL_CALL_InternalSetTarget();
-
-		//UnityEngine.AudioSource UnityEngine.Audio.AudioPlayableOutput::INTERNAL_CALL_InternalGetTarget(UnityEngine.Playables.PlayableOutputHandle&)
-		void Register_UnityEngine_Audio_AudioPlayableOutput_INTERNAL_CALL_InternalGetTarget();
-		Register_UnityEngine_Audio_AudioPlayableOutput_INTERNAL_CALL_InternalGetTarget();
-
-	//End Registrations for type : UnityEngine.Audio.AudioPlayableOutput
-
 	//Start Registrations for type : UnityEngine.AudioClip
+
+		//System.Boolean UnityEngine.AudioClip::get_ambisonic()
+		void Register_UnityEngine_AudioClip_get_ambisonic();
+		Register_UnityEngine_AudioClip_get_ambisonic();
 
 		//System.Single UnityEngine.AudioClip::get_length()
 		void Register_UnityEngine_AudioClip_get_length();
 		Register_UnityEngine_AudioClip_get_length();
 
 	//End Registrations for type : UnityEngine.AudioClip
+
+	//Start Registrations for type : UnityEngine.AudioExtensionManager
+
+		//UnityEngine.Object UnityEngine.AudioExtensionManager::GetAudioListener()
+		void Register_UnityEngine_AudioExtensionManager_GetAudioListener();
+		Register_UnityEngine_AudioExtensionManager_GetAudioListener();
+
+	//End Registrations for type : UnityEngine.AudioExtensionManager
+
+	//Start Registrations for type : UnityEngine.AudioListener
+
+		//System.Int32 UnityEngine.AudioListener::GetNumExtensionProperties()
+		void Register_UnityEngine_AudioListener_GetNumExtensionProperties();
+		Register_UnityEngine_AudioListener_GetNumExtensionProperties();
+
+		//System.Single UnityEngine.AudioListener::ReadExtensionPropertyValue(System.Int32)
+		void Register_UnityEngine_AudioListener_ReadExtensionPropertyValue();
+		Register_UnityEngine_AudioListener_ReadExtensionPropertyValue();
+
+		//System.Void UnityEngine.AudioListener::INTERNAL_CALL_ClearExtensionProperties(UnityEngine.AudioListener,UnityEngine.PropertyName&)
+		void Register_UnityEngine_AudioListener_INTERNAL_CALL_ClearExtensionProperties();
+		Register_UnityEngine_AudioListener_INTERNAL_CALL_ClearExtensionProperties();
+
+		//System.Void UnityEngine.AudioListener::INTERNAL_CALL_ReadExtensionName(UnityEngine.AudioListener,System.Int32,UnityEngine.PropertyName&)
+		void Register_UnityEngine_AudioListener_INTERNAL_CALL_ReadExtensionName();
+		Register_UnityEngine_AudioListener_INTERNAL_CALL_ReadExtensionName();
+
+		//System.Void UnityEngine.AudioListener::INTERNAL_CALL_ReadExtensionPropertyName(UnityEngine.AudioListener,System.Int32,UnityEngine.PropertyName&)
+		void Register_UnityEngine_AudioListener_INTERNAL_CALL_ReadExtensionPropertyName();
+		Register_UnityEngine_AudioListener_INTERNAL_CALL_ReadExtensionPropertyName();
+
+	//End Registrations for type : UnityEngine.AudioListener
+
+	//Start Registrations for type : UnityEngine.AudioSettings
+
+		//System.String UnityEngine.AudioSettings::GetAmbisonicDecoderPluginName()
+		void Register_UnityEngine_AudioSettings_GetAmbisonicDecoderPluginName();
+		Register_UnityEngine_AudioSettings_GetAmbisonicDecoderPluginName();
+
+		//System.String UnityEngine.AudioSettings::GetSpatializerPluginName()
+		void Register_UnityEngine_AudioSettings_GetSpatializerPluginName();
+		Register_UnityEngine_AudioSettings_GetSpatializerPluginName();
+
+	//End Registrations for type : UnityEngine.AudioSettings
+
+	//Start Registrations for type : UnityEngine.AudioSource
+
+		//System.Boolean UnityEngine.AudioSource::get_isPlaying()
+		void Register_UnityEngine_AudioSource_get_isPlaying();
+		Register_UnityEngine_AudioSource_get_isPlaying();
+
+		//System.Boolean UnityEngine.AudioSource::get_spatializeInternal()
+		void Register_UnityEngine_AudioSource_get_spatializeInternal();
+		Register_UnityEngine_AudioSource_get_spatializeInternal();
+
+		//System.Int32 UnityEngine.AudioSource::GetNumExtensionProperties()
+		void Register_UnityEngine_AudioSource_GetNumExtensionProperties();
+		Register_UnityEngine_AudioSource_GetNumExtensionProperties();
+
+		//System.Single UnityEngine.AudioSource::ReadExtensionPropertyValue(System.Int32)
+		void Register_UnityEngine_AudioSource_ReadExtensionPropertyValue();
+		Register_UnityEngine_AudioSource_ReadExtensionPropertyValue();
+
+		//System.Void UnityEngine.AudioSource::INTERNAL_CALL_ClearExtensionProperties(UnityEngine.AudioSource,UnityEngine.PropertyName&)
+		void Register_UnityEngine_AudioSource_INTERNAL_CALL_ClearExtensionProperties();
+		Register_UnityEngine_AudioSource_INTERNAL_CALL_ClearExtensionProperties();
+
+		//System.Void UnityEngine.AudioSource::INTERNAL_CALL_ReadExtensionName(UnityEngine.AudioSource,System.Int32,UnityEngine.PropertyName&)
+		void Register_UnityEngine_AudioSource_INTERNAL_CALL_ReadExtensionName();
+		Register_UnityEngine_AudioSource_INTERNAL_CALL_ReadExtensionName();
+
+		//System.Void UnityEngine.AudioSource::INTERNAL_CALL_ReadExtensionPropertyName(UnityEngine.AudioSource,System.Int32,UnityEngine.PropertyName&)
+		void Register_UnityEngine_AudioSource_INTERNAL_CALL_ReadExtensionPropertyName();
+		Register_UnityEngine_AudioSource_INTERNAL_CALL_ReadExtensionPropertyName();
+
+		//System.Void UnityEngine.AudioSource::Play(System.UInt64)
+		void Register_UnityEngine_AudioSource_Play();
+		Register_UnityEngine_AudioSource_Play();
+
+		//System.Void UnityEngine.AudioSource::set_clip(UnityEngine.AudioClip)
+		void Register_UnityEngine_AudioSource_set_clip();
+		Register_UnityEngine_AudioSource_set_clip();
+
+		//System.Void UnityEngine.AudioSource::set_spatialBlend(System.Single)
+		void Register_UnityEngine_AudioSource_set_spatialBlend();
+		Register_UnityEngine_AudioSource_set_spatialBlend();
+
+		//System.Void UnityEngine.AudioSource::set_volume(System.Single)
+		void Register_UnityEngine_AudioSource_set_volume();
+		Register_UnityEngine_AudioSource_set_volume();
+
+		//UnityEngine.AudioClip UnityEngine.AudioSource::get_clip()
+		void Register_UnityEngine_AudioSource_get_clip();
+		Register_UnityEngine_AudioSource_get_clip();
+
+	//End Registrations for type : UnityEngine.AudioSource
 
 	//Start Registrations for type : UnityEngine.Behaviour
 
@@ -555,54 +619,6 @@ void RegisterAllStrippedInternalCalls()
 		Register_UnityEngine_Behaviour_set_enabled();
 
 	//End Registrations for type : UnityEngine.Behaviour
-
-	//Start Registrations for type : UnityEngine.BitStream
-
-		//System.Boolean UnityEngine.BitStream::get_isReading()
-		void Register_UnityEngine_BitStream_get_isReading();
-		Register_UnityEngine_BitStream_get_isReading();
-
-		//System.Boolean UnityEngine.BitStream::get_isWriting()
-		void Register_UnityEngine_BitStream_get_isWriting();
-		Register_UnityEngine_BitStream_get_isWriting();
-
-		//System.Void UnityEngine.BitStream::INTERNAL_CALL_Serializen(UnityEngine.BitStream,UnityEngine.NetworkViewID&)
-		void Register_UnityEngine_BitStream_INTERNAL_CALL_Serializen();
-		Register_UnityEngine_BitStream_INTERNAL_CALL_Serializen();
-
-		//System.Void UnityEngine.BitStream::INTERNAL_CALL_Serializeq(UnityEngine.BitStream,UnityEngine.Quaternion&,System.Single)
-		void Register_UnityEngine_BitStream_INTERNAL_CALL_Serializeq();
-		Register_UnityEngine_BitStream_INTERNAL_CALL_Serializeq();
-
-		//System.Void UnityEngine.BitStream::INTERNAL_CALL_Serializev(UnityEngine.BitStream,UnityEngine.Vector3&,System.Single)
-		void Register_UnityEngine_BitStream_INTERNAL_CALL_Serializev();
-		Register_UnityEngine_BitStream_INTERNAL_CALL_Serializev();
-
-		//System.Void UnityEngine.BitStream::Serialize(System.String&)
-		void Register_UnityEngine_BitStream_Serialize();
-		Register_UnityEngine_BitStream_Serialize();
-
-		//System.Void UnityEngine.BitStream::Serializeb(System.Int32&)
-		void Register_UnityEngine_BitStream_Serializeb();
-		Register_UnityEngine_BitStream_Serializeb();
-
-		//System.Void UnityEngine.BitStream::Serializec(System.Char&)
-		void Register_UnityEngine_BitStream_Serializec();
-		Register_UnityEngine_BitStream_Serializec();
-
-		//System.Void UnityEngine.BitStream::Serializef(System.Single&,System.Single)
-		void Register_UnityEngine_BitStream_Serializef();
-		Register_UnityEngine_BitStream_Serializef();
-
-		//System.Void UnityEngine.BitStream::Serializei(System.Int32&)
-		void Register_UnityEngine_BitStream_Serializei();
-		Register_UnityEngine_BitStream_Serializei();
-
-		//System.Void UnityEngine.BitStream::Serializes(System.Int16&)
-		void Register_UnityEngine_BitStream_Serializes();
-		Register_UnityEngine_BitStream_Serializes();
-
-	//End Registrations for type : UnityEngine.BitStream
 
 	//Start Registrations for type : UnityEngine.Camera
 
@@ -645,6 +661,14 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.Camera::INTERNAL_CALL_ScreenToViewportPoint(UnityEngine.Camera,UnityEngine.Vector3&,UnityEngine.Vector3&)
 		void Register_UnityEngine_Camera_INTERNAL_CALL_ScreenToViewportPoint();
 		Register_UnityEngine_Camera_INTERNAL_CALL_ScreenToViewportPoint();
+
+		//System.Void UnityEngine.Camera::INTERNAL_CALL_ScreenToWorldPoint(UnityEngine.Camera,UnityEngine.Vector3&,UnityEngine.Vector3&)
+		void Register_UnityEngine_Camera_INTERNAL_CALL_ScreenToWorldPoint();
+		Register_UnityEngine_Camera_INTERNAL_CALL_ScreenToWorldPoint();
+
+		//System.Void UnityEngine.Camera::INTERNAL_CALL_WorldToScreenPoint(UnityEngine.Camera,UnityEngine.Vector3&,UnityEngine.Vector3&)
+		void Register_UnityEngine_Camera_INTERNAL_CALL_WorldToScreenPoint();
+		Register_UnityEngine_Camera_INTERNAL_CALL_WorldToScreenPoint();
 
 		//System.Void UnityEngine.Camera::INTERNAL_get_pixelRect(UnityEngine.Rect&)
 		void Register_UnityEngine_Camera_INTERNAL_get_pixelRect();
@@ -866,10 +890,6 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.Component
 
-		//System.Void UnityEngine.Component::BroadcastMessage(System.String,System.Object,UnityEngine.SendMessageOptions)
-		void Register_UnityEngine_Component_BroadcastMessage();
-		Register_UnityEngine_Component_BroadcastMessage();
-
 		//System.Void UnityEngine.Component::GetComponentFastPath(System.Type,System.IntPtr)
 		void Register_UnityEngine_Component_GetComponentFastPath();
 		Register_UnityEngine_Component_GetComponentFastPath();
@@ -877,18 +897,6 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.Component::GetComponentsForListInternal(System.Type,System.Object)
 		void Register_UnityEngine_Component_GetComponentsForListInternal();
 		Register_UnityEngine_Component_GetComponentsForListInternal();
-
-		//System.Void UnityEngine.Component::SendMessage(System.String,System.Object,UnityEngine.SendMessageOptions)
-		void Register_UnityEngine_Component_SendMessage();
-		Register_UnityEngine_Component_SendMessage();
-
-		//System.Void UnityEngine.Component::SendMessageUpwards(System.String,System.Object,UnityEngine.SendMessageOptions)
-		void Register_UnityEngine_Component_SendMessageUpwards();
-		Register_UnityEngine_Component_SendMessageUpwards();
-
-		//UnityEngine.Component UnityEngine.Component::GetComponent(System.String)
-		void Register_UnityEngine_Component_GetComponent();
-		Register_UnityEngine_Component_GetComponent();
 
 		//UnityEngine.GameObject UnityEngine.Component::get_gameObject()
 		void Register_UnityEngine_Component_get_gameObject();
@@ -927,6 +935,14 @@ void RegisterAllStrippedInternalCalls()
 		Register_UnityEngine_Cursor_get_lockState();
 
 	//End Registrations for type : UnityEngine.Cursor
+
+	//Start Registrations for type : UnityEngine.Debug
+
+		//System.Boolean UnityEngine.Debug::get_isDebugBuild()
+		void Register_UnityEngine_Debug_get_isDebugBuild();
+		Register_UnityEngine_Debug_get_isDebugBuild();
+
+	//End Registrations for type : UnityEngine.Debug
 
 	//Start Registrations for type : UnityEngine.DebugLogHandler
 
@@ -974,6 +990,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Event_get_character();
 		Register_UnityEngine_Event_get_character();
 
+		//System.Int32 UnityEngine.Event::get_clickCount()
+		void Register_UnityEngine_Event_get_clickCount();
+		Register_UnityEngine_Event_get_clickCount();
+
 		//System.String UnityEngine.Event::get_commandName()
 		void Register_UnityEngine_Event_get_commandName();
 		Register_UnityEngine_Event_get_commandName();
@@ -986,6 +1006,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Event_Init();
 		Register_UnityEngine_Event_Init();
 
+		//System.Void UnityEngine.Event::Internal_GetMouseDelta(UnityEngine.Vector2&)
+		void Register_UnityEngine_Event_Internal_GetMouseDelta();
+		Register_UnityEngine_Event_Internal_GetMouseDelta();
+
 		//System.Void UnityEngine.Event::Internal_GetMousePosition(UnityEngine.Vector2&)
 		void Register_UnityEngine_Event_Internal_GetMousePosition();
 		Register_UnityEngine_Event_Internal_GetMousePosition();
@@ -994,13 +1018,37 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Event_Internal_SetNativeEvent();
 		Register_UnityEngine_Event_Internal_SetNativeEvent();
 
+		//System.Void UnityEngine.Event::Internal_Use()
+		void Register_UnityEngine_Event_Internal_Use();
+		Register_UnityEngine_Event_Internal_Use();
+
+		//System.Void UnityEngine.Event::set_character(System.Char)
+		void Register_UnityEngine_Event_set_character();
+		Register_UnityEngine_Event_set_character();
+
 		//System.Void UnityEngine.Event::set_displayIndex(System.Int32)
 		void Register_UnityEngine_Event_set_displayIndex();
 		Register_UnityEngine_Event_set_displayIndex();
 
+		//System.Void UnityEngine.Event::set_keyCode(UnityEngine.KeyCode)
+		void Register_UnityEngine_Event_set_keyCode();
+		Register_UnityEngine_Event_set_keyCode();
+
+		//System.Void UnityEngine.Event::set_modifiers(UnityEngine.EventModifiers)
+		void Register_UnityEngine_Event_set_modifiers();
+		Register_UnityEngine_Event_set_modifiers();
+
+		//System.Void UnityEngine.Event::set_type(UnityEngine.EventType)
+		void Register_UnityEngine_Event_set_type();
+		Register_UnityEngine_Event_set_type();
+
 		//UnityEngine.EventModifiers UnityEngine.Event::get_modifiers()
 		void Register_UnityEngine_Event_get_modifiers();
 		Register_UnityEngine_Event_get_modifiers();
+
+		//UnityEngine.EventType UnityEngine.Event::GetTypeForControl(System.Int32)
+		void Register_UnityEngine_Event_GetTypeForControl();
+		Register_UnityEngine_Event_GetTypeForControl();
 
 		//UnityEngine.EventType UnityEngine.Event::get_rawType()
 		void Register_UnityEngine_Event_get_rawType();
@@ -1030,6 +1078,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Font_get_fontSize();
 		Register_UnityEngine_Font_get_fontSize();
 
+		//System.Void UnityEngine.Font::Internal_CreateFont(UnityEngine.Font,System.String)
+		void Register_UnityEngine_Font_Internal_CreateFont();
+		Register_UnityEngine_Font_Internal_CreateFont();
+
 		//UnityEngine.Material UnityEngine.Font::get_material()
 		void Register_UnityEngine_Font_get_material();
 		Register_UnityEngine_Font_get_material();
@@ -1058,10 +1110,6 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GameObject_get_layer();
 		Register_UnityEngine_GameObject_get_layer();
 
-		//System.String UnityEngine.GameObject::get_tag()
-		void Register_UnityEngine_GameObject_get_tag();
-		Register_UnityEngine_GameObject_get_tag();
-
 		//System.Void UnityEngine.GameObject::GetComponentFastPath(System.Type,System.IntPtr)
 		void Register_UnityEngine_GameObject_GetComponentFastPath();
 		Register_UnityEngine_GameObject_GetComponentFastPath();
@@ -1082,10 +1130,6 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GameObject_set_layer();
 		Register_UnityEngine_GameObject_set_layer();
 
-		//System.Void UnityEngine.GameObject::set_tag(System.String)
-		void Register_UnityEngine_GameObject_set_tag();
-		Register_UnityEngine_GameObject_set_tag();
-
 		//UnityEngine.Component UnityEngine.GameObject::GetComponent(System.Type)
 		void Register_UnityEngine_GameObject_GetComponent();
 		Register_UnityEngine_GameObject_GetComponent();
@@ -1101,6 +1145,14 @@ void RegisterAllStrippedInternalCalls()
 		//UnityEngine.Component UnityEngine.GameObject::Internal_AddComponentWithType(System.Type)
 		void Register_UnityEngine_GameObject_Internal_AddComponentWithType();
 		Register_UnityEngine_GameObject_Internal_AddComponentWithType();
+
+		//UnityEngine.GameObject UnityEngine.GameObject::Find(System.String)
+		void Register_UnityEngine_GameObject_Find();
+		Register_UnityEngine_GameObject_Find();
+
+		//UnityEngine.GameObject UnityEngine.GameObject::FindGameObjectWithTag(System.String)
+		void Register_UnityEngine_GameObject_FindGameObjectWithTag();
+		Register_UnityEngine_GameObject_FindGameObjectWithTag();
 
 		//UnityEngine.Transform UnityEngine.GameObject::get_transform()
 		void Register_UnityEngine_GameObject_get_transform();
@@ -1122,11 +1174,55 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.GUI
 
+		//System.Boolean UnityEngine.GUI::INTERNAL_CALL_DoButton(UnityEngine.Rect&,UnityEngine.GUIContent,System.IntPtr)
+		void Register_UnityEngine_GUI_INTERNAL_CALL_DoButton();
+		Register_UnityEngine_GUI_INTERNAL_CALL_DoButton();
+
+		//System.Boolean UnityEngine.GUI::get_enabled()
+		void Register_UnityEngine_GUI_get_enabled();
+		Register_UnityEngine_GUI_get_enabled();
+
+		//System.Boolean UnityEngine.GUI::get_usePageScrollbars()
+		void Register_UnityEngine_GUI_get_usePageScrollbars();
+		Register_UnityEngine_GUI_get_usePageScrollbars();
+
+		//System.Void UnityEngine.GUI::INTERNAL_CALL_DoLabel(UnityEngine.Rect&,UnityEngine.GUIContent,System.IntPtr)
+		void Register_UnityEngine_GUI_INTERNAL_CALL_DoLabel();
+		Register_UnityEngine_GUI_INTERNAL_CALL_DoLabel();
+
+		//System.Void UnityEngine.GUI::INTERNAL_CALL_Internal_DoModalWindow(System.Int32,System.Int32,UnityEngine.Rect&,UnityEngine.GUI/WindowFunction,UnityEngine.GUIContent,UnityEngine.GUIStyle,UnityEngine.GUISkin,UnityEngine.Rect&)
+		void Register_UnityEngine_GUI_INTERNAL_CALL_Internal_DoModalWindow();
+		Register_UnityEngine_GUI_INTERNAL_CALL_Internal_DoModalWindow();
+
+		//System.Void UnityEngine.GUI::InternalRepaintEditorWindow()
+		void Register_UnityEngine_GUI_InternalRepaintEditorWindow();
+		Register_UnityEngine_GUI_InternalRepaintEditorWindow();
+
+		//System.Void UnityEngine.GUI::SetNextControlName(System.String)
+		void Register_UnityEngine_GUI_SetNextControlName();
+		Register_UnityEngine_GUI_SetNextControlName();
+
 		//System.Void UnityEngine.GUI::set_changed(System.Boolean)
 		void Register_UnityEngine_GUI_set_changed();
 		Register_UnityEngine_GUI_set_changed();
 
+		//System.Void UnityEngine.GUI::set_enabled(System.Boolean)
+		void Register_UnityEngine_GUI_set_enabled();
+		Register_UnityEngine_GUI_set_enabled();
+
 	//End Registrations for type : UnityEngine.GUI
+
+	//Start Registrations for type : UnityEngine.GUIClip
+
+		//System.Void UnityEngine.GUIClip::INTERNAL_CALL_Internal_Push(UnityEngine.Rect&,UnityEngine.Vector2&,UnityEngine.Vector2&,System.Boolean)
+		void Register_UnityEngine_GUIClip_INTERNAL_CALL_Internal_Push();
+		Register_UnityEngine_GUIClip_INTERNAL_CALL_Internal_Push();
+
+		//System.Void UnityEngine.GUIClip::Internal_Pop()
+		void Register_UnityEngine_GUIClip_Internal_Pop();
+		Register_UnityEngine_GUIClip_Internal_Pop();
+
+	//End Registrations for type : UnityEngine.GUIClip
 
 	//Start Registrations for type : UnityEngine.GUILayer
 
@@ -1158,10 +1254,6 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.GUIStyle
 
-		//System.Boolean UnityEngine.GUIStyle::get_richText()
-		void Register_UnityEngine_GUIStyle_get_richText();
-		Register_UnityEngine_GUIStyle_get_richText();
-
 		//System.Boolean UnityEngine.GUIStyle::get_stretchHeight()
 		void Register_UnityEngine_GUIStyle_get_stretchHeight();
 		Register_UnityEngine_GUIStyle_get_stretchHeight();
@@ -1177,14 +1269,6 @@ void RegisterAllStrippedInternalCalls()
 		//System.Int32 UnityEngine.GUIStyle::INTERNAL_CALL_Internal_GetCursorStringIndex(System.IntPtr,UnityEngine.Rect&,UnityEngine.GUIContent,UnityEngine.Vector2&)
 		void Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_GetCursorStringIndex();
 		Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_GetCursorStringIndex();
-
-		//System.Int32 UnityEngine.GUIStyle::Internal_GetNumCharactersThatFitWithinWidth(System.IntPtr,System.String,System.Single)
-		void Register_UnityEngine_GUIStyle_Internal_GetNumCharactersThatFitWithinWidth();
-		Register_UnityEngine_GUIStyle_Internal_GetNumCharactersThatFitWithinWidth();
-
-		//System.Int32 UnityEngine.GUIStyle::get_fontSize()
-		void Register_UnityEngine_GUIStyle_get_fontSize();
-		Register_UnityEngine_GUIStyle_get_fontSize();
 
 		//System.Single UnityEngine.GUIStyle::Internal_CalcHeight(System.IntPtr,UnityEngine.GUIContent,System.Single)
 		void Register_UnityEngine_GUIStyle_Internal_CalcHeight();
@@ -1214,10 +1298,6 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GUIStyle_AssignRectOffset();
 		Register_UnityEngine_GUIStyle_AssignRectOffset();
 
-		//System.Void UnityEngine.GUIStyle::AssignStyleState(System.Int32,System.IntPtr)
-		void Register_UnityEngine_GUIStyle_AssignStyleState();
-		Register_UnityEngine_GUIStyle_AssignStyleState();
-
 		//System.Void UnityEngine.GUIStyle::Cleanup()
 		void Register_UnityEngine_GUIStyle_Cleanup();
 		Register_UnityEngine_GUIStyle_Cleanup();
@@ -1242,10 +1322,6 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_DrawCursor();
 		Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_DrawCursor();
 
-		//System.Void UnityEngine.GUIStyle::INTERNAL_CALL_Internal_DrawPrefixLabel(System.IntPtr,UnityEngine.Rect&,UnityEngine.GUIContent,System.Int32,System.Boolean)
-		void Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_DrawPrefixLabel();
-		Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_DrawPrefixLabel();
-
 		//System.Void UnityEngine.GUIStyle::INTERNAL_CALL_Internal_GetCursorPixelPosition(System.IntPtr,UnityEngine.Rect&,UnityEngine.GUIContent,System.Int32,UnityEngine.Vector2&)
 		void Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_GetCursorPixelPosition();
 		Register_UnityEngine_GUIStyle_INTERNAL_CALL_Internal_GetCursorPixelPosition();
@@ -1253,10 +1329,6 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.GUIStyle::INTERNAL_CALL_SetMouseTooltip(System.String,UnityEngine.Rect&)
 		void Register_UnityEngine_GUIStyle_INTERNAL_CALL_SetMouseTooltip();
 		Register_UnityEngine_GUIStyle_INTERNAL_CALL_SetMouseTooltip();
-
-		//System.Void UnityEngine.GUIStyle::INTERNAL_get_Internal_clipOffset(UnityEngine.Vector2&)
-		void Register_UnityEngine_GUIStyle_INTERNAL_get_Internal_clipOffset();
-		Register_UnityEngine_GUIStyle_INTERNAL_get_Internal_clipOffset();
 
 		//System.Void UnityEngine.GUIStyle::INTERNAL_get_contentOffset(UnityEngine.Vector2&)
 		void Register_UnityEngine_GUIStyle_INTERNAL_get_contentOffset();
@@ -1298,25 +1370,9 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GUIStyle_SetDefaultFont();
 		Register_UnityEngine_GUIStyle_SetDefaultFont();
 
-		//System.Void UnityEngine.GUIStyle::SetFontInternal(UnityEngine.Font)
-		void Register_UnityEngine_GUIStyle_SetFontInternal();
-		Register_UnityEngine_GUIStyle_SetFontInternal();
-
 		//System.Void UnityEngine.GUIStyle::set_alignment(UnityEngine.TextAnchor)
 		void Register_UnityEngine_GUIStyle_set_alignment();
 		Register_UnityEngine_GUIStyle_set_alignment();
-
-		//System.Void UnityEngine.GUIStyle::set_clipping(UnityEngine.TextClipping)
-		void Register_UnityEngine_GUIStyle_set_clipping();
-		Register_UnityEngine_GUIStyle_set_clipping();
-
-		//System.Void UnityEngine.GUIStyle::set_fixedHeight(System.Single)
-		void Register_UnityEngine_GUIStyle_set_fixedHeight();
-		Register_UnityEngine_GUIStyle_set_fixedHeight();
-
-		//System.Void UnityEngine.GUIStyle::set_fixedWidth(System.Single)
-		void Register_UnityEngine_GUIStyle_set_fixedWidth();
-		Register_UnityEngine_GUIStyle_set_fixedWidth();
 
 		//System.Void UnityEngine.GUIStyle::set_fontSize(System.Int32)
 		void Register_UnityEngine_GUIStyle_set_fontSize();
@@ -1326,17 +1382,9 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GUIStyle_set_fontStyle();
 		Register_UnityEngine_GUIStyle_set_fontStyle();
 
-		//System.Void UnityEngine.GUIStyle::set_imagePosition(UnityEngine.ImagePosition)
-		void Register_UnityEngine_GUIStyle_set_imagePosition();
-		Register_UnityEngine_GUIStyle_set_imagePosition();
-
 		//System.Void UnityEngine.GUIStyle::set_name(System.String)
 		void Register_UnityEngine_GUIStyle_set_name();
 		Register_UnityEngine_GUIStyle_set_name();
-
-		//System.Void UnityEngine.GUIStyle::set_richText(System.Boolean)
-		void Register_UnityEngine_GUIStyle_set_richText();
-		Register_UnityEngine_GUIStyle_set_richText();
 
 		//System.Void UnityEngine.GUIStyle::set_stretchHeight(System.Boolean)
 		void Register_UnityEngine_GUIStyle_set_stretchHeight();
@@ -1354,25 +1402,9 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GUIStyle_GetFontInternal();
 		Register_UnityEngine_GUIStyle_GetFontInternal();
 
-		//UnityEngine.Font UnityEngine.GUIStyle::GetFontInternalDuringLoadingThread()
-		void Register_UnityEngine_GUIStyle_GetFontInternalDuringLoadingThread();
-		Register_UnityEngine_GUIStyle_GetFontInternalDuringLoadingThread();
-
-		//UnityEngine.FontStyle UnityEngine.GUIStyle::get_fontStyle()
-		void Register_UnityEngine_GUIStyle_get_fontStyle();
-		Register_UnityEngine_GUIStyle_get_fontStyle();
-
 		//UnityEngine.ImagePosition UnityEngine.GUIStyle::get_imagePosition()
 		void Register_UnityEngine_GUIStyle_get_imagePosition();
 		Register_UnityEngine_GUIStyle_get_imagePosition();
-
-		//UnityEngine.TextAnchor UnityEngine.GUIStyle::get_alignment()
-		void Register_UnityEngine_GUIStyle_get_alignment();
-		Register_UnityEngine_GUIStyle_get_alignment();
-
-		//UnityEngine.TextClipping UnityEngine.GUIStyle::get_clipping()
-		void Register_UnityEngine_GUIStyle_get_clipping();
-		Register_UnityEngine_GUIStyle_get_clipping();
 
 	//End Registrations for type : UnityEngine.GUIStyle
 
@@ -1390,17 +1422,25 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GUIStyleState_Init();
 		Register_UnityEngine_GUIStyleState_Init();
 
+		//System.Void UnityEngine.GUIStyleState::SetBackgroundInternal(UnityEngine.Texture2D)
+		void Register_UnityEngine_GUIStyleState_SetBackgroundInternal();
+		Register_UnityEngine_GUIStyleState_SetBackgroundInternal();
+
 		//UnityEngine.Texture2D UnityEngine.GUIStyleState::GetBackgroundInternal()
 		void Register_UnityEngine_GUIStyleState_GetBackgroundInternal();
 		Register_UnityEngine_GUIStyleState_GetBackgroundInternal();
 
-		//UnityEngine.Texture2D UnityEngine.GUIStyleState::GetBackgroundInternalFromDeserialization()
-		void Register_UnityEngine_GUIStyleState_GetBackgroundInternalFromDeserialization();
-		Register_UnityEngine_GUIStyleState_GetBackgroundInternalFromDeserialization();
-
 	//End Registrations for type : UnityEngine.GUIStyleState
 
 	//Start Registrations for type : UnityEngine.GUIUtility
+
+		//System.Int32 UnityEngine.GUIUtility::GetControlID(System.Int32,UnityEngine.FocusType)
+		void Register_UnityEngine_GUIUtility_GetControlID();
+		Register_UnityEngine_GUIUtility_GetControlID();
+
+		//System.Int32 UnityEngine.GUIUtility::INTERNAL_CALL_Internal_GetNextControlID2(System.Int32,UnityEngine.FocusType,UnityEngine.Rect&)
+		void Register_UnityEngine_GUIUtility_INTERNAL_CALL_Internal_GetNextControlID2();
+		Register_UnityEngine_GUIUtility_INTERNAL_CALL_Internal_GetNextControlID2();
 
 		//System.Int32 UnityEngine.GUIUtility::Internal_GetGUIDepth()
 		void Register_UnityEngine_GUIUtility_Internal_GetGUIDepth();
@@ -1426,9 +1466,25 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_GUIUtility_Internal_ExitGUI();
 		Register_UnityEngine_GUIUtility_Internal_ExitGUI();
 
+		//System.Void UnityEngine.GUIUtility::Internal_SetHotControl(System.Int32)
+		void Register_UnityEngine_GUIUtility_Internal_SetHotControl();
+		Register_UnityEngine_GUIUtility_Internal_SetHotControl();
+
+		//System.Void UnityEngine.GUIUtility::Internal_SetKeyboardControl(System.Int32)
+		void Register_UnityEngine_GUIUtility_Internal_SetKeyboardControl();
+		Register_UnityEngine_GUIUtility_Internal_SetKeyboardControl();
+
+		//System.Void UnityEngine.GUIUtility::set_mouseUsed(System.Boolean)
+		void Register_UnityEngine_GUIUtility_set_mouseUsed();
+		Register_UnityEngine_GUIUtility_set_mouseUsed();
+
 		//System.Void UnityEngine.GUIUtility::set_systemCopyBuffer(System.String)
 		void Register_UnityEngine_GUIUtility_set_systemCopyBuffer();
 		Register_UnityEngine_GUIUtility_set_systemCopyBuffer();
+
+		//System.Void UnityEngine.GUIUtility::set_textFieldInput(System.Boolean)
+		void Register_UnityEngine_GUIUtility_set_textFieldInput();
+		Register_UnityEngine_GUIUtility_set_textFieldInput();
 
 		//UnityEngine.GUISkin UnityEngine.GUIUtility::Internal_GetDefaultSkin(System.Int32)
 		void Register_UnityEngine_GUIUtility_Internal_GetDefaultSkin();
@@ -1436,11 +1492,27 @@ void RegisterAllStrippedInternalCalls()
 
 	//End Registrations for type : UnityEngine.GUIUtility
 
+	//Start Registrations for type : UnityEngine.ImageConversion
+
+		//System.Boolean UnityEngine.ImageConversion::LoadImage(UnityEngine.Texture2D,System.Byte[],System.Boolean)
+		void Register_UnityEngine_ImageConversion_LoadImage();
+		Register_UnityEngine_ImageConversion_LoadImage();
+
+		//System.Byte[] UnityEngine.ImageConversion::EncodeToPNG(UnityEngine.Texture2D)
+		void Register_UnityEngine_ImageConversion_EncodeToPNG();
+		Register_UnityEngine_ImageConversion_EncodeToPNG();
+
+	//End Registrations for type : UnityEngine.ImageConversion
+
 	//Start Registrations for type : UnityEngine.Input
 
 		//System.Boolean UnityEngine.Input::GetButtonDown(System.String)
 		void Register_UnityEngine_Input_GetButtonDown();
 		Register_UnityEngine_Input_GetButtonDown();
+
+		//System.Boolean UnityEngine.Input::GetKeyDownInt(System.Int32)
+		void Register_UnityEngine_Input_GetKeyDownInt();
+		Register_UnityEngine_Input_GetKeyDownInt();
 
 		//System.Boolean UnityEngine.Input::GetMouseButton(System.Int32)
 		void Register_UnityEngine_Input_GetMouseButton();
@@ -1504,147 +1576,39 @@ void RegisterAllStrippedInternalCalls()
 
 	//End Registrations for type : UnityEngine.Input
 
-	//Start Registrations for type : UnityEngine.iOS.LocalNotification
+	//Start Registrations for type : UnityEngine.iOS.NotificationHelper
 
-		//System.Boolean UnityEngine.iOS.LocalNotification::get_hasAction()
-		void Register_UnityEngine_iOS_LocalNotification_get_hasAction();
-		Register_UnityEngine_iOS_LocalNotification_get_hasAction();
+		//System.Void UnityEngine.iOS.NotificationHelper::DestroyLocal(System.IntPtr)
+		void Register_UnityEngine_iOS_NotificationHelper_DestroyLocal();
+		Register_UnityEngine_iOS_NotificationHelper_DestroyLocal();
 
-		//System.Collections.IDictionary UnityEngine.iOS.LocalNotification::get_userInfo()
-		void Register_UnityEngine_iOS_LocalNotification_get_userInfo();
-		Register_UnityEngine_iOS_LocalNotification_get_userInfo();
+		//System.Void UnityEngine.iOS.NotificationHelper::DestroyRemote(System.IntPtr)
+		void Register_UnityEngine_iOS_NotificationHelper_DestroyRemote();
+		Register_UnityEngine_iOS_NotificationHelper_DestroyRemote();
 
-		//System.Double UnityEngine.iOS.LocalNotification::GetFireDate()
-		void Register_UnityEngine_iOS_LocalNotification_GetFireDate();
-		Register_UnityEngine_iOS_LocalNotification_GetFireDate();
+	//End Registrations for type : UnityEngine.iOS.NotificationHelper
 
-		//System.Int32 UnityEngine.iOS.LocalNotification::get_applicationIconBadgeNumber()
-		void Register_UnityEngine_iOS_LocalNotification_get_applicationIconBadgeNumber();
-		Register_UnityEngine_iOS_LocalNotification_get_applicationIconBadgeNumber();
+	//Start Registrations for type : UnityEngine.JsonUtility
 
-		//System.String UnityEngine.iOS.LocalNotification::get_alertAction()
-		void Register_UnityEngine_iOS_LocalNotification_get_alertAction();
-		Register_UnityEngine_iOS_LocalNotification_get_alertAction();
+		//System.Object UnityEngine.JsonUtility::FromJson(System.String,System.Type)
+		void Register_UnityEngine_JsonUtility_FromJson();
+		Register_UnityEngine_JsonUtility_FromJson();
 
-		//System.String UnityEngine.iOS.LocalNotification::get_alertBody()
-		void Register_UnityEngine_iOS_LocalNotification_get_alertBody();
-		Register_UnityEngine_iOS_LocalNotification_get_alertBody();
+		//System.String UnityEngine.JsonUtility::ToJson(System.Object,System.Boolean)
+		void Register_UnityEngine_JsonUtility_ToJson();
+		Register_UnityEngine_JsonUtility_ToJson();
 
-		//System.String UnityEngine.iOS.LocalNotification::get_alertLaunchImage()
-		void Register_UnityEngine_iOS_LocalNotification_get_alertLaunchImage();
-		Register_UnityEngine_iOS_LocalNotification_get_alertLaunchImage();
-
-		//System.String UnityEngine.iOS.LocalNotification::get_defaultSoundName()
-		void Register_UnityEngine_iOS_LocalNotification_get_defaultSoundName();
-		Register_UnityEngine_iOS_LocalNotification_get_defaultSoundName();
-
-		//System.String UnityEngine.iOS.LocalNotification::get_soundName()
-		void Register_UnityEngine_iOS_LocalNotification_get_soundName();
-		Register_UnityEngine_iOS_LocalNotification_get_soundName();
-
-		//System.String UnityEngine.iOS.LocalNotification::get_timeZone()
-		void Register_UnityEngine_iOS_LocalNotification_get_timeZone();
-		Register_UnityEngine_iOS_LocalNotification_get_timeZone();
-
-		//System.Void UnityEngine.iOS.LocalNotification::Destroy()
-		void Register_UnityEngine_iOS_LocalNotification_Destroy();
-		Register_UnityEngine_iOS_LocalNotification_Destroy();
-
-		//System.Void UnityEngine.iOS.LocalNotification::InitWrapper()
-		void Register_UnityEngine_iOS_LocalNotification_InitWrapper();
-		Register_UnityEngine_iOS_LocalNotification_InitWrapper();
-
-		//System.Void UnityEngine.iOS.LocalNotification::SetFireDate(System.Double)
-		void Register_UnityEngine_iOS_LocalNotification_SetFireDate();
-		Register_UnityEngine_iOS_LocalNotification_SetFireDate();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_alertAction(System.String)
-		void Register_UnityEngine_iOS_LocalNotification_set_alertAction();
-		Register_UnityEngine_iOS_LocalNotification_set_alertAction();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_alertBody(System.String)
-		void Register_UnityEngine_iOS_LocalNotification_set_alertBody();
-		Register_UnityEngine_iOS_LocalNotification_set_alertBody();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_alertLaunchImage(System.String)
-		void Register_UnityEngine_iOS_LocalNotification_set_alertLaunchImage();
-		Register_UnityEngine_iOS_LocalNotification_set_alertLaunchImage();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_applicationIconBadgeNumber(System.Int32)
-		void Register_UnityEngine_iOS_LocalNotification_set_applicationIconBadgeNumber();
-		Register_UnityEngine_iOS_LocalNotification_set_applicationIconBadgeNumber();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_hasAction(System.Boolean)
-		void Register_UnityEngine_iOS_LocalNotification_set_hasAction();
-		Register_UnityEngine_iOS_LocalNotification_set_hasAction();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_repeatCalendar(UnityEngine.iOS.CalendarIdentifier)
-		void Register_UnityEngine_iOS_LocalNotification_set_repeatCalendar();
-		Register_UnityEngine_iOS_LocalNotification_set_repeatCalendar();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_repeatInterval(UnityEngine.iOS.CalendarUnit)
-		void Register_UnityEngine_iOS_LocalNotification_set_repeatInterval();
-		Register_UnityEngine_iOS_LocalNotification_set_repeatInterval();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_soundName(System.String)
-		void Register_UnityEngine_iOS_LocalNotification_set_soundName();
-		Register_UnityEngine_iOS_LocalNotification_set_soundName();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_timeZone(System.String)
-		void Register_UnityEngine_iOS_LocalNotification_set_timeZone();
-		Register_UnityEngine_iOS_LocalNotification_set_timeZone();
-
-		//System.Void UnityEngine.iOS.LocalNotification::set_userInfo(System.Collections.IDictionary)
-		void Register_UnityEngine_iOS_LocalNotification_set_userInfo();
-		Register_UnityEngine_iOS_LocalNotification_set_userInfo();
-
-		//UnityEngine.iOS.CalendarIdentifier UnityEngine.iOS.LocalNotification::get_repeatCalendar()
-		void Register_UnityEngine_iOS_LocalNotification_get_repeatCalendar();
-		Register_UnityEngine_iOS_LocalNotification_get_repeatCalendar();
-
-		//UnityEngine.iOS.CalendarUnit UnityEngine.iOS.LocalNotification::get_repeatInterval()
-		void Register_UnityEngine_iOS_LocalNotification_get_repeatInterval();
-		Register_UnityEngine_iOS_LocalNotification_get_repeatInterval();
-
-	//End Registrations for type : UnityEngine.iOS.LocalNotification
-
-	//Start Registrations for type : UnityEngine.iOS.RemoteNotification
-
-		//System.Boolean UnityEngine.iOS.RemoteNotification::get_hasAction()
-		void Register_UnityEngine_iOS_RemoteNotification_get_hasAction();
-		Register_UnityEngine_iOS_RemoteNotification_get_hasAction();
-
-		//System.Collections.IDictionary UnityEngine.iOS.RemoteNotification::get_userInfo()
-		void Register_UnityEngine_iOS_RemoteNotification_get_userInfo();
-		Register_UnityEngine_iOS_RemoteNotification_get_userInfo();
-
-		//System.Int32 UnityEngine.iOS.RemoteNotification::get_applicationIconBadgeNumber()
-		void Register_UnityEngine_iOS_RemoteNotification_get_applicationIconBadgeNumber();
-		Register_UnityEngine_iOS_RemoteNotification_get_applicationIconBadgeNumber();
-
-		//System.String UnityEngine.iOS.RemoteNotification::get_alertBody()
-		void Register_UnityEngine_iOS_RemoteNotification_get_alertBody();
-		Register_UnityEngine_iOS_RemoteNotification_get_alertBody();
-
-		//System.String UnityEngine.iOS.RemoteNotification::get_soundName()
-		void Register_UnityEngine_iOS_RemoteNotification_get_soundName();
-		Register_UnityEngine_iOS_RemoteNotification_get_soundName();
-
-		//System.Void UnityEngine.iOS.RemoteNotification::Destroy()
-		void Register_UnityEngine_iOS_RemoteNotification_Destroy();
-		Register_UnityEngine_iOS_RemoteNotification_Destroy();
-
-	//End Registrations for type : UnityEngine.iOS.RemoteNotification
+	//End Registrations for type : UnityEngine.JsonUtility
 
 	//Start Registrations for type : UnityEngine.LineRenderer
 
-		//System.Void UnityEngine.LineRenderer::INTERNAL_CALL_SetPosition(UnityEngine.LineRenderer,System.Int32,UnityEngine.Vector3&)
-		void Register_UnityEngine_LineRenderer_INTERNAL_CALL_SetPosition();
-		Register_UnityEngine_LineRenderer_INTERNAL_CALL_SetPosition();
+		//System.Void UnityEngine.LineRenderer::SetPosition_Injected(System.Int32,UnityEngine.Vector3&)
+		void Register_UnityEngine_LineRenderer_SetPosition_Injected();
+		Register_UnityEngine_LineRenderer_SetPosition_Injected();
 
-		//System.Void UnityEngine.LineRenderer::set_numPositions(System.Int32)
-		void Register_UnityEngine_LineRenderer_set_numPositions();
-		Register_UnityEngine_LineRenderer_set_numPositions();
+		//System.Void UnityEngine.LineRenderer::set_positionCount(System.Int32)
+		void Register_UnityEngine_LineRenderer_set_positionCount();
+		Register_UnityEngine_LineRenderer_set_positionCount();
 
 	//End Registrations for type : UnityEngine.LineRenderer
 
@@ -1662,13 +1626,25 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Material_EnableKeyword();
 		Register_UnityEngine_Material_EnableKeyword();
 
+		//System.Void UnityEngine.Material::INTERNAL_CALL_SetColorImpl(UnityEngine.Material,System.Int32,UnityEngine.Color&)
+		void Register_UnityEngine_Material_INTERNAL_CALL_SetColorImpl();
+		Register_UnityEngine_Material_INTERNAL_CALL_SetColorImpl();
+
 		//System.Void UnityEngine.Material::Internal_CreateWithMaterial(UnityEngine.Material,UnityEngine.Material)
 		void Register_UnityEngine_Material_Internal_CreateWithMaterial();
 		Register_UnityEngine_Material_Internal_CreateWithMaterial();
 
+		//System.Void UnityEngine.Material::Internal_CreateWithShader(UnityEngine.Material,UnityEngine.Shader)
+		void Register_UnityEngine_Material_Internal_CreateWithShader();
+		Register_UnityEngine_Material_Internal_CreateWithShader();
+
 		//System.Void UnityEngine.Material::SetIntImpl(System.Int32,System.Int32)
 		void Register_UnityEngine_Material_SetIntImpl();
 		Register_UnityEngine_Material_SetIntImpl();
+
+		//System.Void UnityEngine.Material::SetTextureImpl(System.Int32,UnityEngine.Texture)
+		void Register_UnityEngine_Material_SetTextureImpl();
+		Register_UnityEngine_Material_SetTextureImpl();
 
 		//UnityEngine.Texture UnityEngine.Material::GetTextureImpl(System.Int32)
 		void Register_UnityEngine_Material_GetTextureImpl();
@@ -1677,10 +1653,6 @@ void RegisterAllStrippedInternalCalls()
 	//End Registrations for type : UnityEngine.Material
 
 	//Start Registrations for type : UnityEngine.Mesh
-
-		//System.Array UnityEngine.Mesh::ExtractArrayFromList(System.Object)
-		void Register_UnityEngine_Mesh_ExtractArrayFromList();
-		Register_UnityEngine_Mesh_ExtractArrayFromList();
 
 		//System.Array UnityEngine.Mesh::GetAllocArrayFromChannelImpl(UnityEngine.Mesh/InternalShaderChannel,UnityEngine.Mesh/InternalVertexChannelType,System.Int32)
 		void Register_UnityEngine_Mesh_GetAllocArrayFromChannelImpl();
@@ -1698,89 +1670,53 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Mesh_get_subMeshCount();
 		Register_UnityEngine_Mesh_get_subMeshCount();
 
-		//System.Int32[] UnityEngine.Mesh::GetIndicesImpl(System.Int32)
+		//System.Int32[] UnityEngine.Mesh::GetIndicesImpl(System.Int32,System.Boolean)
 		void Register_UnityEngine_Mesh_GetIndicesImpl();
 		Register_UnityEngine_Mesh_GetIndicesImpl();
 
-		//System.Void UnityEngine.Mesh::Clear(System.Boolean)
-		void Register_UnityEngine_Mesh_Clear();
-		Register_UnityEngine_Mesh_Clear();
+		//System.Void UnityEngine.Mesh::ClearImpl(System.Boolean)
+		void Register_UnityEngine_Mesh_ClearImpl();
+		Register_UnityEngine_Mesh_ClearImpl();
 
 		//System.Void UnityEngine.Mesh::Internal_Create(UnityEngine.Mesh)
 		void Register_UnityEngine_Mesh_Internal_Create();
 		Register_UnityEngine_Mesh_Internal_Create();
 
-		//System.Void UnityEngine.Mesh::PrintErrorBadSubmeshIndexIndices()
-		void Register_UnityEngine_Mesh_PrintErrorBadSubmeshIndexIndices();
-		Register_UnityEngine_Mesh_PrintErrorBadSubmeshIndexIndices();
+		//System.Void UnityEngine.Mesh::PrintErrorCantAccessChannel(UnityEngine.Mesh/InternalShaderChannel)
+		void Register_UnityEngine_Mesh_PrintErrorCantAccessChannel();
+		Register_UnityEngine_Mesh_PrintErrorCantAccessChannel();
 
-		//System.Void UnityEngine.Mesh::PrintErrorBadSubmeshIndexTriangles()
-		void Register_UnityEngine_Mesh_PrintErrorBadSubmeshIndexTriangles();
-		Register_UnityEngine_Mesh_PrintErrorBadSubmeshIndexTriangles();
-
-		//System.Void UnityEngine.Mesh::PrintErrorCantAccessMesh(UnityEngine.Mesh/InternalShaderChannel)
-		void Register_UnityEngine_Mesh_PrintErrorCantAccessMesh();
-		Register_UnityEngine_Mesh_PrintErrorCantAccessMesh();
-
-		//System.Void UnityEngine.Mesh::PrintErrorCantAccessMeshForIndices()
-		void Register_UnityEngine_Mesh_PrintErrorCantAccessMeshForIndices();
-		Register_UnityEngine_Mesh_PrintErrorCantAccessMeshForIndices();
-
-		//System.Void UnityEngine.Mesh::RecalculateBounds()
-		void Register_UnityEngine_Mesh_RecalculateBounds();
-		Register_UnityEngine_Mesh_RecalculateBounds();
+		//System.Void UnityEngine.Mesh::RecalculateBoundsImpl()
+		void Register_UnityEngine_Mesh_RecalculateBoundsImpl();
+		Register_UnityEngine_Mesh_RecalculateBoundsImpl();
 
 		//System.Void UnityEngine.Mesh::SetArrayForChannelImpl(UnityEngine.Mesh/InternalShaderChannel,UnityEngine.Mesh/InternalVertexChannelType,System.Int32,System.Array,System.Int32)
 		void Register_UnityEngine_Mesh_SetArrayForChannelImpl();
 		Register_UnityEngine_Mesh_SetArrayForChannelImpl();
 
-		//System.Void UnityEngine.Mesh::SetTrianglesImpl(System.Int32,System.Array,System.Int32,System.Boolean)
-		void Register_UnityEngine_Mesh_SetTrianglesImpl();
-		Register_UnityEngine_Mesh_SetTrianglesImpl();
+		//System.Void UnityEngine.Mesh::SetIndicesImpl(System.Int32,UnityEngine.MeshTopology,System.Array,System.Int32,System.Boolean,System.Int32)
+		void Register_UnityEngine_Mesh_SetIndicesImpl();
+		Register_UnityEngine_Mesh_SetIndicesImpl();
+
+		//System.Void UnityEngine.Mesh::set_bounds_Injected(UnityEngine.Bounds&)
+		void Register_UnityEngine_Mesh_set_bounds_Injected();
+		Register_UnityEngine_Mesh_set_bounds_Injected();
 
 	//End Registrations for type : UnityEngine.Mesh
 
+	//Start Registrations for type : UnityEngine.MeshFilter
+
+		//System.Void UnityEngine.MeshFilter::set_sharedMesh(UnityEngine.Mesh)
+		void Register_UnityEngine_MeshFilter_set_sharedMesh();
+		Register_UnityEngine_MeshFilter_set_sharedMesh();
+
+	//End Registrations for type : UnityEngine.MeshFilter
+
 	//Start Registrations for type : UnityEngine.MonoBehaviour
-
-		//System.Boolean UnityEngine.MonoBehaviour::Internal_IsInvokingAll()
-		void Register_UnityEngine_MonoBehaviour_Internal_IsInvokingAll();
-		Register_UnityEngine_MonoBehaviour_Internal_IsInvokingAll();
-
-		//System.Boolean UnityEngine.MonoBehaviour::IsInvoking(System.String)
-		void Register_UnityEngine_MonoBehaviour_IsInvoking();
-		Register_UnityEngine_MonoBehaviour_IsInvoking();
-
-		//System.Boolean UnityEngine.MonoBehaviour::get_useGUILayout()
-		void Register_UnityEngine_MonoBehaviour_get_useGUILayout();
-		Register_UnityEngine_MonoBehaviour_get_useGUILayout();
-
-		//System.String UnityEngine.MonoBehaviour::GetScriptClassName()
-		void Register_UnityEngine_MonoBehaviour_GetScriptClassName();
-		Register_UnityEngine_MonoBehaviour_GetScriptClassName();
-
-		//System.Void UnityEngine.MonoBehaviour::CancelInvoke(System.String)
-		void Register_UnityEngine_MonoBehaviour_CancelInvoke();
-		Register_UnityEngine_MonoBehaviour_CancelInvoke();
-
-		//System.Void UnityEngine.MonoBehaviour::Internal_CancelInvokeAll()
-		void Register_UnityEngine_MonoBehaviour_Internal_CancelInvokeAll();
-		Register_UnityEngine_MonoBehaviour_Internal_CancelInvokeAll();
 
 		//System.Void UnityEngine.MonoBehaviour::Invoke(System.String,System.Single)
 		void Register_UnityEngine_MonoBehaviour_Invoke();
 		Register_UnityEngine_MonoBehaviour_Invoke();
-
-		//System.Void UnityEngine.MonoBehaviour::InvokeRepeating(System.String,System.Single,System.Single)
-		void Register_UnityEngine_MonoBehaviour_InvokeRepeating();
-		Register_UnityEngine_MonoBehaviour_InvokeRepeating();
-
-		//System.Void UnityEngine.MonoBehaviour::StopAllCoroutines()
-		void Register_UnityEngine_MonoBehaviour_StopAllCoroutines();
-		Register_UnityEngine_MonoBehaviour_StopAllCoroutines();
-
-		//System.Void UnityEngine.MonoBehaviour::StopCoroutine(System.String)
-		void Register_UnityEngine_MonoBehaviour_StopCoroutine();
-		Register_UnityEngine_MonoBehaviour_StopCoroutine();
 
 		//System.Void UnityEngine.MonoBehaviour::StopCoroutineViaEnumerator_Auto(System.Collections.IEnumerator)
 		void Register_UnityEngine_MonoBehaviour_StopCoroutineViaEnumerator_Auto();
@@ -1790,109 +1726,141 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_MonoBehaviour_StopCoroutine_Auto();
 		Register_UnityEngine_MonoBehaviour_StopCoroutine_Auto();
 
-		//System.Void UnityEngine.MonoBehaviour::set_useGUILayout(System.Boolean)
-		void Register_UnityEngine_MonoBehaviour_set_useGUILayout();
-		Register_UnityEngine_MonoBehaviour_set_useGUILayout();
-
-		//UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine(System.String,System.Object)
-		void Register_UnityEngine_MonoBehaviour_StartCoroutine();
-		Register_UnityEngine_MonoBehaviour_StartCoroutine();
-
 		//UnityEngine.Coroutine UnityEngine.MonoBehaviour::StartCoroutine_Auto_Internal(System.Collections.IEnumerator)
 		void Register_UnityEngine_MonoBehaviour_StartCoroutine_Auto_Internal();
 		Register_UnityEngine_MonoBehaviour_StartCoroutine_Auto_Internal();
 
 	//End Registrations for type : UnityEngine.MonoBehaviour
 
-	//Start Registrations for type : UnityEngine.NetworkMessageInfo
+	//Start Registrations for type : UnityEngine.Networking.DownloadHandler
 
-		//UnityEngine.NetworkView UnityEngine.NetworkMessageInfo::NullNetworkView()
-		void Register_UnityEngine_NetworkMessageInfo_NullNetworkView();
-		Register_UnityEngine_NetworkMessageInfo_NullNetworkView();
+		//System.Byte[] UnityEngine.Networking.DownloadHandler::InternalGetByteArray(UnityEngine.Networking.DownloadHandler)
+		void Register_UnityEngine_Networking_DownloadHandler_InternalGetByteArray();
+		Register_UnityEngine_Networking_DownloadHandler_InternalGetByteArray();
 
-	//End Registrations for type : UnityEngine.NetworkMessageInfo
+		//System.String UnityEngine.Networking.DownloadHandler::GetContentType()
+		void Register_UnityEngine_Networking_DownloadHandler_GetContentType();
+		Register_UnityEngine_Networking_DownloadHandler_GetContentType();
 
-	//Start Registrations for type : UnityEngine.NetworkPlayer
+		//System.Void UnityEngine.Networking.DownloadHandler::Release()
+		void Register_UnityEngine_Networking_DownloadHandler_Release();
+		Register_UnityEngine_Networking_DownloadHandler_Release();
 
-		//System.Int32 UnityEngine.NetworkPlayer::Internal_GetExternalPort()
-		void Register_UnityEngine_NetworkPlayer_Internal_GetExternalPort();
-		Register_UnityEngine_NetworkPlayer_Internal_GetExternalPort();
+	//End Registrations for type : UnityEngine.Networking.DownloadHandler
 
-		//System.Int32 UnityEngine.NetworkPlayer::Internal_GetLocalPort()
-		void Register_UnityEngine_NetworkPlayer_Internal_GetLocalPort();
-		Register_UnityEngine_NetworkPlayer_Internal_GetLocalPort();
+	//Start Registrations for type : UnityEngine.Networking.DownloadHandlerBuffer
 
-		//System.Int32 UnityEngine.NetworkPlayer::Internal_GetPlayerIndex()
-		void Register_UnityEngine_NetworkPlayer_Internal_GetPlayerIndex();
-		Register_UnityEngine_NetworkPlayer_Internal_GetPlayerIndex();
+		//System.IntPtr UnityEngine.Networking.DownloadHandlerBuffer::Create(UnityEngine.Networking.DownloadHandlerBuffer)
+		void Register_UnityEngine_Networking_DownloadHandlerBuffer_Create();
+		Register_UnityEngine_Networking_DownloadHandlerBuffer_Create();
 
-		//System.Int32 UnityEngine.NetworkPlayer::Internal_GetPort(System.Int32)
-		void Register_UnityEngine_NetworkPlayer_Internal_GetPort();
-		Register_UnityEngine_NetworkPlayer_Internal_GetPort();
+	//End Registrations for type : UnityEngine.Networking.DownloadHandlerBuffer
 
-		//System.String UnityEngine.NetworkPlayer::Internal_GetExternalIP()
-		void Register_UnityEngine_NetworkPlayer_Internal_GetExternalIP();
-		Register_UnityEngine_NetworkPlayer_Internal_GetExternalIP();
+	//Start Registrations for type : UnityEngine.Networking.UnityWebRequest
 
-		//System.String UnityEngine.NetworkPlayer::Internal_GetGUID(System.Int32)
-		void Register_UnityEngine_NetworkPlayer_Internal_GetGUID();
-		Register_UnityEngine_NetworkPlayer_Internal_GetGUID();
+		//System.Boolean UnityEngine.Networking.UnityWebRequest::get_isDone()
+		void Register_UnityEngine_Networking_UnityWebRequest_get_isDone();
+		Register_UnityEngine_Networking_UnityWebRequest_get_isDone();
 
-		//System.String UnityEngine.NetworkPlayer::Internal_GetIPAddress(System.Int32)
-		void Register_UnityEngine_NetworkPlayer_Internal_GetIPAddress();
-		Register_UnityEngine_NetworkPlayer_Internal_GetIPAddress();
+		//System.Boolean UnityEngine.Networking.UnityWebRequest::get_isHttpError()
+		void Register_UnityEngine_Networking_UnityWebRequest_get_isHttpError();
+		Register_UnityEngine_Networking_UnityWebRequest_get_isHttpError();
 
-		//System.String UnityEngine.NetworkPlayer::Internal_GetLocalGUID()
-		void Register_UnityEngine_NetworkPlayer_Internal_GetLocalGUID();
-		Register_UnityEngine_NetworkPlayer_Internal_GetLocalGUID();
+		//System.Boolean UnityEngine.Networking.UnityWebRequest::get_isModifiable()
+		void Register_UnityEngine_Networking_UnityWebRequest_get_isModifiable();
+		Register_UnityEngine_Networking_UnityWebRequest_get_isModifiable();
 
-		//System.String UnityEngine.NetworkPlayer::Internal_GetLocalIP()
-		void Register_UnityEngine_NetworkPlayer_Internal_GetLocalIP();
-		Register_UnityEngine_NetworkPlayer_Internal_GetLocalIP();
+		//System.Boolean UnityEngine.Networking.UnityWebRequest::get_isNetworkError()
+		void Register_UnityEngine_Networking_UnityWebRequest_get_isNetworkError();
+		Register_UnityEngine_Networking_UnityWebRequest_get_isNetworkError();
 
-	//End Registrations for type : UnityEngine.NetworkPlayer
+		//System.Int64 UnityEngine.Networking.UnityWebRequest::get_responseCode()
+		void Register_UnityEngine_Networking_UnityWebRequest_get_responseCode();
+		Register_UnityEngine_Networking_UnityWebRequest_get_responseCode();
 
-	//Start Registrations for type : UnityEngine.NetworkView
+		//System.IntPtr UnityEngine.Networking.UnityWebRequest::Create()
+		void Register_UnityEngine_Networking_UnityWebRequest_Create();
+		Register_UnityEngine_Networking_UnityWebRequest_Create();
 
-		//UnityEngine.NetworkView UnityEngine.NetworkView::INTERNAL_CALL_Find(UnityEngine.NetworkViewID&)
-		void Register_UnityEngine_NetworkView_INTERNAL_CALL_Find();
-		Register_UnityEngine_NetworkView_INTERNAL_CALL_Find();
+		//System.String UnityEngine.Networking.UnityWebRequest::GetUrl()
+		void Register_UnityEngine_Networking_UnityWebRequest_GetUrl();
+		Register_UnityEngine_Networking_UnityWebRequest_GetUrl();
 
-	//End Registrations for type : UnityEngine.NetworkView
+		//System.String UnityEngine.Networking.UnityWebRequest::GetWebErrorString(UnityEngine.Networking.UnityWebRequest/UnityWebRequestError)
+		void Register_UnityEngine_Networking_UnityWebRequest_GetWebErrorString();
+		Register_UnityEngine_Networking_UnityWebRequest_GetWebErrorString();
 
-	//Start Registrations for type : UnityEngine.NetworkViewID
+		//System.Void UnityEngine.Networking.UnityWebRequest::Abort()
+		void Register_UnityEngine_Networking_UnityWebRequest_Abort();
+		Register_UnityEngine_Networking_UnityWebRequest_Abort();
 
-		//System.Boolean UnityEngine.NetworkViewID::INTERNAL_CALL_Internal_Compare(UnityEngine.NetworkViewID&,UnityEngine.NetworkViewID&)
-		void Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_Compare();
-		Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_Compare();
+		//System.Void UnityEngine.Networking.UnityWebRequest::Release()
+		void Register_UnityEngine_Networking_UnityWebRequest_Release();
+		Register_UnityEngine_Networking_UnityWebRequest_Release();
 
-		//System.Boolean UnityEngine.NetworkViewID::INTERNAL_CALL_Internal_IsMine(UnityEngine.NetworkViewID&)
-		void Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_IsMine();
-		Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_IsMine();
+		//UnityEngine.Networking.UnityWebRequest/UnityWebRequestError UnityEngine.Networking.UnityWebRequest::GetError()
+		void Register_UnityEngine_Networking_UnityWebRequest_GetError();
+		Register_UnityEngine_Networking_UnityWebRequest_GetError();
 
-		//System.String UnityEngine.NetworkViewID::INTERNAL_CALL_Internal_GetString(UnityEngine.NetworkViewID&)
-		void Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_GetString();
-		Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_GetString();
+		//UnityEngine.Networking.UnityWebRequest/UnityWebRequestError UnityEngine.Networking.UnityWebRequest::InternalSetRequestHeader(System.String,System.String)
+		void Register_UnityEngine_Networking_UnityWebRequest_InternalSetRequestHeader();
+		Register_UnityEngine_Networking_UnityWebRequest_InternalSetRequestHeader();
 
-		//System.Void UnityEngine.NetworkViewID::INTERNAL_CALL_Internal_GetOwner(UnityEngine.NetworkViewID&,UnityEngine.NetworkPlayer&)
-		void Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_GetOwner();
-		Register_UnityEngine_NetworkViewID_INTERNAL_CALL_Internal_GetOwner();
+		//UnityEngine.Networking.UnityWebRequest/UnityWebRequestError UnityEngine.Networking.UnityWebRequest::SetCustomMethod(System.String)
+		void Register_UnityEngine_Networking_UnityWebRequest_SetCustomMethod();
+		Register_UnityEngine_Networking_UnityWebRequest_SetCustomMethod();
 
-		//System.Void UnityEngine.NetworkViewID::INTERNAL_get_unassigned(UnityEngine.NetworkViewID&)
-		void Register_UnityEngine_NetworkViewID_INTERNAL_get_unassigned();
-		Register_UnityEngine_NetworkViewID_INTERNAL_get_unassigned();
+		//UnityEngine.Networking.UnityWebRequest/UnityWebRequestError UnityEngine.Networking.UnityWebRequest::SetDownloadHandler(UnityEngine.Networking.DownloadHandler)
+		void Register_UnityEngine_Networking_UnityWebRequest_SetDownloadHandler();
+		Register_UnityEngine_Networking_UnityWebRequest_SetDownloadHandler();
 
-	//End Registrations for type : UnityEngine.NetworkViewID
+		//UnityEngine.Networking.UnityWebRequest/UnityWebRequestError UnityEngine.Networking.UnityWebRequest::SetMethod(UnityEngine.Networking.UnityWebRequest/UnityWebRequestMethod)
+		void Register_UnityEngine_Networking_UnityWebRequest_SetMethod();
+		Register_UnityEngine_Networking_UnityWebRequest_SetMethod();
+
+		//UnityEngine.Networking.UnityWebRequest/UnityWebRequestError UnityEngine.Networking.UnityWebRequest::SetUploadHandler(UnityEngine.Networking.UploadHandler)
+		void Register_UnityEngine_Networking_UnityWebRequest_SetUploadHandler();
+		Register_UnityEngine_Networking_UnityWebRequest_SetUploadHandler();
+
+		//UnityEngine.Networking.UnityWebRequest/UnityWebRequestError UnityEngine.Networking.UnityWebRequest::SetUrl(System.String)
+		void Register_UnityEngine_Networking_UnityWebRequest_SetUrl();
+		Register_UnityEngine_Networking_UnityWebRequest_SetUrl();
+
+		//UnityEngine.Networking.UnityWebRequestAsyncOperation UnityEngine.Networking.UnityWebRequest::BeginWebRequest()
+		void Register_UnityEngine_Networking_UnityWebRequest_BeginWebRequest();
+		Register_UnityEngine_Networking_UnityWebRequest_BeginWebRequest();
+
+	//End Registrations for type : UnityEngine.Networking.UnityWebRequest
+
+	//Start Registrations for type : UnityEngine.Networking.UploadHandler
+
+		//System.Void UnityEngine.Networking.UploadHandler::Release()
+		void Register_UnityEngine_Networking_UploadHandler_Release();
+		Register_UnityEngine_Networking_UploadHandler_Release();
+
+	//End Registrations for type : UnityEngine.Networking.UploadHandler
+
+	//Start Registrations for type : UnityEngine.Networking.UploadHandlerRaw
+
+		//System.IntPtr UnityEngine.Networking.UploadHandlerRaw::Create(UnityEngine.Networking.UploadHandlerRaw,System.Byte[])
+		void Register_UnityEngine_Networking_UploadHandlerRaw_Create();
+		Register_UnityEngine_Networking_UploadHandlerRaw_Create();
+
+		//System.Void UnityEngine.Networking.UploadHandlerRaw::InternalSetContentType(System.String)
+		void Register_UnityEngine_Networking_UploadHandlerRaw_InternalSetContentType();
+		Register_UnityEngine_Networking_UploadHandlerRaw_InternalSetContentType();
+
+	//End Registrations for type : UnityEngine.Networking.UploadHandlerRaw
+
+	//Start Registrations for type : UnityEngine.NoAllocHelpers
+
+		//System.Array UnityEngine.NoAllocHelpers::ExtractArrayFromList(System.Object)
+		void Register_UnityEngine_NoAllocHelpers_ExtractArrayFromList();
+		Register_UnityEngine_NoAllocHelpers_ExtractArrayFromList();
+
+	//End Registrations for type : UnityEngine.NoAllocHelpers
 
 	//Start Registrations for type : UnityEngine.Object
-
-		//System.Boolean UnityEngine.Object::DoesObjectWithInstanceIDExist(System.Int32)
-		void Register_UnityEngine_Object_DoesObjectWithInstanceIDExist();
-		Register_UnityEngine_Object_DoesObjectWithInstanceIDExist();
-
-		//System.Int32 UnityEngine.Object::GetOffsetOfInstanceIDInCPlusPlusObject()
-		void Register_UnityEngine_Object_GetOffsetOfInstanceIDInCPlusPlusObject();
-		Register_UnityEngine_Object_GetOffsetOfInstanceIDInCPlusPlusObject();
 
 		//System.String UnityEngine.Object::ToString()
 		void Register_UnityEngine_Object_ToString();
@@ -1910,17 +1878,9 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Object_DestroyImmediate();
 		Register_UnityEngine_Object_DestroyImmediate();
 
-		//System.Void UnityEngine.Object::DestroyObject(UnityEngine.Object,System.Single)
-		void Register_UnityEngine_Object_DestroyObject();
-		Register_UnityEngine_Object_DestroyObject();
-
 		//System.Void UnityEngine.Object::DontDestroyOnLoad(UnityEngine.Object)
 		void Register_UnityEngine_Object_DontDestroyOnLoad();
 		Register_UnityEngine_Object_DontDestroyOnLoad();
-
-		//System.Void UnityEngine.Object::EnsureRunningOnMainThread()
-		void Register_UnityEngine_Object_EnsureRunningOnMainThread();
-		Register_UnityEngine_Object_EnsureRunningOnMainThread();
 
 		//System.Void UnityEngine.Object::set_hideFlags(UnityEngine.HideFlags)
 		void Register_UnityEngine_Object_set_hideFlags();
@@ -1930,17 +1890,9 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Object_set_name();
 		Register_UnityEngine_Object_set_name();
 
-		//UnityEngine.HideFlags UnityEngine.Object::get_hideFlags()
-		void Register_UnityEngine_Object_get_hideFlags();
-		Register_UnityEngine_Object_get_hideFlags();
-
 		//UnityEngine.Object UnityEngine.Object::INTERNAL_CALL_Internal_InstantiateSingle(UnityEngine.Object,UnityEngine.Vector3&,UnityEngine.Quaternion&)
 		void Register_UnityEngine_Object_INTERNAL_CALL_Internal_InstantiateSingle();
 		Register_UnityEngine_Object_INTERNAL_CALL_Internal_InstantiateSingle();
-
-		//UnityEngine.Object UnityEngine.Object::INTERNAL_CALL_Internal_InstantiateSingleWithParent(UnityEngine.Object,UnityEngine.Transform,UnityEngine.Vector3&,UnityEngine.Quaternion&)
-		void Register_UnityEngine_Object_INTERNAL_CALL_Internal_InstantiateSingleWithParent();
-		Register_UnityEngine_Object_INTERNAL_CALL_Internal_InstantiateSingleWithParent();
 
 		//UnityEngine.Object UnityEngine.Object::Internal_CloneSingle(UnityEngine.Object)
 		void Register_UnityEngine_Object_Internal_CloneSingle();
@@ -1954,15 +1906,23 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Object_FindObjectsOfType();
 		Register_UnityEngine_Object_FindObjectsOfType();
 
-		//UnityEngine.Object[] UnityEngine.Object::FindObjectsOfTypeIncludingAssets(System.Type)
-		void Register_UnityEngine_Object_FindObjectsOfTypeIncludingAssets();
-		Register_UnityEngine_Object_FindObjectsOfTypeIncludingAssets();
-
-		//UnityEngine.Object[] UnityEngine.Object::FindSceneObjectsOfType(System.Type)
-		void Register_UnityEngine_Object_FindSceneObjectsOfType();
-		Register_UnityEngine_Object_FindSceneObjectsOfType();
-
 	//End Registrations for type : UnityEngine.Object
+
+	//Start Registrations for type : UnityEngine.Physics
+
+		//System.Boolean UnityEngine.Physics::INTERNAL_CALL_Internal_Raycast(UnityEngine.Vector3&,UnityEngine.Vector3&,UnityEngine.RaycastHit&,System.Single,System.Int32,UnityEngine.QueryTriggerInteraction)
+		void Register_UnityEngine_Physics_INTERNAL_CALL_Internal_Raycast();
+		Register_UnityEngine_Physics_INTERNAL_CALL_Internal_Raycast();
+
+		//System.Boolean UnityEngine.Physics::INTERNAL_CALL_Internal_RaycastTest(UnityEngine.Vector3&,UnityEngine.Vector3&,System.Single,System.Int32,UnityEngine.QueryTriggerInteraction)
+		void Register_UnityEngine_Physics_INTERNAL_CALL_Internal_RaycastTest();
+		Register_UnityEngine_Physics_INTERNAL_CALL_Internal_RaycastTest();
+
+		//UnityEngine.RaycastHit[] UnityEngine.Physics::INTERNAL_CALL_RaycastAll(UnityEngine.Vector3&,UnityEngine.Vector3&,System.Single,System.Int32,UnityEngine.QueryTriggerInteraction)
+		void Register_UnityEngine_Physics_INTERNAL_CALL_RaycastAll();
+		Register_UnityEngine_Physics_INTERNAL_CALL_RaycastAll();
+
+	//End Registrations for type : UnityEngine.Physics
 
 	//Start Registrations for type : UnityEngine.Physics2D
 
@@ -1978,89 +1938,45 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Physics2D_INTERNAL_CALL_Internal_Raycast();
 		Register_UnityEngine_Physics2D_INTERNAL_CALL_Internal_Raycast();
 
-		//UnityEngine.Collider2D UnityEngine.Physics2D::GetColliderFromInstanceID(System.Int32)
-		void Register_UnityEngine_Physics2D_GetColliderFromInstanceID();
-		Register_UnityEngine_Physics2D_GetColliderFromInstanceID();
-
 		//UnityEngine.RaycastHit2D[] UnityEngine.Physics2D::INTERNAL_CALL_GetRayIntersectionAll(UnityEngine.Ray&,System.Single,System.Int32)
 		void Register_UnityEngine_Physics2D_INTERNAL_CALL_GetRayIntersectionAll();
 		Register_UnityEngine_Physics2D_INTERNAL_CALL_GetRayIntersectionAll();
 
-		//UnityEngine.Rigidbody2D UnityEngine.Physics2D::GetRigidbodyFromInstanceID(System.Int32)
-		void Register_UnityEngine_Physics2D_GetRigidbodyFromInstanceID();
-		Register_UnityEngine_Physics2D_GetRigidbodyFromInstanceID();
-
 	//End Registrations for type : UnityEngine.Physics2D
-
-	//Start Registrations for type : UnityEngine.Playables.AudioPlayableGraphExtensions
-
-		//System.Boolean UnityEngine.Playables.AudioPlayableGraphExtensions::INTERNAL_CALL_InternalCreateAudioOutput(UnityEngine.Playables.PlayableGraph&,System.String,UnityEngine.Playables.PlayableOutputHandle&)
-		void Register_UnityEngine_Playables_AudioPlayableGraphExtensions_INTERNAL_CALL_InternalCreateAudioOutput();
-		Register_UnityEngine_Playables_AudioPlayableGraphExtensions_INTERNAL_CALL_InternalCreateAudioOutput();
-
-	//End Registrations for type : UnityEngine.Playables.AudioPlayableGraphExtensions
-
-	//Start Registrations for type : UnityEngine.Playables.PlayableGraph
-
-		//System.Boolean UnityEngine.Playables.PlayableGraph::INTERNAL_CALL_CreatePlayableHandleInternal(UnityEngine.Playables.PlayableGraph&,UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Playables_PlayableGraph_INTERNAL_CALL_CreatePlayableHandleInternal();
-		Register_UnityEngine_Playables_PlayableGraph_INTERNAL_CALL_CreatePlayableHandleInternal();
-
-		//System.Boolean UnityEngine.Playables.PlayableGraph::INTERNAL_CALL_CreateScriptOutputInternal(UnityEngine.Playables.PlayableGraph&,System.String,UnityEngine.Playables.PlayableOutputHandle&)
-		void Register_UnityEngine_Playables_PlayableGraph_INTERNAL_CALL_CreateScriptOutputInternal();
-		Register_UnityEngine_Playables_PlayableGraph_INTERNAL_CALL_CreateScriptOutputInternal();
-
-	//End Registrations for type : UnityEngine.Playables.PlayableGraph
 
 	//Start Registrations for type : UnityEngine.Playables.PlayableHandle
 
-		//System.Boolean UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_IsValidInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_IsValidInternal();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_IsValidInternal();
+		//System.Boolean UnityEngine.Playables.PlayableHandle::IsValid_Injected(UnityEngine.Playables.PlayableHandle&)
+		void Register_UnityEngine_Playables_PlayableHandle_IsValid_Injected();
+		Register_UnityEngine_Playables_PlayableHandle_IsValid_Injected();
 
-		//System.Int32 UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_GetInputCountInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_GetInputCountInternal();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_GetInputCountInternal();
-
-		//System.Type UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_GetPlayableTypeOf(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_GetPlayableTypeOf();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_GetPlayableTypeOf();
-
-		//System.Void UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_SetDurationInternal(UnityEngine.Playables.PlayableHandle&,System.Double)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetDurationInternal();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetDurationInternal();
-
-		//System.Void UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_SetInputCountInternal(UnityEngine.Playables.PlayableHandle&,System.Int32)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetInputCountInternal();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetInputCountInternal();
-
-		//System.Void UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_SetPlayStateInternal(UnityEngine.Playables.PlayableHandle&,UnityEngine.Playables.PlayState)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetPlayStateInternal();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetPlayStateInternal();
-
-		//System.Void UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_SetTimeInternal(UnityEngine.Playables.PlayableHandle&,System.Double)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetTimeInternal();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_SetTimeInternal();
-
-		//UnityEngine.Playables.PlayState UnityEngine.Playables.PlayableHandle::INTERNAL_CALL_GetPlayStateInternal(UnityEngine.Playables.PlayableHandle&)
-		void Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_GetPlayStateInternal();
-		Register_UnityEngine_Playables_PlayableHandle_INTERNAL_CALL_GetPlayStateInternal();
+		//System.Type UnityEngine.Playables.PlayableHandle::GetPlayableType_Injected(UnityEngine.Playables.PlayableHandle&)
+		void Register_UnityEngine_Playables_PlayableHandle_GetPlayableType_Injected();
+		Register_UnityEngine_Playables_PlayableHandle_GetPlayableType_Injected();
 
 	//End Registrations for type : UnityEngine.Playables.PlayableHandle
 
-	//Start Registrations for type : UnityEngine.Playables.PlayableOutputHandle
+	//Start Registrations for type : UnityEngine.PropertyNameUtils
 
-		//System.Boolean UnityEngine.Playables.PlayableOutputHandle::INTERNAL_CALL_IsValidInternal(UnityEngine.Playables.PlayableOutputHandle&)
-		void Register_UnityEngine_Playables_PlayableOutputHandle_INTERNAL_CALL_IsValidInternal();
-		Register_UnityEngine_Playables_PlayableOutputHandle_INTERNAL_CALL_IsValidInternal();
+		//System.Void UnityEngine.PropertyNameUtils::PropertyNameFromString_Injected(System.String,UnityEngine.PropertyName&)
+		void Register_UnityEngine_PropertyNameUtils_PropertyNameFromString_Injected();
+		Register_UnityEngine_PropertyNameUtils_PropertyNameFromString_Injected();
 
-		//System.Type UnityEngine.Playables.PlayableOutputHandle::INTERNAL_CALL_GetPlayableOutputTypeOf(UnityEngine.Playables.PlayableOutputHandle&)
-		void Register_UnityEngine_Playables_PlayableOutputHandle_INTERNAL_CALL_GetPlayableOutputTypeOf();
-		Register_UnityEngine_Playables_PlayableOutputHandle_INTERNAL_CALL_GetPlayableOutputTypeOf();
-
-	//End Registrations for type : UnityEngine.Playables.PlayableOutputHandle
+	//End Registrations for type : UnityEngine.PropertyNameUtils
 
 	//Start Registrations for type : UnityEngine.Quaternion
+
+		//System.Void UnityEngine.Quaternion::INTERNAL_CALL_AngleAxis(System.Single,UnityEngine.Vector3&,UnityEngine.Quaternion&)
+		void Register_UnityEngine_Quaternion_INTERNAL_CALL_AngleAxis();
+		Register_UnityEngine_Quaternion_INTERNAL_CALL_AngleAxis();
+
+		//System.Void UnityEngine.Quaternion::INTERNAL_CALL_Internal_FromEulerRad(UnityEngine.Vector3&,UnityEngine.Quaternion&)
+		void Register_UnityEngine_Quaternion_INTERNAL_CALL_Internal_FromEulerRad();
+		Register_UnityEngine_Quaternion_INTERNAL_CALL_Internal_FromEulerRad();
+
+		//System.Void UnityEngine.Quaternion::INTERNAL_CALL_Internal_ToEulerRad(UnityEngine.Quaternion&,UnityEngine.Vector3&)
+		void Register_UnityEngine_Quaternion_INTERNAL_CALL_Internal_ToEulerRad();
+		Register_UnityEngine_Quaternion_INTERNAL_CALL_Internal_ToEulerRad();
 
 		//System.Void UnityEngine.Quaternion::INTERNAL_CALL_Inverse(UnityEngine.Quaternion&,UnityEngine.Quaternion&)
 		void Register_UnityEngine_Quaternion_INTERNAL_CALL_Inverse();
@@ -2077,6 +1993,14 @@ void RegisterAllStrippedInternalCalls()
 		//System.Single UnityEngine.Random::Range(System.Single,System.Single)
 		void Register_UnityEngine_Random_Range();
 		Register_UnityEngine_Random_Range();
+
+		//System.Single UnityEngine.Random::get_value()
+		void Register_UnityEngine_Random_get_value();
+		Register_UnityEngine_Random_get_value();
+
+		//System.Void UnityEngine.Random::GetRandomUnitCircle(UnityEngine.Vector2&)
+		void Register_UnityEngine_Random_GetRandomUnitCircle();
+		Register_UnityEngine_Random_GetRandomUnitCircle();
 
 	//End Registrations for type : UnityEngine.Random
 
@@ -2109,6 +2033,14 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.RectOffset::Cleanup()
 		void Register_UnityEngine_RectOffset_Cleanup();
 		Register_UnityEngine_RectOffset_Cleanup();
+
+		//System.Void UnityEngine.RectOffset::INTERNAL_CALL_Add(UnityEngine.RectOffset,UnityEngine.Rect&,UnityEngine.Rect&)
+		void Register_UnityEngine_RectOffset_INTERNAL_CALL_Add();
+		Register_UnityEngine_RectOffset_INTERNAL_CALL_Add();
+
+		//System.Void UnityEngine.RectOffset::INTERNAL_CALL_Remove(UnityEngine.RectOffset,UnityEngine.Rect&,UnityEngine.Rect&)
+		void Register_UnityEngine_RectOffset_INTERNAL_CALL_Remove();
+		Register_UnityEngine_RectOffset_INTERNAL_CALL_Remove();
 
 		//System.Void UnityEngine.RectOffset::Init()
 		void Register_UnityEngine_RectOffset_Init();
@@ -2196,6 +2128,18 @@ void RegisterAllStrippedInternalCalls()
 
 	//End Registrations for type : UnityEngine.RectTransformUtility
 
+	//Start Registrations for type : UnityEngine.RemoteSettings
+
+		//System.Boolean UnityEngine.RemoteSettings::GetBool(System.String,System.Boolean)
+		void Register_UnityEngine_RemoteSettings_GetBool();
+		Register_UnityEngine_RemoteSettings_GetBool();
+
+		//System.Int32 UnityEngine.RemoteSettings::GetInt(System.String,System.Int32)
+		void Register_UnityEngine_RemoteSettings_GetInt();
+		Register_UnityEngine_RemoteSettings_GetInt();
+
+	//End Registrations for type : UnityEngine.RemoteSettings
+
 	//Start Registrations for type : UnityEngine.Renderer
 
 		//System.Int32 UnityEngine.Renderer::get_sortingLayerID()
@@ -2205,6 +2149,26 @@ void RegisterAllStrippedInternalCalls()
 		//System.Int32 UnityEngine.Renderer::get_sortingOrder()
 		void Register_UnityEngine_Renderer_get_sortingOrder();
 		Register_UnityEngine_Renderer_get_sortingOrder();
+
+		//System.Void UnityEngine.Renderer::SetMaterial(UnityEngine.Material)
+		void Register_UnityEngine_Renderer_SetMaterial();
+		Register_UnityEngine_Renderer_SetMaterial();
+
+		//System.Void UnityEngine.Renderer::set_enabled(System.Boolean)
+		void Register_UnityEngine_Renderer_set_enabled();
+		Register_UnityEngine_Renderer_set_enabled();
+
+		//System.Void UnityEngine.Renderer::set_sortingLayerID(System.Int32)
+		void Register_UnityEngine_Renderer_set_sortingLayerID();
+		Register_UnityEngine_Renderer_set_sortingLayerID();
+
+		//System.Void UnityEngine.Renderer::set_sortingOrder(System.Int32)
+		void Register_UnityEngine_Renderer_set_sortingOrder();
+		Register_UnityEngine_Renderer_set_sortingOrder();
+
+		//UnityEngine.Material UnityEngine.Renderer::GetMaterial()
+		void Register_UnityEngine_Renderer_GetMaterial();
+		Register_UnityEngine_Renderer_GetMaterial();
 
 	//End Registrations for type : UnityEngine.Renderer
 
@@ -2234,9 +2198,13 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.Rigidbody2D
 
-		//System.Void UnityEngine.Rigidbody2D::INTERNAL_CALL_AddForce(UnityEngine.Rigidbody2D,UnityEngine.Vector2&,UnityEngine.ForceMode2D)
-		void Register_UnityEngine_Rigidbody2D_INTERNAL_CALL_AddForce();
-		Register_UnityEngine_Rigidbody2D_INTERNAL_CALL_AddForce();
+		//System.Void UnityEngine.Rigidbody2D::AddForce_Injected(UnityEngine.Vector2&,UnityEngine.ForceMode2D)
+		void Register_UnityEngine_Rigidbody2D_AddForce_Injected();
+		Register_UnityEngine_Rigidbody2D_AddForce_Injected();
+
+		//System.Void UnityEngine.Rigidbody2D::get_velocity_Injected(UnityEngine.Vector2&)
+		void Register_UnityEngine_Rigidbody2D_get_velocity_Injected();
+		Register_UnityEngine_Rigidbody2D_get_velocity_Injected();
 
 	//End Registrations for type : UnityEngine.Rigidbody2D
 
@@ -2262,6 +2230,10 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.Screen
 
+		//System.Boolean UnityEngine.Screen::get_fullScreen()
+		void Register_UnityEngine_Screen_get_fullScreen();
+		Register_UnityEngine_Screen_get_fullScreen();
+
 		//System.Int32 UnityEngine.Screen::get_height()
 		void Register_UnityEngine_Screen_get_height();
 		Register_UnityEngine_Screen_get_height();
@@ -2274,6 +2246,14 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Screen_get_dpi();
 		Register_UnityEngine_Screen_get_dpi();
 
+		//System.Void UnityEngine.Screen::set_fullScreen(System.Boolean)
+		void Register_UnityEngine_Screen_set_fullScreen();
+		Register_UnityEngine_Screen_set_fullScreen();
+
+		//UnityEngine.ScreenOrientation UnityEngine.Screen::get_orientation()
+		void Register_UnityEngine_Screen_get_orientation();
+		Register_UnityEngine_Screen_get_orientation();
+
 	//End Registrations for type : UnityEngine.Screen
 
 	//Start Registrations for type : UnityEngine.ScriptableObject
@@ -2281,10 +2261,6 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.ScriptableObject::Internal_CreateScriptableObject(UnityEngine.ScriptableObject)
 		void Register_UnityEngine_ScriptableObject_Internal_CreateScriptableObject();
 		Register_UnityEngine_ScriptableObject_Internal_CreateScriptableObject();
-
-		//UnityEngine.ScriptableObject UnityEngine.ScriptableObject::CreateInstance(System.String)
-		void Register_UnityEngine_ScriptableObject_CreateInstance();
-		Register_UnityEngine_ScriptableObject_CreateInstance();
 
 		//UnityEngine.ScriptableObject UnityEngine.ScriptableObject::CreateInstanceFromType(System.Type)
 		void Register_UnityEngine_ScriptableObject_CreateInstanceFromType();
@@ -2297,6 +2273,10 @@ void RegisterAllStrippedInternalCalls()
 		//System.Int32 UnityEngine.Shader::PropertyToID(System.String)
 		void Register_UnityEngine_Shader_PropertyToID();
 		Register_UnityEngine_Shader_PropertyToID();
+
+		//UnityEngine.Shader UnityEngine.Shader::Find(System.String)
+		void Register_UnityEngine_Shader_Find();
+		Register_UnityEngine_Shader_Find();
 
 	//End Registrations for type : UnityEngine.Shader
 
@@ -2422,6 +2402,10 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Sprite_INTERNAL_get_textureRect();
 		Register_UnityEngine_Sprite_INTERNAL_get_textureRect();
 
+		//UnityEngine.Sprite UnityEngine.Sprite::INTERNAL_CALL_Create(UnityEngine.Texture2D,UnityEngine.Rect&,UnityEngine.Vector2&,System.Single,System.UInt32,UnityEngine.SpriteMeshType,UnityEngine.Vector4&)
+		void Register_UnityEngine_Sprite_INTERNAL_CALL_Create();
+		Register_UnityEngine_Sprite_INTERNAL_CALL_Create();
+
 		//UnityEngine.Texture2D UnityEngine.Sprite::get_associatedAlphaSplitTexture()
 		void Register_UnityEngine_Sprite_get_associatedAlphaSplitTexture();
 		Register_UnityEngine_Sprite_get_associatedAlphaSplitTexture();
@@ -2454,11 +2438,35 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.SystemInfo
 
+		//System.String UnityEngine.SystemInfo::get_deviceModel()
+		void Register_UnityEngine_SystemInfo_get_deviceModel();
+		Register_UnityEngine_SystemInfo_get_deviceModel();
+
+		//System.String UnityEngine.SystemInfo::get_deviceName()
+		void Register_UnityEngine_SystemInfo_get_deviceName();
+		Register_UnityEngine_SystemInfo_get_deviceName();
+
+		//System.String UnityEngine.SystemInfo::get_operatingSystem()
+		void Register_UnityEngine_SystemInfo_get_operatingSystem();
+		Register_UnityEngine_SystemInfo_get_operatingSystem();
+
+		//UnityEngine.DeviceType UnityEngine.SystemInfo::get_deviceType()
+		void Register_UnityEngine_SystemInfo_get_deviceType();
+		Register_UnityEngine_SystemInfo_get_deviceType();
+
 		//UnityEngine.OperatingSystemFamily UnityEngine.SystemInfo::get_operatingSystemFamily()
 		void Register_UnityEngine_SystemInfo_get_operatingSystemFamily();
 		Register_UnityEngine_SystemInfo_get_operatingSystemFamily();
 
 	//End Registrations for type : UnityEngine.SystemInfo
+
+	//Start Registrations for type : UnityEngine.TextAsset
+
+		//System.String UnityEngine.TextAsset::get_text()
+		void Register_UnityEngine_TextAsset_get_text();
+		Register_UnityEngine_TextAsset_get_text();
+
+	//End Registrations for type : UnityEngine.TextAsset
 
 	//Start Registrations for type : UnityEngine.TextGenerator
 
@@ -2522,9 +2530,21 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.Texture2D
 
+		//System.Void UnityEngine.Texture2D::Apply(System.Boolean,System.Boolean)
+		void Register_UnityEngine_Texture2D_Apply();
+		Register_UnityEngine_Texture2D_Apply();
+
 		//System.Void UnityEngine.Texture2D::INTERNAL_CALL_GetPixelBilinear(UnityEngine.Texture2D,System.Single,System.Single,UnityEngine.Color&)
 		void Register_UnityEngine_Texture2D_INTERNAL_CALL_GetPixelBilinear();
 		Register_UnityEngine_Texture2D_INTERNAL_CALL_GetPixelBilinear();
+
+		//System.Void UnityEngine.Texture2D::INTERNAL_CALL_ReadPixels(UnityEngine.Texture2D,UnityEngine.Rect&,System.Int32,System.Int32,System.Boolean)
+		void Register_UnityEngine_Texture2D_INTERNAL_CALL_ReadPixels();
+		Register_UnityEngine_Texture2D_INTERNAL_CALL_ReadPixels();
+
+		//System.Void UnityEngine.Texture2D::INTERNAL_CALL_SetPixel(UnityEngine.Texture2D,System.Int32,System.Int32,UnityEngine.Color&)
+		void Register_UnityEngine_Texture2D_INTERNAL_CALL_SetPixel();
+		Register_UnityEngine_Texture2D_INTERNAL_CALL_SetPixel();
 
 		//System.Void UnityEngine.Texture2D::Internal_Create(UnityEngine.Texture2D,System.Int32,System.Int32,UnityEngine.TextureFormat,System.Boolean,System.Boolean,System.IntPtr)
 		void Register_UnityEngine_Texture2D_Internal_Create();
@@ -2546,6 +2566,14 @@ void RegisterAllStrippedInternalCalls()
 		void Register_UnityEngine_Time_get_realtimeSinceStartup();
 		Register_UnityEngine_Time_get_realtimeSinceStartup();
 
+		//System.Single UnityEngine.Time::get_time()
+		void Register_UnityEngine_Time_get_time();
+		Register_UnityEngine_Time_get_time();
+
+		//System.Single UnityEngine.Time::get_timeScale()
+		void Register_UnityEngine_Time_get_timeScale();
+		Register_UnityEngine_Time_get_timeScale();
+
 		//System.Single UnityEngine.Time::get_unscaledDeltaTime()
 		void Register_UnityEngine_Time_get_unscaledDeltaTime();
 		Register_UnityEngine_Time_get_unscaledDeltaTime();
@@ -2553,6 +2581,10 @@ void RegisterAllStrippedInternalCalls()
 		//System.Single UnityEngine.Time::get_unscaledTime()
 		void Register_UnityEngine_Time_get_unscaledTime();
 		Register_UnityEngine_Time_get_unscaledTime();
+
+		//System.Void UnityEngine.Time::set_timeScale(System.Single)
+		void Register_UnityEngine_Time_set_timeScale();
+		Register_UnityEngine_Time_set_timeScale();
 
 	//End Registrations for type : UnityEngine.Time
 
@@ -2604,6 +2636,18 @@ void RegisterAllStrippedInternalCalls()
 
 	//End Registrations for type : UnityEngine.TouchScreenKeyboard
 
+	//Start Registrations for type : UnityEngine.TrailRenderer
+
+		//System.Void UnityEngine.TrailRenderer::set_endColor_Injected(UnityEngine.Color&)
+		void Register_UnityEngine_TrailRenderer_set_endColor_Injected();
+		Register_UnityEngine_TrailRenderer_set_endColor_Injected();
+
+		//System.Void UnityEngine.TrailRenderer::set_startColor_Injected(UnityEngine.Color&)
+		void Register_UnityEngine_TrailRenderer_set_startColor_Injected();
+		Register_UnityEngine_TrailRenderer_set_startColor_Injected();
+
+	//End Registrations for type : UnityEngine.TrailRenderer
+
 	//Start Registrations for type : UnityEngine.Transform
 
 		//System.Boolean UnityEngine.Transform::IsChildOf(UnityEngine.Transform)
@@ -2617,6 +2661,14 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.Transform::INTERNAL_CALL_InverseTransformPoint(UnityEngine.Transform,UnityEngine.Vector3&,UnityEngine.Vector3&)
 		void Register_UnityEngine_Transform_INTERNAL_CALL_InverseTransformPoint();
 		Register_UnityEngine_Transform_INTERNAL_CALL_InverseTransformPoint();
+
+		//System.Void UnityEngine.Transform::INTERNAL_CALL_LookAt(UnityEngine.Transform,UnityEngine.Vector3&,UnityEngine.Vector3&)
+		void Register_UnityEngine_Transform_INTERNAL_CALL_LookAt();
+		Register_UnityEngine_Transform_INTERNAL_CALL_LookAt();
+
+		//System.Void UnityEngine.Transform::INTERNAL_CALL_RotateAroundInternal(UnityEngine.Transform,UnityEngine.Vector3&,System.Single)
+		void Register_UnityEngine_Transform_INTERNAL_CALL_RotateAroundInternal();
+		Register_UnityEngine_Transform_INTERNAL_CALL_RotateAroundInternal();
 
 		//System.Void UnityEngine.Transform::INTERNAL_CALL_TransformPoint(UnityEngine.Transform,UnityEngine.Vector3&,UnityEngine.Vector3&)
 		void Register_UnityEngine_Transform_INTERNAL_CALL_TransformPoint();
@@ -2657,6 +2709,14 @@ void RegisterAllStrippedInternalCalls()
 		//System.Void UnityEngine.Transform::INTERNAL_set_localScale(UnityEngine.Vector3&)
 		void Register_UnityEngine_Transform_INTERNAL_set_localScale();
 		Register_UnityEngine_Transform_INTERNAL_set_localScale();
+
+		//System.Void UnityEngine.Transform::INTERNAL_set_position(UnityEngine.Vector3&)
+		void Register_UnityEngine_Transform_INTERNAL_set_position();
+		Register_UnityEngine_Transform_INTERNAL_set_position();
+
+		//System.Void UnityEngine.Transform::INTERNAL_set_rotation(UnityEngine.Quaternion&)
+		void Register_UnityEngine_Transform_INTERNAL_set_rotation();
+		Register_UnityEngine_Transform_INTERNAL_set_rotation();
 
 		//System.Void UnityEngine.Transform::SetAsFirstSibling()
 		void Register_UnityEngine_Transform_SetAsFirstSibling();
@@ -2719,5 +2779,21 @@ void RegisterAllStrippedInternalCalls()
 		Register_UnityEngine_UnityLogWriter_WriteStringToUnityLog();
 
 	//End Registrations for type : UnityEngine.UnityLogWriter
+
+	//Start Registrations for type : UnityEngine.XR.XRSettings
+
+		//System.Boolean UnityEngine.XR.XRSettings::get_enabled()
+		void Register_UnityEngine_XR_XRSettings_get_enabled();
+		Register_UnityEngine_XR_XRSettings_get_enabled();
+
+	//End Registrations for type : UnityEngine.XR.XRSettings
+
+	//Start Registrations for type : UnityEngineInternal.Input.NativeInputSystem
+
+		//System.Void UnityEngineInternal.Input.NativeInputSystem::set_hasDeviceDiscoveredCallback(System.Boolean)
+		void Register_UnityEngineInternal_Input_NativeInputSystem_set_hasDeviceDiscoveredCallback();
+		Register_UnityEngineInternal_Input_NativeInputSystem_set_hasDeviceDiscoveredCallback();
+
+	//End Registrations for type : UnityEngineInternal.Input.NativeInputSystem
 
 }

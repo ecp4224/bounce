@@ -2,6 +2,7 @@
 #include "UnityViewControllerBase.h"
 #include "OrientationSupport.h"
 #include "Unity/ObjCRuntime.h"
+#include "UI/UnityView.h"
 #include <cstring>
 
 extern "C" const char* UnityGetLaunchScreenXib();
@@ -160,6 +161,12 @@ static NSString* GetLaunchImageFileName(UIUserInterfaceIdiom idiom, const CGSize
 {
     CGFloat scale = UnityScreenScaleFactor([UIScreen mainScreen]);
     UnityReportResizeView(self.bounds.size.width * scale, self.bounds.size.height * scale, orient);
+    ReportSafeAreaChangeForView(self);
+
+    // Storyboards should have a view controller to automatically configure orientation
+    bool hasStoryboard = [[NSBundle mainBundle] pathForResource: @"LaunchScreen" ofType: @"storyboardc"] != nullptr;
+    if (hasStoryboard)
+        return;
 
     UIUserInterfaceIdiom idiom = [[UIDevice currentDevice] userInterfaceIdiom];
 
@@ -187,14 +194,8 @@ static NSString* GetLaunchImageFileName(UIUserInterfaceIdiom idiom, const CGSize
     UIImage* image = nil;
     CGSize screenSize = [[UIScreen mainScreen] bounds].size;
 
-    // Try asset catalog on iOS 7.0+. Note, that we can't be sure that asset
-    // catalog is used, because the deployment target might have been lower and
-    // thus old launch images are used.
-    if (_ios70orNewer)
-    {
-        NSString* imageName = GetLaunchImageName(idiom, screenSize);
-        image = [UIImage imageNamed: imageName];
-    }
+    // Try asset catalog.
+    image = [UIImage imageNamed: GetLaunchImageName(idiom, screenSize)];
 
     if (image == nil)
     {
@@ -349,19 +350,25 @@ static void ViewWillTransitionToSize_DefaultImpl(id self_, SEL _cmd, CGSize size
             _nonOrientableDefaultOrientation = landscapeRight;
     }
 
-    self.view = _splash;
+    bool hasStoryboard = [[NSBundle mainBundle] pathForResource: @"LaunchScreen" ofType: @"storyboardc"] != nullptr;
 
-    [window addSubview: _splash];
     window.rootViewController = self;
-    [window bringSubviewToFront: _splash];
 
-    ScreenOrientation orient = UIViewControllerOrientation(self);
-    [_splash updateOrientation: orient];
+    if (!hasStoryboard)
+    {
+        self.view = _splash;
 
-    if (!_isOrientable)
-        orient = _nonOrientableDefaultOrientation;
+        [window addSubview: _splash];
+        [window bringSubviewToFront: _splash];
 
-    OrientView([SplashScreenController Instance], _splash, orient);
+        ScreenOrientation orient = UIViewControllerOrientation(self);
+        [_splash updateOrientation: orient];
+
+        if (!_isOrientable)
+            orient = _nonOrientableDefaultOrientation;
+
+        OrientView([SplashScreenController Instance], _splash, orient);
+    }
 }
 
 - (BOOL)shouldAutorotate
@@ -394,8 +401,18 @@ static void ViewWillTransitionToSize_DefaultImpl(id self_, SEL _cmd, CGSize size
 
 void ShowSplashScreen(UIWindow* window)
 {
-    _controller = [[SplashScreenController alloc] init];
+    bool hasStoryboard = [[NSBundle mainBundle] pathForResource: @"LaunchScreen" ofType: @"storyboardc"] != nullptr;
+
+    if (hasStoryboard)
+    {
+        UIStoryboard *storyboard = [UIStoryboard storyboardWithName: @"LaunchScreen" bundle: [NSBundle mainBundle]];
+        _controller = [storyboard instantiateViewControllerWithIdentifier: @"unitySplashStoryboard"];
+    }
+    else
+        _controller = [[SplashScreenController alloc] init];
+
     [_controller create: window];
+    [window makeKeyAndVisible];
 }
 
 void HideSplashScreen()

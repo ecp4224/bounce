@@ -1,5 +1,6 @@
 #pragma once
 
+#include "il2cpp-config.h"
 #include "os/ErrorCodes.h"
 #include "os/Handle.h"
 #include "os/Event.h"
@@ -125,8 +126,7 @@ namespace os
         CleanupFunc m_CleanupFunc;
         void* m_CleanupFuncArg;
 
-        Thread(ThreadImpl* thread)
-            : m_Thread(thread) {}
+        Thread(ThreadImpl* thread);
 
         static void RunWrapper(void* arg);
     };

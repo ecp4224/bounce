@@ -23,9 +23,4 @@ public class MenuBall: MonoBehaviour {
 		}
 
 	}
-	
-	// Update is called once per frame
-	void Update () {
-		
-	}
 }

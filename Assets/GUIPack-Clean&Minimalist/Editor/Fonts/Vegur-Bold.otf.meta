@@ -1,0 +1,28 @@
+fileFormatVersion: 2
+guid: e36c842a65af6432b9e39621768fcb8d
+timeCreated: 1478456818
+licenseType: Store
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Vegur
+  fontNames:
+  - Vegur
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 2dfacf906aa5a4ac08f806f703e61283, type: 3}
+  - {fileID: 12800000, guid: 7e221e22483dc4423bde6a5e33e85a39, type: 3}
+  - {fileID: 12800000, guid: 82470ca323832487b8b4907d347911fd, type: 3}
+  - {fileID: 12800000, guid: 62943a45ac6fc4e6d83e0129eb9ec07b, type: 3}
+  - {fileID: 12800000, guid: 28248718f4b2346df928b703ba135595, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
