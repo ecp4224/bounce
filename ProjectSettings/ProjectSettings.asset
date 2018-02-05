@@ -818,7 +818,7 @@ PlayerSettings:
     ErrorHub: 0
     Hub: 0
     UNet: 1
-  facebookSdkVersion: 7.9.4
+  facebookSdkVersion: plugin
   apiCompatibilityLevel: 2
   cloudProjectId: 6fa4a0d7-9bc1-4f74-af56-b225853d2360
   projectName: Let's Bounce
