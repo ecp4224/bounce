@@ -1,4 +1,5 @@
 .DS_STORE
+.idea/*
 ios/*
 android/*
 ios_simulator/*
