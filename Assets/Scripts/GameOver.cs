@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using AudienceNetwork;
 using UnityEngine.UI;
+using UnityEngine.Analytics;
 using AOT;
 
 public class GameOver : MonoBehaviour {
@@ -63,6 +64,14 @@ public class GameOver : MonoBehaviour {
 	public void OnGameOver() {
 		AnimateGold (GameManager.instance.score);
 		GameSystem.instance.assets.totalScore += GameManager.instance.score;
+		
+				
+		Analytics.CustomEvent("GameOver", new Dictionary<string, object>()
+		{
+			{"score", GameManager.instance.score},
+			{"total_score", GameSystem.instance.assets.totalScore},
+			{"money", GameSystem.instance.assets.money}
+		});
 	}
 
 	void AnimateGold(int amount) {
