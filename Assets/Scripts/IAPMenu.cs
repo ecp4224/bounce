@@ -21,7 +21,21 @@ public class IAPMenu : MonoBehaviour {
 	public GameObject removeAdHourGlass;
 	public GameObject removeAdsButton;
 
-	void Update() {
+    void Start()
+    {
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            tooltip.SetActive(GameSystem.instance.assets.ads);
+            removeAdsButton.SetActive(false); //Not on iphone
+        }
+        else
+        {
+            removeAdsButton.SetActive(GameSystem.instance.assets.ads);
+            tooltip.SetActive(false); //Not on android
+        }
+    }
+
+    void Update() {
 		if (Application.platform == RuntimePlatform.Android) {
 			tooltip.SetActive (GameSystem.instance.assets.ads);
 			removeAdsButton.SetActive (false); //Not on iphone
