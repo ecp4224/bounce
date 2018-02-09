@@ -14,6 +14,7 @@ public class SyncSettings : MonoBehaviour {
 	public bool DefaultStartAd = true;
 	public bool DefaultAfterGameAd = false;
 	public bool DefaultInGameAd = false;
+    public bool DefaultRewardAd = false;
 	public static int LineCost{ get; private set; }
 	public static int BallChance {get; private set; }
 	public static int BallCost{ get; private set; }
@@ -23,6 +24,7 @@ public class SyncSettings : MonoBehaviour {
 	public static bool InGameAd { get; private set; }
 	public static bool AfterGameAd { get; private set; }
 	public static string ServerUrl { get; private set; }
+    public static bool RewardAd { get; private set; }
 
 	void Awake() {
 		if (instance == null) {
@@ -42,6 +44,7 @@ public class SyncSettings : MonoBehaviour {
 		AfterGameAd = DefaultAfterGameAd;
 		BallChance = DefaultBallChance;
 		ServerUrl = DefaultServerUrl;
+        RewardAd = DefaultRewardAd;
 
 		RemoteSettings.Updated += 
 			new RemoteSettings.UpdatedEventHandler(HandleRemoteUpdate);
@@ -66,5 +69,7 @@ public class SyncSettings : MonoBehaviour {
 		= RemoteSettings.GetBool ("InGameAd", DefaultInGameAd);
 		DefaultServerUrl
 		= RemoteSettings.GetString ("ServerUrl", DefaultServerUrl);
+        RewardAd
+        = RemoteSettings.GetBool("RewardAd", DefaultRewardAd);
 	}
 }

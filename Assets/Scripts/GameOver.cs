@@ -35,6 +35,17 @@ public class GameOver : MonoBehaviour {
 				GameoverAdPlacement.LoadAd ();
 		}
 
+        if (!SyncSettings.RewardAd)
+        {
+            videoAdButton.gameObject.SetActive(false);
+            RetryButton.gameObject.transform.position = new Vector3(0f, RetryButton.gameObject.transform.position.y);
+        }
+        else
+        {
+            videoAdButton.gameObject.SetActive(true);
+            RetryButton.gameObject.transform.position = new Vector3(225f, RetryButton.gameObject.transform.position.y);
+        }
+
 		if (!GameSystem.instance.assets.rated) {
 			if (GameSystem.instance.assets.totalScore - GameSystem.instance.assets.ratedLastAsked > ratePointSeperation) 
 			{
