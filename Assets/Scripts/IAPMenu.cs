@@ -18,10 +18,16 @@ public class IAPMenu : MonoBehaviour {
 	};
 	public ThisCantExistsPls BannerAd;
 	public GameObject[] HourGlasses = new GameObject[0];
+	public GameObject removeAdHourGlass;
+	public GameObject removeAdsButton;
 
-	void Start() {
-		if (!GameSystem.instance.assets.ads) {
-			tooltip.SetActive (false);
+	void Update() {
+		if (Application.platform == RuntimePlatform.Android) {
+			tooltip.SetActive (GameSystem.instance.assets.ads);
+			removeAdsButton.SetActive (false); //Not on iphone
+		} else {
+			removeAdsButton.SetActive (GameSystem.instance.assets.ads);
+			tooltip.SetActive (false); //Not on android
 		}
 	}
 
@@ -41,6 +47,17 @@ public class IAPMenu : MonoBehaviour {
 
 		hourGlass.SetActive (true);
 		GameSystem.instance.iap.BuyCoins (amount, BoughtCoins, OnCoinsFail);
+	}
+	public void RemoveAds(){
+		
+		if (removeAdHourGlass.activeSelf) {
+			return;
+		}
+
+		//process purchase and remove ads ;-;
+		removeAdHourGlass.SetActive (true);
+
+		GameSystem.instance.iap.BuyRemoveAds (RemovedAds, OnAdsFail);
 	}
 
 	private void SpawnText(string txt) {
@@ -65,13 +82,30 @@ public class IAPMenu : MonoBehaviour {
 			asyncCache.Remove (amount);
 		}
 
+		#if UNITY_ANDROID
 		GameSystem.instance.assets.ads = false;
 		Destroy (BannerAd);
+		#endif
 
 		AudioManager.instance.PlaySound (AudioManager.instance.buyItem, Camera.main.transform.position);
 		GameSystem.instance.assets.money += amount;
 		SpawnText ("+" + string.Format("{0:n0}", amount));
+
 		return PurchaseProcessingResult.Complete;
+	}
+
+	PurchaseProcessingResult RemovedAds(Product product) {
+		GameSystem.instance.assets.ads = false;
+		Destroy (BannerAd);
+		removeAdHourGlass.SetActive (false);
+		removeAdsButton.SetActive (false);
+
+
+		return PurchaseProcessingResult.Complete;
+	}
+
+	void OnAdsFail(Product product) {
+		removeAdHourGlass.SetActive (false);
 	}
 
 	void OnCoinsFail(Product product) {

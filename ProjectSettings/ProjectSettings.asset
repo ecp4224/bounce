@@ -821,7 +821,7 @@ PlayerSettings:
   facebookSdkVersion: plugin
   apiCompatibilityLevel: 2
   cloudProjectId: 6fa4a0d7-9bc1-4f74-af56-b225853d2360
-  projectName: Let's Bounce
+  projectName: Quick, Bounce!
   organizationId: kphiji
   cloudEnabled: 0
   enableNativePlatformBackendsForNewInputSystem: 0

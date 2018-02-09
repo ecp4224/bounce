@@ -37,10 +37,8 @@ typedef NS_OPTIONS(NSInteger, FBNativeAdsCachePolicy) {
     FBNativeAdsCachePolicyCoverImage = 1 << 2,
     /// Video is cached
     FBNativeAdsCachePolicyVideo = 1 << 3,
-    /// AdChoices icon is cached
-    FBNativeAdsCachePolicyAdChoices = 1 << 4,
     /// All content is cached
-    FBNativeAdsCachePolicyAll = FBNativeAdsCachePolicyCoverImage | FBNativeAdsCachePolicyIcon | FBNativeAdsCachePolicyVideo | FBNativeAdsCachePolicyAdChoices,
+    FBNativeAdsCachePolicyAll = FBNativeAdsCachePolicyCoverImage | FBNativeAdsCachePolicyIcon | FBNativeAdsCachePolicyVideo,
 };
 
 /**
@@ -53,7 +51,7 @@ FB_CLASS_EXPORT FB_SUBCLASSING_RESTRICTED
 /**
   Typed access to the id of the ad placement.
  */
-@property (nonatomic, copy, readonly) NSString *placementID;
+@property (nonatomic, copy, readonly, nonnull) NSString *placementID;
 /**
   Typed access to the ad star rating. See `FBAdStarRating` for details.
  */
@@ -164,7 +162,7 @@ FB_CLASS_EXPORT FB_SUBCLASSING_RESTRICTED
 
  - Parameter bidPayload: The payload of the ad bid. You can get your bid payload from Facebook bidder endpoint.
  */
-- (void)loadAdWithBidPayload:(NSString *)bidPayload;
+- (void)loadAdWithBidPayload:(nonnull NSString *)bidPayload;
 
 /**
   Call isAdValid to check whether native ad is valid & internal consistent prior rendering using its properties. If
@@ -230,7 +228,7 @@ FB_CLASS_EXPORT FB_SUBCLASSING_RESTRICTED
 FB_EXPORT struct FBAdStarRating {
     /// The value of the star rating, X in X/5
     CGFloat value;
-    /// The total possible star rating, Y in 4/Y
+    // The total possible star rating, Y in 4/Y
     NSInteger scale;
 } FBAdStarRating;
 
@@ -243,7 +241,7 @@ FB_CLASS_EXPORT
 /**
   Typed access to the image url.
  */
-@property (nonatomic, copy, readonly) NSURL *url;
+@property (nonatomic, copy, readonly, nonnull) NSURL *url;
 /**
   Typed access to the image width.
  */
@@ -287,12 +285,12 @@ FB_CLASS_EXPORT FB_DEPRECATED
 /**
   The color drawn for filled-in stars. Defaults to yellow.
  */
-@property (strong, nonatomic) UIColor *primaryColor FB_DEPRECATED;
+@property (strong, nonatomic, nonnull) UIColor *primaryColor FB_DEPRECATED;
 
 /**
   The color drawn for empty stars. Defaults to gray.
  */
-@property (strong, nonatomic) UIColor *secondaryColor FB_DEPRECATED;
+@property (strong, nonatomic, nonnull) UIColor *secondaryColor FB_DEPRECATED;
 
 /**
   Initializes a star rating view with a given frame and star rating.

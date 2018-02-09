@@ -23,7 +23,8 @@ public class Purchaser : MonoBehaviour, IStoreListener
 	// when defining the Product Identifiers on the store. Except, for illustration purposes, the 
 	// kProductIDSubscription - it has custom Apple and Google identifiers. We declare their store-
 	// specific mapping to Unity Purchasing's AddProduct, below.
-	public static string kBuyCoins = "com.kpegames18.bouncy.bounce_buy_coins_";
+	public static string kBuyCoins = "com.kpegames18.bouncy.quickbounce_buy_coins_";
+	public static string kRemoveAds = "com.kpegames18.bouncy.quickbounce_remove_ads";
 
 	//Keep a hashmap of all functions that are awaiting a purchase result for a certain product
 	//The key is the ID of the product (either kRemoveAd or kBuyCoins)
@@ -57,6 +58,8 @@ public class Purchaser : MonoBehaviour, IStoreListener
 			builder.AddProduct (kBuyCoins + coinAmount, ProductType.Consumable);
 		}
 
+		builder.AddProduct (kRemoveAds, ProductType.NonConsumable);
+
 		// Kick off the remainder of the set-up with an asynchrounous call, passing the configuration 
 		// and this class' instance. Expect a response either in OnInitialized or OnInitializeFailed.
 		UnityPurchasing.Initialize(this, builder);
@@ -69,6 +72,11 @@ public class Purchaser : MonoBehaviour, IStoreListener
 			// Only say we are initialized if both the Purchasing references are set.
 			return m_StoreController != null && m_StoreExtensionProvider != null;
 		}
+	}
+
+	public void BuyRemoveAds(Func<Product, PurchaseProcessingResult> onPurchase = null, Action<Product> onFail = null)
+	{
+		BuyProductID (kRemoveAds, onPurchase, onFail);
 	}
 		
 	public void BuyCoins(int amount, Func<Product, PurchaseProcessingResult> onPurchase = null, Action<Product> onFail = null) 
