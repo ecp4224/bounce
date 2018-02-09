@@ -9,6 +9,7 @@ public class SyncSettings : MonoBehaviour {
 	public int DefaultBallCost = 4000;
 	public int DefaultHealthCost = 10000;
 	public int DefaultBallChance = 5;
+	public string DefaultServerUrl = "http://neptr.edkek.io:8090";
 	public bool DefaultMenuAd = false;
 	public bool DefaultStartAd = true;
 	public bool DefaultAfterGameAd = false;
@@ -21,6 +22,7 @@ public class SyncSettings : MonoBehaviour {
 	public static bool StartAd { get; private set; }
 	public static bool InGameAd { get; private set; }
 	public static bool AfterGameAd { get; private set; }
+	public static string ServerUrl { get; private set; }
 
 	void Awake() {
 		if (instance == null) {
@@ -39,6 +41,7 @@ public class SyncSettings : MonoBehaviour {
 		StartAd = DefaultStartAd;
 		AfterGameAd = DefaultAfterGameAd;
 		BallChance = DefaultBallChance;
+		ServerUrl = DefaultServerUrl;
 
 		RemoteSettings.Updated += 
 			new RemoteSettings.UpdatedEventHandler(HandleRemoteUpdate);
@@ -61,5 +64,7 @@ public class SyncSettings : MonoBehaviour {
 		= RemoteSettings.GetInt ("BallChance", DefaultBallChance);
 		InGameAd
 		= RemoteSettings.GetBool ("InGameAd", DefaultInGameAd);
+		DefaultServerUrl
+		= RemoteSettings.GetString ("ServerUrl", DefaultServerUrl);
 	}
 }

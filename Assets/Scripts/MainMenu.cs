@@ -10,6 +10,7 @@ public class MainMenu : MonoBehaviour {
 	public GameObject noAdButton;
 	public GameObject iapMenuUI;
 	public GameObject portfolioMenuUI;
+	public GameObject leaderboardMenuUI;
 	//public GameObject[] menuWalls;
 
 	public GameObject gear;
@@ -29,12 +30,23 @@ public class MainMenu : MonoBehaviour {
 		}
 
 
+//		#if UNITY_IOS
+//		if (iPhone.generation != iPhoneGeneration.iPhone4 && iPhone.generation != iPhoneGeneration.iPhone4S) {
+//			if (SyncSettings.MenuAd) {
+//				if (!GameSystem.instance.assets.ads)
+//					return;
+//				else
+//					bannerAd.LoadAd ();
+//			}
+//		}
+//		#else
 		if (SyncSettings.MenuAd) {
 			if (!GameSystem.instance.assets.ads)
 				return;
 			else
 				bannerAd.LoadAd ();
 		}
+//		#endif
 	}
 
 	void Update(){
@@ -72,5 +84,11 @@ public class MainMenu : MonoBehaviour {
 		settingsMenuUI.SetActive (true);
 		this.gameObject.SetActive (false);
 
+	}
+
+	public void OpenLeaderboard(){
+		leaderboardMenuUI.SetActive (true);
+		this.gameObject.SetActive (false);
+	
 	}
 }

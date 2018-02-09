@@ -7,6 +7,7 @@ public class SettingsMenu : MonoBehaviour {
 	public GameObject mainMenuUI;
 	public GameObject[] soundUI;
 	public GameObject[] musicUI;
+	public GameObject restoreButton;
 
 	public AudioSource music;
 	public AudioManager audio;
@@ -26,6 +27,12 @@ public class SettingsMenu : MonoBehaviour {
 	}
 
 	void Start() {
+		if (Application.platform == RuntimePlatform.Android) {
+			restoreButton.SetActive (false);
+		} else {
+			restoreButton.SetActive (true); //Not on android
+		}
+
 		audio = AudioManager.instance;
 		assets = GameSystem.instance.assets;
 		music = audio.source;
@@ -94,7 +101,8 @@ public class SettingsMenu : MonoBehaviour {
 		this.gameObject.SetActive (false);
 	}
 
-
-
-
+	public void RestorePurchases(){
+		GameSystem.instance.iap.RestorePurchases ();
+	
+	}
 }

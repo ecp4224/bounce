@@ -12,7 +12,8 @@ public class GameSystem : MonoBehaviour {
 
 	public bool isMenu = true;
 	public bool showedAds = false;
-	
+
+	[HideInInspector]
 	//public GameObject ballPrefab;
 	//TODO Remove
 

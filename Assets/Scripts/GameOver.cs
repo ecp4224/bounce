@@ -64,13 +64,11 @@ public class GameOver : MonoBehaviour {
 	public void OnGameOver() {
 		AnimateGold (GameManager.instance.score);
 		GameSystem.instance.assets.totalScore += GameManager.instance.score;
-		
-				
-		Analytics.CustomEvent("GameOver", new Dictionary<string, object>()
-		{
+
+		Analytics.CustomEvent ("GameOver", new Dictionary<string, object> () {
 			{"score", GameManager.instance.score},
 			{"total_score", GameSystem.instance.assets.totalScore},
-			{"money", GameSystem.instance.assets.money}
+			{"money",GameSystem.instance.assets.money}
 		});
 	}
 
