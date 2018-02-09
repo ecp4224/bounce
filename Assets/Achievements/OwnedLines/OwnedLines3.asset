@@ -13,7 +13,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rewardType: 0
   achievementName: 
-  description: Own 25 lines
-  requirement: 25
+  description: Own 20 lines
+  requirement: 20
   reward: 300
-  unlocked: 0

@@ -9,7 +9,6 @@ public class AdViewTest : MonoBehaviour
 {
 
     private AdView adView;
-    private AdPosition currentAdViewPosition;
 
     void Awake ()
     {
@@ -18,8 +17,6 @@ public class AdViewTest : MonoBehaviour
         AdView adView = new AdView ("YOUR_PLACEMENT_ID", AdSize.BANNER_HEIGHT_50);
         this.adView = adView;
         this.adView.Register (this.gameObject);
-        this.currentAdViewPosition = AdPosition.CUSTOM;
-
 
         // Set delegates to get notified on changes or when the user interacts with the ad.
         this.adView.AdViewDidLoad = (delegate() {
@@ -53,28 +50,5 @@ public class AdViewTest : MonoBehaviour
     public void NextScene ()
     {
         SceneManager.LoadScene ("NativeAdScene");
-    }
-
-    // Change button
-    // Change the position of the ad view when button is clicked
-    // ad view is at top: move it to bottom
-    // ad view is at bottom: move it to 100 pixels along y-axis
-    // ad view is at custom position: move it to the top
-    public void ChangePosition ()
-    {
-        switch (this.currentAdViewPosition) {
-        case AdPosition.TOP:
-            this.adView.Show (AdPosition.BOTTOM);
-            this.currentAdViewPosition = AdPosition.BOTTOM;
-            break;
-        case AdPosition.BOTTOM:
-            this.adView.Show (100);
-            this.currentAdViewPosition = AdPosition.CUSTOM;
-            break;
-        case AdPosition.CUSTOM:
-            this.adView.Show (AdPosition.TOP);
-            this.currentAdViewPosition = AdPosition.TOP;
-            break;
-        }
     }
 }

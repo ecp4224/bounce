@@ -3,7 +3,6 @@ using System.Net;
 using System.Threading;
 using System.Collections.Generic;
 using Facebook.Unity;
-using UnityEditor;
 using UnityEngine;
 
 
@@ -12,27 +11,41 @@ public class DailyHighscore : MonoBehaviour
     /// <summary>
     /// The highscore server URL
     /// </summary>
-    public string serverUrl = "127.0.0.1:8090";
+	public string serverUrl {
+		get {
+			return SyncSettings.ServerUrl;
+		}
+	}
     
     private long userId;
     public bool CanSubmit { get; private set; }
+
+	void Start() {
+		if (!FB.IsLoggedIn) {
+			FacebookLogin ();
+		} else {
+			GetScores (ScoresLoaded);
+		}
+	}
+
+	void ScoresLoaded (List<HighscoreUser> obj)
+	{
+		
+	}
     
     /// <summary>
     /// Login with facebook using the facebook SDK
     /// </summary>
     public void FacebookLogin()
-    {
-        
-        if (FB.IsLoggedIn)
-            return;
-
-
+	{
         if (!FB.IsInitialized)
         {
             FB.Init(FacebookLogin);
             return;
         }
-        
+       
+		MNP.ShowPreloader("Loading", "Logging into leaderboards..");
+
         FB.LogInWithReadPermissions (
             new List<string>(){"public_profile", "email", "user_friends"},
             AuthCallback
@@ -47,6 +60,9 @@ public class DailyHighscore : MonoBehaviour
                 {
                     userId = long.Parse(graphResult.ResultDictionary["id"].ToString());
                     CanSubmit = true;
+                    
+					MNP.HidePreloader();
+					GetScores(ScoresLoaded);
                 });
         }
     }
@@ -94,7 +110,8 @@ public class DailyHighscore : MonoBehaviour
     {
         if (callback == null)
             throw new ArgumentException("Callback cannot be null!");
-        
+
+		MNP.ShowPreloader("Loading", "Grabbing the pros..");
         PostBackgroundJob(delegate
         {
             using (var client = new WebClient())
@@ -116,6 +133,8 @@ public class DailyHighscore : MonoBehaviour
                 }
 
                 callback(toReturn);
+				
+				MNP.HidePreloader();
             }
         });
     }
