@@ -20,8 +20,6 @@ public class GameOver : MonoBehaviour {
 
 	public ThisCantExistsPls GameoverAdPlacement;
 	public ThisCantExistsPls RewardAdPlacement;
-	public string appleId; //TODO Set
-	public string androidAppUrl; //TODO Set
 	public int ratePointSeperation = 150;
 	public Button BackButton;
 	public Button RetryButton;
@@ -35,12 +33,21 @@ public class GameOver : MonoBehaviour {
 				GameoverAdPlacement.LoadAd ();
 		}
 
+		if (!SyncSettings.RewardAd)
+		{
+			videoAdButton.interactable = false;
+		}
+		else
+		{
+			videoAdButton.interactable = true;
+		}
+
 		if (!GameSystem.instance.assets.rated) {
 			if (GameSystem.instance.assets.totalScore - GameSystem.instance.assets.ratedLastAsked > ratePointSeperation) 
 			{
 				MNRateUsPopup rateUs = new MNRateUsPopup ("Having Fun?", "You should rate us on the App Store, it helps a lot :)", "Sure!", "Nah", "Maybe later..");
-				rateUs.SetAppleId (appleId);
-				rateUs.SetAndroidAppUrl (androidAppUrl);
+				rateUs.SetAppleId (SyncSettings.AppleStoreUrl);
+				rateUs.SetAndroidAppUrl (SyncSettings.PlayStoreUrl);
 				rateUs.AddDeclineListener (() => { 
 					Debug.Log("rate us declined");
 					GameSystem.instance.assets.rated = true; //Set to true so we don't remind them
@@ -85,7 +92,7 @@ public class GameOver : MonoBehaviour {
 	}
 
 	void Update() {
-		
+
 		int money = (int)Money.Ease (startMoney, targetMoney, updateDuration, Time.realtimeSinceStartup - startTime);
 		moneyText.text = string.Format("{0:n0}", money);
 
@@ -128,7 +135,7 @@ public class GameOver : MonoBehaviour {
 			hourGlass.SetActive (false);
 		});
 	}
-		
+
 
 	public void Close() {
 		var oldscore = GameObject.FindGameObjectWithTag ("GM").GetComponent<GameManager> ().score;

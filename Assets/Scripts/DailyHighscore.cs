@@ -43,7 +43,7 @@ public class DailyHighscore : MonoBehaviour
             FB.Init(FacebookLogin);
             return;
         }
-       
+        
 		MNP.ShowPreloader("Loading", "Logging into leaderboards..");
 
         FB.LogInWithReadPermissions (
@@ -60,7 +60,6 @@ public class DailyHighscore : MonoBehaviour
                 {
                     userId = long.Parse(graphResult.ResultDictionary["id"].ToString());
                     CanSubmit = true;
-                    
 					MNP.HidePreloader();
 					GetScores(ScoresLoaded);
                 });
@@ -110,8 +109,10 @@ public class DailyHighscore : MonoBehaviour
     {
         if (callback == null)
             throw new ArgumentException("Callback cannot be null!");
+        
 
 		MNP.ShowPreloader("Loading", "Grabbing the pros..");
+
         PostBackgroundJob(delegate
         {
             using (var client = new WebClient())

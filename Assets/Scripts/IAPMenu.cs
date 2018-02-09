@@ -21,21 +21,21 @@ public class IAPMenu : MonoBehaviour {
 	public GameObject removeAdHourGlass;
 	public GameObject removeAdsButton;
 
-    void Start()
-    {
-        if (Application.platform == RuntimePlatform.Android)
-        {
-            tooltip.SetActive(GameSystem.instance.assets.ads);
-            removeAdsButton.SetActive(false); //Not on iphone
-        }
-        else
-        {
-            removeAdsButton.SetActive(GameSystem.instance.assets.ads);
-            tooltip.SetActive(false); //Not on android
-        }
-    }
+	void Start()
+	{
+		if (Application.platform == RuntimePlatform.Android)
+		{
+			tooltip.SetActive(GameSystem.instance.assets.ads);
+			removeAdsButton.SetActive(false); //Not on iphone
+		}
+		else
+		{
+			removeAdsButton.SetActive(GameSystem.instance.assets.ads);
+			tooltip.SetActive(false); //Not on android
+		}
+	}
 
-    void Update() {
+	void Update() {
 		if (Application.platform == RuntimePlatform.Android) {
 			tooltip.SetActive (GameSystem.instance.assets.ads);
 			removeAdsButton.SetActive (false); //Not on iphone
@@ -63,7 +63,7 @@ public class IAPMenu : MonoBehaviour {
 		GameSystem.instance.iap.BuyCoins (amount, BoughtCoins, OnCoinsFail);
 	}
 	public void RemoveAds(){
-		
+
 		if (removeAdHourGlass.activeSelf) {
 			return;
 		}
