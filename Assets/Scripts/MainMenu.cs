@@ -35,6 +35,15 @@ public class MainMenu : MonoBehaviour {
 			else
 				bannerAd.LoadAd ();
 		}
+		
+		GetComponent<DailyHighscore>().FacebookLogin();
+		GetComponent<DailyHighscore>().GetScores(delegate(List<DailyHighscore.HighscoreUser> list)
+		{
+			foreach (var i in list)
+			{
+				Debug.Log(i.name + ": " + i.score);
+			}
+		});
 	}
 
 	void Update(){
