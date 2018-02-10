@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class AchievementsMenu : MonoBehaviour {
 
+
+
 	public int numAchievements {
 		get {
 			int canClaimCount = 0;
@@ -78,6 +80,12 @@ public class AchievementsMenu : MonoBehaviour {
 	void Update() {
 		if (this.gameObject.activeSelf) {
 			LoadAchievements ();
+		}
+		if (this.gameObject.activeSelf) {
+			if (Input.GetKeyDown (KeyCode.Escape)) {
+				OpenPortfolio ();
+
+			}
 		}
 	}
 

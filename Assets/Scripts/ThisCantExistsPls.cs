@@ -32,7 +32,7 @@ public class ThisCantExistsPls : MonoBehaviour {
 		}
 	}
 
-	public void LoadAd(Action action = null) 
+	public void LoadAd(Action action = null, Action<string> fail = null) 
 	{
 		#if UNITY_IOS
 		string placementId = iosPlacementId;
@@ -44,18 +44,18 @@ public class ThisCantExistsPls : MonoBehaviour {
 
 		switch (AdType) {	
 		case AddType.Banner:
-			LoadBanner (placementId, action);
+			LoadBanner (placementId, action, fail);
 			break;
 		case AddType.Fullscreen:
-			LoadFullscreen (placementId, action);
+			LoadFullscreen (placementId, action, fail);
 			break;
 		case AddType.RewardVideo:
-			LoadRewardVideo (placementId, action);
+			LoadRewardVideo (placementId, action, fail);
 			break;
 		}
 	}
 
-	private void LoadRewardVideo(string placementId, Action action = null) {
+		private void LoadRewardVideo(string placementId, Action action = null, Action<string> fail = null) {
 		if (IsLoading)
 			return;
 
@@ -77,6 +77,8 @@ public class ThisCantExistsPls : MonoBehaviour {
 		rewardedVideoAd.RewardedVideoAdDidFailWithError = (delegate(string error) {
 			Debug.Log ("RewardedVideo ad failed to load with error: " + error);
 			IsLoading = false;
+			if (fail != null)
+				fail(error);
 		});
 		rewardedVideoAd.RewardedVideoAdWillLogImpression = (delegate() {
 			Debug.Log ("RewardedVideo ad logged impression.");
@@ -93,7 +95,7 @@ public class ThisCantExistsPls : MonoBehaviour {
 		this.rewardedVideoAd.LoadAd ();
 	}
 
-	private void LoadBanner(string placementId, Action action = null) {
+	private void LoadBanner(string placementId, Action action = null, Action<string> fail = null) {
 		if (IsLoading)
 			return;
 
@@ -119,6 +121,8 @@ public class ThisCantExistsPls : MonoBehaviour {
 		adView.AdViewDidFailWithError = (delegate(string error) {
 			Debug.Log ("Ad view failed to load with error: " + error);
 			IsLoading = false;
+			if (fail != null)
+				fail(error);
 		});
 		adView.AdViewWillLogImpression = (delegate() {
 			Debug.Log ("Ad view logged impression.");
@@ -136,7 +140,7 @@ public class ThisCantExistsPls : MonoBehaviour {
 		Canceled = true;
 	}
 
-	private void LoadFullscreen(string placementId, Action action = null) {
+	private void LoadFullscreen(string placementId, Action action = null, Action<string> fail = null) {
 		if (IsLoading)
 			return;
 
@@ -163,6 +167,8 @@ public class ThisCantExistsPls : MonoBehaviour {
 		interstitialAd.InterstitialAdDidFailWithError = (delegate(string error) {
 			Debug.Log ("Interstitial ad failed to load with error: " + error);
 			IsLoading = false;
+			if (fail != null)
+				fail(error);
 		});
 		interstitialAd.InterstitialAdWillLogImpression = (delegate() {
 			Debug.Log ("Interstitial ad logged impression.");

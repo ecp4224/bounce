@@ -10,6 +10,7 @@ public class IAPMenu : MonoBehaviour {
 	public Transform MoneyAddTextPos;
 	public GameObject tooltip;
 	public GameObject openGiftUI;
+	public ShopMenu shopMenu;
 	public float timeOut = 5f;
 	public int[] Amounts = new int[] {
 		3000,
@@ -43,6 +44,13 @@ public class IAPMenu : MonoBehaviour {
 			removeAdsButton.SetActive (GameSystem.instance.assets.ads);
 			tooltip.SetActive (false); //Not on android
 		}
+		if (this.gameObject.activeSelf) {
+			if (Input.GetKeyDown (KeyCode.Escape)) {
+				shopMenu.CashBack ();
+
+			}
+		}
+
 	}
 
 	private Dictionary<int, GameObject> asyncCache = new Dictionary<int, GameObject> ();

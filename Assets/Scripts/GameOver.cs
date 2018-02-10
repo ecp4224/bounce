@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -130,6 +130,15 @@ public class GameOver : MonoBehaviour {
 			playedAd = true;
 			videoAdButton.interactable = false;
 			AnimateGold(100);
+			BackButton.enabled = true;
+			RetryButton.enabled = true;
+			hourGlass.SetActive (false);
+		}, delegate(string error) {
+			MNPopup popup = new MNPopup ("Failed", "The video couldn't be loaded:\n" + error);
+			popup.AddAction ("Ok", () => {Debug.Log("Ok action callback");});
+			popup.AddDismissListener (() => {Debug.Log("dismiss listener");});
+			popup.Show ();
+
 			BackButton.enabled = true;
 			RetryButton.enabled = true;
 			hourGlass.SetActive (false);

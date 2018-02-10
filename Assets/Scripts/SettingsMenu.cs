@@ -15,6 +15,7 @@ public class SettingsMenu : MonoBehaviour {
 
 	public Rotate2D gear;
 
+
 	private bool IsMusicOff {
 		get {
 			return audio.musicVolume == 0f;
@@ -69,6 +70,13 @@ public class SettingsMenu : MonoBehaviour {
 		} else {
 			soundUI [0].SetActive (true);
 			soundUI [1].SetActive (false);
+		}
+
+		if (this.gameObject.activeSelf) {
+			if (Input.GetKeyDown (KeyCode.Escape)) {
+				Back ();
+
+			}
 		}
 	}
 

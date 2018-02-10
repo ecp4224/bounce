@@ -51,6 +51,12 @@ public class PortfolioBallMenu : MonoBehaviour {
 		if (achievementAlertText.text != achievementMenu.GetComponent<AchievementsMenu> ().numAchievements.ToString ()) {
 			achievementAlertText.text = achievementMenu.GetComponent<AchievementsMenu> ().numAchievements.ToString ();
 		}
+		if (this.gameObject.activeSelf) {
+			if (Input.GetKeyDown (KeyCode.Escape)) {
+				Back ();
+
+			}
+		}
 
 	}
 

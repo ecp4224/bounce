@@ -11,7 +11,7 @@ public class DailyHighscore : MonoBehaviour
     /// <summary>
     /// The highscore server URL
     /// </summary>
-	public string serverUrl {
+	public static string ServerUrl {
 		get {
 			return SyncSettings.ServerUrl;
 		}
@@ -66,6 +66,31 @@ public class DailyHighscore : MonoBehaviour
         }
     }
 
+	public static void SubmitAnnoymousScore(int score, Action<bool> callback = null) 
+	{
+		PostBackgroundJob(delegate
+			{
+				using (var client = new WebClient())
+				{
+					string toSend = score + "&0";
+					string result = client.UploadString(ServerUrl + "/api/scoreSubmit", toSend);
+
+					if (callback != null)
+					{
+						if (result != "fail")
+						{
+							bool didGetHs = bool.Parse(result);
+							callback(didGetHs);
+						}
+						else
+						{
+							callback(false);
+						}
+					}
+				}
+			});
+	}
+
     /// <summary>
     /// Submit a new score. You should provide a function to invoke when the score
     /// was successfully submitted. The function should have one bool parameter named
@@ -80,7 +105,7 @@ public class DailyHighscore : MonoBehaviour
             using (var client = new WebClient())
             {
                 string toSend = score + "&" + userId;
-                string result = client.UploadString(serverUrl + "/api/scoreSubmit", toSend);
+                string result = client.UploadString(ServerUrl + "/api/scoreSubmit", toSend);
 
                 if (callback != null)
                 {
@@ -117,7 +142,7 @@ public class DailyHighscore : MonoBehaviour
         {
             using (var client = new WebClient())
             {
-                string json = client.DownloadString(serverUrl + "/api/scores");
+                string json = client.DownloadString(ServerUrl + "/api/scores");
 
                 Wrapper data = JsonUtility.FromJson<Wrapper>(json);
 
@@ -171,7 +196,7 @@ public class DailyHighscore : MonoBehaviour
         {
             using (var client = new WebClient())
             {
-                string result = client.UploadString(serverUrl + "/api/rewards", userId.ToString());
+                string result = client.UploadString(ServerUrl + "/api/rewards", userId.ToString());
 
                 if (result != "fail")
                 {
@@ -196,13 +221,13 @@ public class DailyHighscore : MonoBehaviour
         {
             using (var client = new WebClient())
             {
-                client.UploadString(serverUrl + "/api/rewardClaim", userId.ToString());
+                client.UploadString(ServerUrl + "/api/rewardClaim", userId.ToString());
             }
         });
     }
 
 
-    private void PostBackgroundJob(Action action)
+    private static void PostBackgroundJob(Action action)
     {
         new Thread(new ThreadStart(delegate { action(); })).Start();
     }

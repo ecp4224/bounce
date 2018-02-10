@@ -110,6 +110,7 @@ public class GameManager : MonoBehaviour {
 		if (assets.highScore <= score) {
 			assets.highScore = score;
 			gameOverText.text = "HIGHSCORE!";
+			DailyHighscore.SubmitAnnoymousScore (score);
 
 			//Debug.Log ("highscore " + score);
 

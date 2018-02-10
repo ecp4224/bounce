@@ -18,46 +18,19 @@ public class ShopMenu : MonoBehaviour {
 
 	void Update(){
 
+		if (this.gameObject.activeSelf) {
+			if (Input.GetKeyDown (KeyCode.Escape)) {
+				Back ();
 
-
-		//take out later
-		if(Input.GetKeyDown(KeyCode.Space)){
-			GameSystem.instance.assets.ballPrefabs = new bool[]{ true, false, false, false, false, false, false, false, false };
-			GameSystem.instance.assets.lineColors = new bool[] {
-				true,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false,
-				false
-			};
+			}
 		}
 	}
 
 	public void Back() {
 
 		mainMenuUI.SetActive (true);
-		this.gameObject.SetActive (false);
 		cashMenuUI.SetActive (false);
+		this.gameObject.SetActive (false);
 	}
 
 	public void CashBack() {

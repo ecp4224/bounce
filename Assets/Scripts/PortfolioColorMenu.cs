@@ -36,6 +36,13 @@ public class PortfolioColorMenu : MonoBehaviour {
 		if (achievementAlertText.text != achievementMenu.GetComponent<AchievementsMenu> ().numAchievements.ToString ()) {
 			achievementAlertText.text = achievementMenu.GetComponent<AchievementsMenu> ().numAchievements.ToString ();
 		}
+
+		if (this.gameObject.activeSelf) {
+			if (Input.GetKeyDown (KeyCode.Escape)) {
+				BallMenu ();
+
+			}
+		}
 	}
 
 	public void BallMenu(){
