@@ -14,11 +14,28 @@ public class MainMenu : MonoBehaviour {
 	//public GameObject[] menuWalls;
 
 	public GameObject gear;
-
+    public GameObject alert;
 	public ThisCantExistsPls startupAd, bannerAd;
 
 	void Start(){
 		GameSystem.instance.isMenu = true;
+
+        if (GameSystem.instance.assets.facebookId > 0)
+        {
+            DailyHighscore.GenericFacebookLogin();
+        }
+
+		/*DailyHighscore.CheckReward(delegate(int trophy)
+			{
+				if (trophy != -1)
+				{
+					alert.SetActive(true);
+				}
+				else
+				{
+					alert.SetActive(false);
+				}
+			});*/
 
 		if (SyncSettings.StartAd && !GameSystem.instance.showedAds) {
 			if (!GameSystem.instance.assets.ads) {
@@ -46,7 +63,7 @@ public class MainMenu : MonoBehaviour {
 			else
 				bannerAd.LoadAd ();
 		}
-//		#endif
+        //		#endif
 	}
 
 	void Update(){

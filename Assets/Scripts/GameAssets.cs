@@ -45,6 +45,7 @@ public class GameAssets : MonoBehaviour {
 
 	//public TimeSpan giftLockout = TimeSpan.FromHours(24f);
 	public long lastOpen;
+    public long facebookId;
 	public int highScore;
 	public int money = 1000;
 	public int maxHealth = 1;
