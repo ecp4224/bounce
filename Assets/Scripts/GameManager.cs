@@ -4,169 +4,200 @@ using UnityEngine;
 using UnityEngine.UI;
 using System;
 
-public class GameManager : MonoBehaviour {
+public class GameManager : MonoBehaviour
+{
 
-	public static int health=1;
+    public static int health = 1;
 
-	//private GameObject ballPrefab;
-	//private GameObject collisionBallPrefab;
-	public Transform ballSpawnPosition;
-	//public Transform collisionTestSpawn;
-	public GameObject gameOverUI;
+    //private GameObject ballPrefab;
+    //private GameObject collisionBallPrefab;
+    public Transform ballSpawnPosition;
+    //public Transform collisionTestSpawn;
+    public GameObject gameOverUI;
 
-	public Text gameOverText;
+    public Text gameOverText;
 
-	public static GameManager instance;
-	public GameSystem system;
+    public static GameManager instance;
+    public GameSystem system;
 
-	[Obsolete("Use GameSystem instead")]
-	public GameAssets assets {
-		get {
-			return system.assets;
-		}
-	}
-	public bool ballHasSpawned = true;
+    [Obsolete("Use GameSystem instead")]
+    public GameAssets assets
+    {
+        get
+        {
+            return system.assets;
+        }
+    }
+    public bool ballHasSpawned = true;
 
-	[HideInInspector]
-	public bool gameOver = false;
+    [HideInInspector]
+    public bool gameOver = false;
 
-	public int scoreInc=1;
-	public int score = 0;
-	public int ballCount = 0;
-	public int spawnBallEvery = 10;
-	public bool isMenu;
+    public int scoreInc = 1;
+    public int score = 0;
+    public int ballCount = 0;
+    public int spawnBallEvery = 10;
+    public bool isMenu;
 
-	private int nextScoreSpawn;
+    private int nextScoreSpawn;
+    private float lastScoreChange;
 
-	//private BannerView bannerView;
+    //private BannerView bannerView;
 
-	//private int nextSpawn = 10;
-	//private int oldScore = 0;
+    //private int nextSpawn = 10;
+    //private int oldScore = 0;
 
-	void Awake() {
-		instance = this;
-	}
+    void Awake()
+    {
+        instance = this;
+    }
 
-	void Start() {
-		if (SyncSettings.InGameAd) {
-			GetComponent<ThisCantExistsPls> ().LoadAd ();
-		}
+    void Update()
+    {
+        if (Time.time - lastScoreChange >= 6f)
+        {
+            ballCount = 0;
+            SpawnBall();
+        }
+    }
 
-		nextScoreSpawn = spawnBallEvery;
+    void Start()
+    {
+        if (SyncSettings.InGameAd)
+        {
+            GetComponent<ThisCantExistsPls>().LoadAd();
+        }
 
-		health = GameSystem.instance.assets.maxHealth;
-		//Debug.Log (health);
-		system = GameSystem.instance;
-		//ballPrefab = GameSystem.instance.ballPrefab;
+        nextScoreSpawn = spawnBallEvery;
 
-		SpawnBall ();
+        health = GameSystem.instance.assets.maxHealth;
+        //Debug.Log (health);
+        system = GameSystem.instance;
+        //ballPrefab = GameSystem.instance.ballPrefab;
 
-		//TODO
-		//Instantiate (collisionBallPrefab, collisionTestSpawn.position, Quaternion.identity);	
-	}
-		
-	/// <summary>
-	/// Only invoked when the score's value change.
-	/// </summary>
-	/// <param name="oldScore">Old score.</param>
-	public void OnScoreChange() {
-		if (score >= nextScoreSpawn && score > 0) {
-			SpawnBall ();
-			nextScoreSpawn += spawnBallEvery * scoreInc;
-		}
+        SpawnBall();
 
-		//if (score % spawnBallEvery == 0 && score > 0) {
-		//	SpawnBall ();
-		//}
-	}
+        //TODO
+        //Instantiate (collisionBallPrefab, collisionTestSpawn.position, Quaternion.identity);	
+    }
 
-	public void SpawnBall() {
-		Instantiate (Shop.instance.ballPrefabs[GameSystem.instance.assets.ballIndex], ballSpawnPosition.position, Quaternion.identity);
-		//Instantiate (collisionBallPrefab, collisionTestSpawn.position, Quaternion.identity);	
-		ballCount++;
-		//ballCount++;
-	}
+    /// <summary>
+    /// Only invoked when the score's value change.
+    /// </summary>
+    /// <param name="oldScore">Old score.</param>
+    public void OnScoreChange()
+    {
+        if (score >= nextScoreSpawn && score > 0)
+        {
+            SpawnBall();
+            nextScoreSpawn += spawnBallEvery * scoreInc;
+        }
+        lastScoreChange = Time.time;
 
-	public void LoseHealth(){
+        //if (score % spawnBallEvery == 0 && score > 0) {
+        //	SpawnBall ();
+        //}
+    }
 
-		//ball will be flown off the screen;
-		ballCount--;
+    public void SpawnBall()
+    {
+        Instantiate(Shop.instance.ballPrefabs[GameSystem.instance.assets.ballIndex], ballSpawnPosition.position, Quaternion.identity);
+        //Instantiate (collisionBallPrefab, collisionTestSpawn.position, Quaternion.identity);	
+        ballCount++;
+        //ballCount++;
+    }
 
-		//health ui section
-		for (int i = HealthUI.instance.healthIcons.Length - 1; i >= 0; i--) {
-			if (HealthUI.instance.healthIcons [i].activeSelf) {
-				HealthUI.instance.healthIcons [i].SetActive (false);
-				HealthUI.instance.emptyHealthIcons [i].SetActive (true);
-				break;
-			}
-		}
-		//end health ui
+    public void LoseHealth()
+    {
 
-		DamageIndicator.instance.IndicateDamage ();
-		health--;
-		if (health < 1) {
-			EndGame ();
-		} else {
-			StartCoroutine (SpawnBall (0.5f));
-		}
-	
-	}
+        //ball will be flown off the screen;
+        ballCount--;
 
-	public void EndGame(){
+        //health ui section
+        for (int i = HealthUI.instance.healthIcons.Length - 1; i >= 0; i--)
+        {
+            if (HealthUI.instance.healthIcons[i].activeSelf)
+            {
+                HealthUI.instance.healthIcons[i].SetActive(false);
+                HealthUI.instance.emptyHealthIcons[i].SetActive(true);
+                break;
+            }
+        }
+        //end health ui
 
-		if (gameOver)
-			return;
+        DamageIndicator.instance.IndicateDamage();
+        health--;
+        if (health < 1)
+        {
+            EndGame();
+        }
+        else
+        {
+            StartCoroutine(SpawnBall(0.5f));
+        }
 
-		if (assets.highScore <= score) {
-			assets.highScore = score;
-			gameOverText.text = "HIGHSCORE!";
+    }
 
-			//Debug.Log ("highscore " + score);
+    public void EndGame()
+    {
 
-		}else
-			gameOverText.text = "GAME OVER";
-		
-		gameOver = true;
+        if (gameOver)
+            return;
 
-		DailyHighscore.SubmitScore (score);
+        if (assets.highScore <= score)
+        {
+            assets.highScore = score;
+            gameOverText.text = "HIGHSCORE!";
+            DailyHighscore.SubmitScore(score);
 
-		Score.instance.gameOverScoreText.text = Score.instance.scoreText.text;
-		Score.instance.highScoreText.text = "Best: " + GameSystem.instance.assets.highScore.ToString ();
+            //Debug.Log ("highscore " + score);
 
-		if (GameManager.instance.score >= GameSystem.instance.assets.highScore)
-			Score.instance.highScoreText.color = Color.white;
-		else
-			Score.instance.highScoreText.color = Score.instance.initCol;
-		
-		gameOverUI.SetActive (true);
-		gameOverUI.GetComponent<GameOver> ().OnGameOver ();
-		Time.timeScale = 0;
-	}
+        }
+        else
+            gameOverText.text = "GAME OVER";
 
-	public void ClashBall(GameObject ball1, GameObject ball2, FlatFX flatfx, Vector2 pos){
+        gameOver = true;
 
-		//Debug.Log ("hi");
+        Score.instance.gameOverScoreText.text = Score.instance.scoreText.text;
+        Score.instance.highScoreText.text = "Best: " + GameSystem.instance.assets.highScore.ToString();
 
-		//Particle effects for exploding
-		//flatfx.AddEffect (ball1.transform.position, 2);
+        if (GameManager.instance.score >= GameSystem.instance.assets.highScore)
+            Score.instance.highScoreText.color = Color.white;
+        else
+            Score.instance.highScoreText.color = Score.instance.initCol;
 
-		scoreInc++;
-		score += 5;
-		OnScoreChange();
-		ballCount -= 2;
+        gameOverUI.SetActive(true);
+        gameOverUI.GetComponent<GameOver>().OnGameOver();
+        Time.timeScale = 0;
+    }
 
-		if (ballCount <= 0) {
-			SpawnBall ();
-		}
-	}
+    public void ClashBall(GameObject ball1, GameObject ball2, FlatFX flatfx, Vector2 pos)
+    {
 
-	IEnumerator SpawnBall(float waitTime){
+        //Debug.Log ("hi");
 
-		yield return new WaitForSeconds (waitTime);
-		Instantiate (Shop.instance.ballPrefabs[GameSystem.instance.assets.ballIndex], ballSpawnPosition.position, Quaternion.identity);
-		ballCount++;
+        //Particle effects for exploding
+        //flatfx.AddEffect (ball1.transform.position, 2);
 
-	}
+        scoreInc++;
+        score += 5;
+        OnScoreChange();
+        ballCount -= 2;
+
+        if (ballCount <= 0)
+        {
+            SpawnBall();
+        }
+    }
+
+    IEnumerator SpawnBall(float waitTime)
+    {
+
+        yield return new WaitForSeconds(waitTime);
+        Instantiate(Shop.instance.ballPrefabs[GameSystem.instance.assets.ballIndex], ballSpawnPosition.position, Quaternion.identity);
+        ballCount++;
+
+    }
 
 
 }
