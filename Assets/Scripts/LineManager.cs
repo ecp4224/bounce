@@ -87,10 +87,18 @@ public class LineManager : MonoBehaviour {
 				activeLine.UpdateLine (drawPos);
 				GameSystem.instance.assets.linesDrawn++;
 
-				Destroy(hoverLine);
+				//Destroy(hoverLine);
 
 				activeLine = null;
-				hoveringLine = null;
+				//hoveringLine = null;
+			}
+
+			//If nothing is touching the screen
+			//and there's still a hover line
+			//even if there isn't an activeLine (??)
+			if (hoverLine != null) {
+				Destroy(hoverLine);
+				hoverLine = null;
 			}
 		}
 

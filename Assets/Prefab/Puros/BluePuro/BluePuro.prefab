@@ -231,8 +231,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rigidbody: {fileID: 50385192906536078}
-  bounceForce: 15
-  initialForce: 150
+  bounceForce: 10
+  initialForce: 120
   colors:
   - {r: 0.57254905, g: 0.69411767, b: 0.97647065, a: 1}
   - {r: 0.57254905, g: 0.69411767, b: 0.97647065, a: 1}

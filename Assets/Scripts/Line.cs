@@ -61,7 +61,7 @@ public class Line : MonoBehaviour {
 			var ball = other.gameObject.GetComponent<BouncingBall> ();
 
 			if (!GameSystem.instance.isMenu) {
-				GameManager.instance.score++;
+				GameManager.instance.score += GameManager.instance.scoreInc;
 				GameManager.instance.OnScoreChange ();
 			}
 
@@ -85,22 +85,22 @@ public class Line : MonoBehaviour {
 				//need to fix this logic to add additional ball/ball trail prefabs!!
 				//need to fix this logic to add additional ball/ball trail prefabs!!
 
-				if (GameManager.instance.score % 5 == 0) {
-					if (ball.colorIndex == 0) {
-
-						ball.colorIndex++;
+//				if (GameManager.instance.score % 5 == 0) {
+//					if (ball.colorIndex == 0) {
+//
+//						ball.colorIndex++;
+////						ball.ballTrail.endColor = Color.white;
+////						ball.ballTrail.startColor = ball.colors [ball.colorIndex];
+//						ball.ballRenderer.material = ball.rendColors [ball.colorIndex];
+//					} else if (ball.colorIndex == 1) {
+//
+//						ball.colorIndex++;
 //						ball.ballTrail.endColor = Color.white;
 //						ball.ballTrail.startColor = ball.colors [ball.colorIndex];
-						ball.ballRenderer.material = ball.rendColors [ball.colorIndex];
-					} else if (ball.colorIndex == 1) {
-
-						ball.colorIndex++;
-						ball.ballTrail.endColor = Color.white;
-						ball.ballTrail.startColor = ball.colors [ball.colorIndex];
-						ball.ballRenderer.material = ball.rendColors [ball.colorIndex];
-
-					} 
-				}
+//						ball.ballRenderer.material = ball.rendColors [ball.colorIndex];
+//
+//					} 
+//				}
 			}
 
 			//Particle effects

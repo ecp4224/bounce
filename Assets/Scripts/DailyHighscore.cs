@@ -4,6 +4,9 @@ using System.Threading;
 using System.Collections.Generic;
 using Facebook.Unity;
 using UnityEngine;
+using UnityEngine.UI;
+using AOT;
+using System.Collections;
 
 
 public class DailyHighscore : MonoBehaviour
@@ -17,8 +20,30 @@ public class DailyHighscore : MonoBehaviour
 		}
 	}
     
-    private long userId;
+	public static long UserId {get; private set;}
+	public static string AnonId {get; private set;}
+	public static string Name { get; private set; }
     public bool CanSubmit { get; private set; }
+	public Text[] nameTexts;
+	public Text[] scoresText;
+	public GameObject mainMenuUI;
+
+	private List<HighscoreUser> scores = null;
+
+	public string[] randomNames = new[] {
+		"Kevin",
+		"a",
+		"b",
+		"Roger",
+		"Boggers",
+		"Lepords",
+		"Jets",
+		"Colorful",
+		"Gay",
+		"Bad Player",
+		"Closet",
+		"Ass",
+	};
 
 	void Start() {
 		if (!FB.IsLoggedIn) {
@@ -26,11 +51,41 @@ public class DailyHighscore : MonoBehaviour
 		} else {
 			GetScores (ScoresLoaded);
 		}
+		scores = new List<HighscoreUser> ();
 	}
 
 	void ScoresLoaded (List<HighscoreUser> obj)
 	{
-		
+		scores = obj;
+	}
+
+	void Update() 
+	{
+		for (int i = 0; i < scoresText.Length; i++) {
+			HighscoreUser user;
+			if (i >= scores.Count)
+				user = null;
+			else
+				user = scores [i];
+
+			var name = nameTexts [i];
+			var score = scoresText [i];
+
+			var playerName = (user == null || string.IsNullOrEmpty (user.name) ? 
+				(user == null ? "" : "Anon")
+				: user.name);
+			var scoreText = (user == null ? "" : user.score.ToString ());
+
+			name.text = playerName;
+			score.text = scoreText;
+		}
+	}
+
+	public void Home(){
+		mainMenuUI.SetActive (true);
+		this.gameObject.SetActive (false);
+	
+	
 	}
     
     /// <summary>
@@ -44,7 +99,7 @@ public class DailyHighscore : MonoBehaviour
             return;
         }
         
-		MNP.ShowPreloader("Loading", "Logging into leaderboards..");
+		//MNP.ShowPreloader("Loading", "Logging into leaderboards..");
 
         FB.LogInWithReadPermissions (
             new List<string>(){"public_profile", "email", "user_friends"},
@@ -54,25 +109,29 @@ public class DailyHighscore : MonoBehaviour
 
     private void AuthCallback(ILoginResult result)
     {
-        if (FB.IsLoggedIn)
-        {
-            FB.API("/me?fields=id,name", HttpMethod.GET, graphResult =>
-                {
-                    userId = long.Parse(graphResult.ResultDictionary["id"].ToString());
-                    CanSubmit = true;
-					MNP.HidePreloader();
-					GetScores(ScoresLoaded);
-                });
-        }
+		if (FB.IsLoggedIn) {
+			FB.API ("/me?fields=id,name", HttpMethod.GET, graphResult => {
+				UserId = long.Parse (graphResult.ResultDictionary ["id"].ToString ());
+				Name = graphResult.ResultDictionary ["name"].ToString ();
+				CanSubmit = true;
+				//MNP.HidePreloader ();
+				GetScores (ScoresLoaded);
+			});
+		} else {
+			GetScores (ScoresLoaded);
+		}
     }
 
 	public static void SubmitAnnoymousScore(int score, Action<bool> callback = null) 
 	{
+		if (AnonId == null)
+			AnonId = SystemInfo.deviceUniqueIdentifier;
+
 		PostBackgroundJob(delegate
 			{
 				using (var client = new WebClient())
 				{
-					string toSend = score + "&0";
+					string toSend = score + "&" + AnonId;
 					string result = client.UploadString(ServerUrl + "/api/scoreSubmit", toSend);
 
 					if (callback != null)
@@ -98,13 +157,16 @@ public class DailyHighscore : MonoBehaviour
     /// </summary>
     /// <param name="score">The score to submit</param>
     /// <param name="callback">The function to call</param>
-    public void SubmitScore(int score, Action<bool> callback = null)
+    public static void SubmitScore(int score, Action<bool> callback = null)
     {
+		if (!FB.IsLoggedIn)
+			SubmitAnnoymousScore (score, callback);
+
         PostBackgroundJob(delegate
         {
             using (var client = new WebClient())
             {
-                string toSend = score + "&" + userId;
+                string toSend = score + "&" + UserId;
                 string result = client.UploadString(ServerUrl + "/api/scoreSubmit", toSend);
 
                 if (callback != null)
@@ -136,7 +198,7 @@ public class DailyHighscore : MonoBehaviour
             throw new ArgumentException("Callback cannot be null!");
         
 
-		MNP.ShowPreloader("Loading", "Grabbing the pros..");
+		//MNP.ShowPreloader("Loading", "Grabbing the pros..");
 
         PostBackgroundJob(delegate
         {
@@ -153,14 +215,14 @@ public class DailyHighscore : MonoBehaviour
                 foreach (var u in users)
                 {
                     var u1 = u;
-                    GetNameFor(u.id, s => u1.name = s);
+                    GetNameFor(u.id, s =>  u1.name = s);
                     
                     toReturn.Add(u1);
                 }
 
                 callback(toReturn);
 				
-				MNP.HidePreloader();
+				//MNP.HidePreloader();
             }
         });
     }
@@ -169,14 +231,14 @@ public class DailyHighscore : MonoBehaviour
     {
         if (callback == null)
             throw new ArgumentException("Callback cannot be null!");
-        
-        if (FB.IsLoggedIn)
-        {
-            FB.API("/" + id + "?fields=id,name", HttpMethod.GET, graphResult =>
-                {
-                    callback(graphResult.ResultDictionary["name"].ToString());
-                });
-        }
+
+		if (FB.IsLoggedIn) {
+			FB.API ("/" + id + "?fields=id,name", HttpMethod.GET, graphResult => {
+				callback (graphResult.ResultDictionary ["name"].ToString ());
+			});
+		} else {
+			callback ("Anon");
+		}
     }
 
     /// <summary>
@@ -196,7 +258,7 @@ public class DailyHighscore : MonoBehaviour
         {
             using (var client = new WebClient())
             {
-                string result = client.UploadString(ServerUrl + "/api/rewards", userId.ToString());
+                string result = client.UploadString(ServerUrl + "/api/rewards", UserId.ToString());
 
                 if (result != "fail")
                 {
@@ -221,7 +283,7 @@ public class DailyHighscore : MonoBehaviour
         {
             using (var client = new WebClient())
             {
-                client.UploadString(ServerUrl + "/api/rewardClaim", userId.ToString());
+                client.UploadString(ServerUrl + "/api/rewardClaim", UserId.ToString());
             }
         });
     }
@@ -232,9 +294,20 @@ public class DailyHighscore : MonoBehaviour
         new Thread(new ThreadStart(delegate { action(); })).Start();
     }
 
+	IEnumerator RunPostUpdate(Action _method)
+	{
+		// If RunOnMainThread() is called in a secondary thread,
+		// this coroutine will start on the secondary thread
+		// then yield until the end of the frame on the main thread
+		yield return null;
+
+		_method();
+	}
+
     /// <summary>
     /// Represents one user with a highscore
     /// </summary>
+	[Serializable]
     public class HighscoreUser
     {
         public long id;
@@ -242,6 +315,7 @@ public class DailyHighscore : MonoBehaviour
         public string name;
     }
 
+	[Serializable]
     private class Wrapper
     {
         public HighscoreUser[] data;

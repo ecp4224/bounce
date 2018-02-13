@@ -30,10 +30,13 @@ public class GameManager : MonoBehaviour {
 	[HideInInspector]
 	public bool gameOver = false;
 
+	public int scoreInc=1;
 	public int score = 0;
 	public int ballCount = 0;
 	public int spawnBallEvery = 10;
 	public bool isMenu;
+
+	private int nextScoreSpawn;
 
 	//private BannerView bannerView;
 
@@ -48,6 +51,8 @@ public class GameManager : MonoBehaviour {
 		if (SyncSettings.InGameAd) {
 			GetComponent<ThisCantExistsPls> ().LoadAd ();
 		}
+
+		nextScoreSpawn = spawnBallEvery;
 
 		health = GameSystem.instance.assets.maxHealth;
 		//Debug.Log (health);
@@ -65,9 +70,14 @@ public class GameManager : MonoBehaviour {
 	/// </summary>
 	/// <param name="oldScore">Old score.</param>
 	public void OnScoreChange() {
-		if (score % spawnBallEvery == 0 && score > 0) {
+		if (score >= nextScoreSpawn && score > 0) {
 			SpawnBall ();
+			nextScoreSpawn += spawnBallEvery * scoreInc;
 		}
+
+		//if (score % spawnBallEvery == 0 && score > 0) {
+		//	SpawnBall ();
+		//}
 	}
 
 	public void SpawnBall() {
@@ -110,7 +120,7 @@ public class GameManager : MonoBehaviour {
 		if (assets.highScore <= score) {
 			assets.highScore = score;
 			gameOverText.text = "HIGHSCORE!";
-			DailyHighscore.SubmitAnnoymousScore (score);
+			DailyHighscore.SubmitScore (score);
 
 			//Debug.Log ("highscore " + score);
 
@@ -139,7 +149,9 @@ public class GameManager : MonoBehaviour {
 		//Particle effects for exploding
 		//flatfx.AddEffect (ball1.transform.position, 2);
 
+		scoreInc++;
 		score += 5;
+		OnScoreChange();
 		ballCount -= 2;
 
 		if (ballCount <= 0) {

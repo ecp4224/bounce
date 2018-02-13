@@ -14,8 +14,8 @@ public class BouncingBall : MonoBehaviour {
 
 	public int colorIndex;
 
-	public Material[] rendColors;//for spriterenderer
-
+//	public Material[] rendColors;//for spriterenderer
+//
 	public TrailRenderer ballTrail;
 	public SpriteRenderer ballRenderer;
 
@@ -41,8 +41,7 @@ public class BouncingBall : MonoBehaviour {
 
 			//ballTrail.endColor = Color.white;
 			//ballTrail.startColor = colors [colorIndex];
-
-			ballRenderer.material = rendColors [colorIndex];
+//			ballRenderer.material = rendColors [colorIndex];
 		} else {
 			this.rigidbody.AddForce (new Vector2 (initialForce, initialForce));
 		}

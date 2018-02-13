@@ -11,7 +11,7 @@ public class SyncSettings : MonoBehaviour {
 	public int DefaultBallChance = 5;
 	public string DefaultServerUrl = "http://neptr.edkek.io:8090";
 	public string DefaultPlayStoreUrl = "https://play.google.com/store/apps/details?id=com.kpegames18.bouncy";
-	public string DefaultAppleStoreUrl = "https://play.google.com/store/apps/details?id=com.kpegames18.bouncy";
+	public string DefaultAppleStoreUrl = "itms-apps://itunes.apple.com/us/app/quick-bounce/id1343382950?mt=8";
 	public bool DefaultMenuAd = false;
 	public bool DefaultStartAd = true;
 	public bool DefaultAfterGameAd = false;
@@ -34,12 +34,13 @@ public class SyncSettings : MonoBehaviour {
 		if (instance == null) {
 			instance = this;
 			DontDestroyOnLoad (gameObject);
+			SetDefaults ();
 		} else {
 			Destroy (gameObject);
 		}
 	}
 
-	void Start () {
+	void SetDefaults() {
 		LineCost = DefaultLineCost;
 		BallCost = DefaultBallCost;
 		HealthCost = DefaultHealthCost;
@@ -51,6 +52,10 @@ public class SyncSettings : MonoBehaviour {
 		RewardAd = DefaultRewardAd;
 		AppleStoreUrl = DefaultAppleStoreUrl;
 		PlayStoreUrl = DefaultPlayStoreUrl;
+	}
+
+	void Start () {
+		
 
 		RemoteSettings.Updated += 
 			new RemoteSettings.UpdatedEventHandler(HandleRemoteUpdate);
