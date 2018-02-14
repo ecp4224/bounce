@@ -11,9 +11,12 @@ public class ThisCantExistsPls : MonoBehaviour {
 	public string iosPlacementId;
 	public string androidPlacementId;
 	public string webPlacementId;
-	public bool StartOnAwake = true;
+	public bool StartOnLoad = true;
+	public bool Played = false;
 	public AddType AdType;
-	private Action action;
+
+	private Action loaded, watchedAd;
+	private Action<string> fail;
 
 	private bool IsLoading = false;
 	private bool Canceled = false;
@@ -24,15 +27,10 @@ public class ThisCantExistsPls : MonoBehaviour {
 
 	void Awake ()
 	{
-		if (StartOnAwake) {
-			if (!GameSystem.instance.assets.ads)
-				return;
-			else
-				LoadAd ();
-		}
+		Canceled = false;
 	}
 
-	public void LoadAd(Action action = null, Action<string> fail = null) 
+	public void LoadAd(Action action = null, Action<string> fail = null, Action watchedVideo = null) 
 	{
 		#if UNITY_IOS
 		string placementId = iosPlacementId;
@@ -42,20 +40,52 @@ public class ThisCantExistsPls : MonoBehaviour {
 		string placementId = webPlacementId;
 		#endif
 
+		if (action != null)
+			this.loaded = action;
+		if (fail != null)
+			this.fail = fail;
+		if (watchedAd != null)
+			this.watchedAd = watchedAd;
+
+
+
 		switch (AdType) {	
 		case AddType.Banner:
-			LoadBanner (placementId, action, fail);
+			LoadBanner (placementId);
 			break;
 		case AddType.Fullscreen:
-			LoadFullscreen (placementId, action, fail);
+			LoadFullscreen (placementId);
 			break;
 		case AddType.RewardVideo:
-			LoadRewardVideo (placementId, action, fail);
+			LoadRewardVideo (placementId);
 			break;
 		}
 	}
 
-		private void LoadRewardVideo(string placementId, Action action = null, Action<string> fail = null) {
+		public void Play(Action watched = null) {
+		if (Played)
+			return;
+
+		if (watched != null)
+			this.watchedAd = watched;
+
+		switch (AdType) {	
+		case AddType.Banner:
+			double height = AudienceNetwork.Utility.AdUtility.convert (Screen.height);
+			this.adView.Show (height + 50);
+			Played = true;
+		break;
+		case AddType.Fullscreen:
+			this.interstitialAd.Show ();
+			Played = true;
+		break;
+		case AddType.RewardVideo:
+			this.rewardedVideoAd.Show ();
+		break;
+		}
+	}
+
+	private void LoadRewardVideo(string placementId) {
 		if (IsLoading)
 			return;
 
@@ -71,8 +101,15 @@ public class ThisCantExistsPls : MonoBehaviour {
 			if (Canceled)
 				return;	
 			Debug.Log ("RewardedVideo ad loaded.");
-			this.rewardedVideoAd.Show();
+
+			if (StartOnLoad) {
+				this.rewardedVideoAd.Show();
+			}
+
 			IsLoading = false;
+
+			if (loaded != null)
+				loaded ();
 		});
 		rewardedVideoAd.RewardedVideoAdDidFailWithError = (delegate(string error) {
 			Debug.Log ("RewardedVideo ad failed to load with error: " + error);
@@ -87,15 +124,17 @@ public class ThisCantExistsPls : MonoBehaviour {
 			Debug.Log ("RewardedVideo ad clicked.");
 		});
 		rewardedVideoAd.RewardedVideoAdComplete = delegate() {
-			if (action != null)
-				action ();
+
+			Played = true;
+			if(watchedAd!=null)
+				watchedAd();
 		};
 
 		// Initiate the request to load the ad.
 		this.rewardedVideoAd.LoadAd ();
 	}
 
-	private void LoadBanner(string placementId, Action action = null, Action<string> fail = null) {
+	private void LoadBanner(string placementId) {
 		if (IsLoading)
 			return;
 
@@ -113,10 +152,14 @@ public class ThisCantExistsPls : MonoBehaviour {
 			Debug.Log ("Ad view loaded.");
 
 			IsLoading = false;
-			double height = AudienceNetwork.Utility.AdUtility.convert(Screen.height);
-			this.adView.Show (height + 50);
-			if (action != null)
-				action();
+
+			if (StartOnLoad) {
+				double height = AudienceNetwork.Utility.AdUtility.convert(Screen.height);
+				this.adView.Show (height + 50);
+				Played = true;
+			}
+			if (loaded != null)
+				loaded();
 		});
 		adView.AdViewDidFailWithError = (delegate(string error) {
 			Debug.Log ("Ad view failed to load with error: " + error);
@@ -140,7 +183,7 @@ public class ThisCantExistsPls : MonoBehaviour {
 		Canceled = true;
 	}
 
-	private void LoadFullscreen(string placementId, Action action = null, Action<string> fail = null) {
+	private void LoadFullscreen(string placementId) {
 		if (IsLoading)
 			return;
 
@@ -159,10 +202,13 @@ public class ThisCantExistsPls : MonoBehaviour {
 
 			Debug.Log ("Interstitial ad loaded.");
 			IsLoading = false;
-			double height = AudienceNetwork.Utility.AdUtility.convert(Screen.height);
-			this.interstitialAd.Show ();
-			if (action != null)
-				action();
+			//double height = AudienceNetwork.Utility.AdUtility.convert(Screen.height);
+			if (StartOnLoad) {
+				this.interstitialAd.Show ();
+				Played = true;
+			}
+			if (loaded != null)
+				loaded();
 		});
 		interstitialAd.InterstitialAdDidFailWithError = (delegate(string error) {
 			Debug.Log ("Interstitial ad failed to load with error: " + error);

@@ -1,9 +1,10 @@
 fileFormatVersion: 2
-guid: 52e33cbdbea483643a080f5011dcd533
-timeCreated: 1518541243
+guid: 9d4a1b9dc78e04f66b87f910271873b9
+timeCreated: 1518629865
 licenseType: Free
-TextScriptImporter:
+NativeFormatImporter:
   externalObjects: {}
+  mainObjectFileID: 9100000
   userData: 
   assetBundleName: 
   assetBundleVariant: 

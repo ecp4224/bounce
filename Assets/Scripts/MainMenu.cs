@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Facebook.Unity;
 
 public class MainMenu : MonoBehaviour {
 
@@ -11,41 +12,41 @@ public class MainMenu : MonoBehaviour {
 	public GameObject iapMenuUI;
 	public GameObject portfolioMenuUI;
 	public GameObject leaderboardMenuUI;
+	public GameObject claimLeaderboardUI;
 	//public GameObject[] menuWalls;
 
 	public GameObject gear;
     public GameObject alert;
 	public ThisCantExistsPls startupAd, bannerAd;
 
+	private int trophy;
+
 	void Start(){
+
+		GameSystem.instance.assets.initScore = 0;
+		GameSystem.instance.canContinue = true;
+		
 		GameSystem.instance.isMenu = true;
 
-        if (GameSystem.instance.assets.facebookId > 0)
-        {
-            DailyHighscore.GenericFacebookLogin();
-        }
+//		if (GameSystem.instance.assets.facebookId > 0 && !FB.IsLoggedIn)
+//        {
+//			
+//            DailyHighscore.GenericFacebookLogin();
+//        }
 
-		/*DailyHighscore.CheckReward(delegate(int trophy)
+		DailyHighscore.CheckReward(delegate(int trophy)
 			{
-				if (trophy != -1)
-				{
-					alert.SetActive(true);
-				}
-				else
-				{
-					alert.SetActive(false);
-				}
-			});*/
+				this.trophy = trophy;
+			});
 
-		if (SyncSettings.StartAd && !GameSystem.instance.showedAds) {
+		if (SyncSettings.StartAd) {
 			if (!GameSystem.instance.assets.ads) {
 				return;
 			} else {
 				startupAd.LoadAd ();
-				GameSystem.instance.showedAds = true;
+				//GameSystem.instance.showedAds = true;
 			}
 		}
-
 
 //		#if UNITY_IOS
 //		if (iPhone.generation != iPhoneGeneration.iPhone4 && iPhone.generation != iPhoneGeneration.iPhone4S) {
@@ -67,6 +68,15 @@ public class MainMenu : MonoBehaviour {
 	}
 
 	void Update(){
+		if (trophy == -1)
+		{
+			alert.SetActive(false);
+		}
+		else
+		{
+			alert.SetActive(true);
+		}
+
 		if (!GameSystem.instance.assets.ads) {
 			if (noAdButton.activeSelf) {
 				noAdButton.SetActive (false);
@@ -77,7 +87,6 @@ public class MainMenu : MonoBehaviour {
 	public void Play(){
 		
 		GameSystem.instance.isMenu = false;
-		GetComponent<ThisCantExistsPls> ().CancelLoad ();
 		SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex + 1);
 	}
 
@@ -104,8 +113,14 @@ public class MainMenu : MonoBehaviour {
 	}
 
 	public void OpenLeaderboard(){
-		leaderboardMenuUI.SetActive (true);
-		this.gameObject.SetActive (false);
+		if (DailyHighscore.HasDailyReward) {
+			claimLeaderboardUI.SetActive (true);
+			this.gameObject.SetActive (false);
+		} else {
+			//else
+			leaderboardMenuUI.SetActive (true);
+			this.gameObject.SetActive (false);
+		}
 	
 	}
 }

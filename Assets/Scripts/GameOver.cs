@@ -19,19 +19,13 @@ public class GameOver : MonoBehaviour {
 	private bool playedAd = false;
 
 	public ThisCantExistsPls GameoverAdPlacement;
-	public ThisCantExistsPls RewardAdPlacement;
+	//public ThisCantExistsPls RewardAdPlacement;
 	public int ratePointSeperation = 150;
 	public Button BackButton;
 	public Button RetryButton;
 	public GameObject hourGlass;
 
 	void Start() {
-		if (SyncSettings.AfterGameAd) {
-			if (!GameSystem.instance.assets.ads)
-				return;
-			else
-				GameoverAdPlacement.LoadAd ();
-		}
 
 		if (!SyncSettings.RewardAd)
 		{
@@ -41,7 +35,7 @@ public class GameOver : MonoBehaviour {
 		{
 			videoAdButton.interactable = true;
 		}
-
+		
 		if (!GameSystem.instance.assets.rated) {
 			if (GameSystem.instance.assets.totalScore - GameSystem.instance.assets.ratedLastAsked > ratePointSeperation) 
 			{
@@ -64,7 +58,16 @@ public class GameOver : MonoBehaviour {
 					GameSystem.instance.assets.ratedLastAsked = GameSystem.instance.assets.totalScore;
 				});
 				rateUs.Show ();
+
+				return;
 			}
+		}
+
+		if (SyncSettings.AfterGameAd) {
+			if (!GameSystem.instance.assets.ads)
+				return;
+			else
+				GameoverAdPlacement.LoadAd ();
 		}
 	}
 
@@ -106,45 +109,23 @@ public class GameOver : MonoBehaviour {
 	}
 
 	public void Retry() {
-		SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex);
 		Time.timeScale = 1;
+		GameSystem.instance.canContinue = true;
+		if(GameSystem.instance.assets.initScore>0)
+			GameSystem.instance.assets.initScore = 0;
+		SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex);
+
 
 	}
 
 	public void Menu() {
 		GameSystem.instance.isMenu = true;
-		SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex - 1);
 		Time.timeScale = 1;
+		GameSystem.instance.canContinue = true;
+		if(GameSystem.instance.assets.initScore>0)
+			GameSystem.instance.assets.initScore = 0;
+		SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex - 1);
 	}
-
-	public void WatchAd() {
-
-		if (playedAd)
-			return;
-
-		BackButton.enabled = false;
-		RetryButton.enabled = false;
-		hourGlass.SetActive (true);
-
-		RewardAdPlacement.LoadAd (delegate {
-			playedAd = true;
-			videoAdButton.interactable = false;
-			AnimateGold(100);
-			BackButton.enabled = true;
-			RetryButton.enabled = true;
-			hourGlass.SetActive (false);
-		}, delegate(string error) {
-			MNPopup popup = new MNPopup ("Failed", "The video couldn't be loaded:\n" + error);
-			popup.AddAction ("Ok", () => {Debug.Log("Ok action callback");});
-			popup.AddDismissListener (() => {Debug.Log("dismiss listener");});
-			popup.Show ();
-
-			BackButton.enabled = true;
-			RetryButton.enabled = true;
-			hourGlass.SetActive (false);
-		});
-	}
-
 
 	public void Close() {
 		var oldscore = GameObject.FindGameObjectWithTag ("GM").GetComponent<GameManager> ().score;

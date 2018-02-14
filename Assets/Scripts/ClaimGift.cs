@@ -62,7 +62,7 @@ public class ClaimGift : MonoBehaviour {
 			if (GameSystem.instance.assets.purosOwned == 9) {
 
 
-				int prng = (int)Random.Range (100, 1000);
+				int prng = (int)Random.Range (100, 300);
 				GameSystem.instance.assets.money += prng;
 				AudioManager.instance.PlaySound (AudioManager.instance.buyItem, Camera.main.transform.position);
 
@@ -107,7 +107,7 @@ public class ClaimGift : MonoBehaviour {
 			} else {
 				Debug.Log ("got money");
 
-				int prng = (int)Random.Range (100, 1000);
+				int prng = (int)Random.Range (100, 300);
 				GameSystem.instance.assets.money += prng;
 				AudioManager.instance.PlaySound (AudioManager.instance.buyItem, Camera.main.transform.position);
 

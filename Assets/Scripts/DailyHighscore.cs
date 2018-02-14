@@ -44,6 +44,7 @@ public class DailyHighscore : MonoBehaviour
 	public Text[] scoresText;
     public Text lastPlaceText;
 	public GameObject mainMenuUI;
+	public GameObject leaderboardNotifcationIcon;
 
 	private List<HighscoreUser> scores = null;
 
@@ -52,19 +53,28 @@ public class DailyHighscore : MonoBehaviour
 			FacebookLogin ();
 		} else {
 			GetScores (ScoresLoaded, UserId);
+			GetUser (UserLoaded);
 		}
 		scores = new List<HighscoreUser> ();
 
-        if (HasDailyReward)
-        {
-            //TODO Give reward
-            ClaimReward();
-        }
+		if (HasDailyReward) {
+			//TODO Give reward
+			leaderboardNotifcationIcon.SetActive (true);
+			ClaimReward ();
+		} else {
+			if(!leaderboardNotifcationIcon.activeSelf)
+				leaderboardNotifcationIcon.SetActive (true);
+		}
 	}
 
 	void ScoresLoaded (List<HighscoreUser> obj)
 	{
 		scores = obj;
+	}
+
+	void UserLoaded(HighscoreUser user)
+	{
+
 	}
 
 	void Update() 
@@ -80,8 +90,9 @@ public class DailyHighscore : MonoBehaviour
 			var score = scoresText [i];
 
 			var playerName = (user == null || string.IsNullOrEmpty (user.name) ? 
-				(user == null ? "" : "Anon")
+				(user == null ? "" : "Loading..")
 				: (user.id == UserId ? "You" : user.name));
+			
 			var scoreText = (user == null ? "" : string.Format("{0:n0}", user.score));
 
 			name.text = playerName;
@@ -160,6 +171,7 @@ public class DailyHighscore : MonoBehaviour
 				Name = graphResult.ResultDictionary ["name"].ToString ();
 				//MNP.HidePreloader ();
 				GetScores (ScoresLoaded, UserId);
+				GetUser(UserLoaded);
 			});
 		} else {
 			GetScores (ScoresLoaded);
@@ -183,6 +195,7 @@ public class DailyHighscore : MonoBehaviour
 						if (result != "fail")
 						{
 							bool didGetHs = bool.Parse(result);
+
 
 							callback(didGetHs);
 						}
@@ -281,9 +294,12 @@ public class DailyHighscore : MonoBehaviour
 			callback ("Anon");
 
 		if (FB.IsLoggedIn) {
+		UnityMainThreadDispatcher.Instance ().Enqueue (delegate {
 			FB.API ("/" + id + "?fields=id,name", HttpMethod.GET, graphResult => {
 				callback (graphResult.ResultDictionary ["name"].ToString ());
 			});
+		});
+
 		} else {
 			callback ("Anon");
 		}
@@ -321,6 +337,30 @@ public class DailyHighscore : MonoBehaviour
             }
         });
     }
+
+	public static void GetUser(Action<HighscoreUser> callback) 
+	{
+		if (callback == null)
+			throw new ArgumentException("Callback cannot be null!");
+
+		PostBackgroundJob(delegate
+			{
+				using (var client = new WebClient())
+				{
+					string result = client.UploadString(ServerUrl + "/api/user", UserId.ToString());
+
+					if (result != "fail")
+					{
+						var user = JsonUtility.FromJson<HighscoreUser>(result);
+						callback(user);
+					}
+					else
+					{
+						callback(null);
+					}
+				}
+			});
+	}
     
     /// <summary>
     /// Tell the server that the user has claimed today's reward. If the user has no reward then
@@ -328,8 +368,12 @@ public class DailyHighscore : MonoBehaviour
     /// </summary>
     public static void ClaimReward()
     {
+
+
         if (!HasDailyReward)
             return;
+
+
 
         PostBackgroundJob(delegate
         {
@@ -346,16 +390,6 @@ public class DailyHighscore : MonoBehaviour
         new Thread(new ThreadStart(delegate { action(); })).Start();
     }
 
-	IEnumerator RunPostUpdate(Action _method)
-	{
-		// If RunOnMainThread() is called in a secondary thread,
-		// this coroutine will start on the secondary thread
-		// then yield until the end of the frame on the main thread
-		yield return null;
-
-		_method();
-	}
-
     /// <summary>
     /// Represents one user with a highscore
     /// </summary>
@@ -366,6 +400,10 @@ public class DailyHighscore : MonoBehaviour
         public int score;
         public string name;
         public int placement;
+		public int allTimeFirst;
+		public int allTimeSecond;
+		public int allTimeThird;
+		public int allTimeForth;
     }
 
 	[Serializable]

@@ -1,7 +1,11 @@
 fileFormatVersion: 2
-guid: 9b40c690963584a79a18a0d5f30745a1
-timeCreated: 1514442046
-licenseType: Pro
+guid: 74b6437211134329b45d323d768682ac
+labels:
+- gvh
+- gvh_teditor
+- gvh_v1.2.12.0
+timeCreated: 1518132397
+licenseType: Free
 PluginImporter:
   externalObjects: {}
   serializedVersion: 2
@@ -11,11 +15,6 @@ PluginImporter:
   isOverridable: 0
   platformData:
   - first:
-      Android: Android
-    second:
-      enabled: 1
-      settings: {}
-  - first:
       Any: 
     second:
       enabled: 0
@@ -23,9 +22,15 @@ PluginImporter:
   - first:
       Editor: Editor
     second:
-      enabled: 0
+      enabled: 1
       settings:
         DefaultValueInitialized: true
+  - first:
+      Windows Store Apps: WindowsStoreApps
+    second:
+      enabled: 0
+      settings:
+        CPU: AnyCPU
   userData: 
   assetBundleName: 
   assetBundleVariant: 

@@ -38,6 +38,16 @@ public class GameAssets : MonoBehaviour {
 			return TimeSpan.FromSeconds (giftTimeout);
 		}
 	}
+	public bool ShouldTryRewardLoad {
+		get {
+			DateTime time = DateTime.Now;
+			DateTime lastTry = new DateTime (this.lastRewardFail);
+
+			TimeSpan timeSinceLastFail = time - lastTry;
+
+			return timeSinceLastFail > TimeSpan.FromSeconds (GameSystem.instance.rewardAdRetry);
+		}
+	}
 	public int giftTimeout = 24 * 60 * 60 * 60;
 
 	public bool rated = false;
@@ -55,6 +65,8 @@ public class GameAssets : MonoBehaviour {
 	public int giftsOpened;
 	public int purosOwned;
 	public int linesOwned;
+	public long lastRewardFail;
+	public int initScore = 0;
 	public bool ads = false;
 	public bool[] ballPrefabs = { true, false, false, false, false, false, false, false, false };
 	public bool[] lineColors = {
@@ -108,10 +120,18 @@ public class GameAssets : MonoBehaviour {
 		//highScorePath = Application.persistentDataPath + "/highscore.json";
 		//LoadHighscore ();
 		saverLoader = GetComponent<EzSaverLoader> ();
+
+		if (saverLoader == null)
+			return;
+		
 		saverLoader.Load ();
 	}
 
 	void Start() {
+		
+		if (saverLoader == null)
+			return;
+		
 		saveTime = Time.time + saveTimeout;
 		saverLoader.Load ();
 	}
@@ -121,8 +141,12 @@ public class GameAssets : MonoBehaviour {
 
 		if (GameSystem.instance.isMenu || GameManager.instance.gameOver) {
 			if (Time.time >= saveTime) {
+				
+				if (saverLoader == null)
+					return;
+				
 				saverLoader.Save ();
-				AchievementManager.instance.SaveAssets ();
+				//AchievementManager.instance.SaveAssets ();
 				saveTime = Time.time + saveTimeout;
 			}
 		}

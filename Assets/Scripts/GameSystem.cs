@@ -9,11 +9,13 @@ public class GameSystem : MonoBehaviour {
 	//or "static" objects
 	public Purchaser iap;
 	public GameAssets assets;
+	public float rewardAdRetry = 45 * 60; //45 minutes * 60 seconds
+
+	public bool canContinue;
 
 	public bool isMenu = true;
 	public bool showedAds = false;
 
-	[HideInInspector]
 	//public GameObject ballPrefab;
 	//TODO Remove
 

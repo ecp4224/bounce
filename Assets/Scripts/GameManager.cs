@@ -14,6 +14,10 @@ public class GameManager : MonoBehaviour
     public Transform ballSpawnPosition;
     //public Transform collisionTestSpawn;
     public GameObject gameOverUI;
+	public GameObject continueUI;
+	public bool isContinueReady = false;
+	public ThisCantExistsPls RewardVideo;
+	public ThisCantExistsPls BannerAd;
 
     public Text gameOverText;
 
@@ -35,9 +39,11 @@ public class GameManager : MonoBehaviour
 
     public int scoreInc = 1;
     public int score = 0;
+	//public int initScore =0;
     public int ballCount = 0;
     public int spawnBallEvery = 10;
     public bool isMenu;
+
 
     private int nextScoreSpawn;
     private float lastScoreChange;
@@ -49,24 +55,22 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
+		score = GameSystem.instance.assets.initScore;
         instance = this;
+		lastScoreChange = Time.time;
     }
-
-    void Update()
-    {
-        if (Time.time - lastScoreChange >= 6f)
-        {
-            ballCount = 0;
-            SpawnBall();
-        }
-    }
+  
 
     void Start()
     {
         if (SyncSettings.InGameAd)
         {
-            GetComponent<ThisCantExistsPls>().LoadAd();
+			BannerAd.LoadAd();
         }
+
+		if (SyncSettings.RewardAd && GameSystem.instance.assets.ShouldTryRewardLoad) {
+			RewardVideo.LoadAd (ContinueReady, ContinueFail, null);
+		}
 
         nextScoreSpawn = spawnBallEvery;
 
@@ -80,6 +84,27 @@ public class GameManager : MonoBehaviour
         //TODO
         //Instantiate (collisionBallPrefab, collisionTestSpawn.position, Quaternion.identity);	
     }
+
+	void ContinueFail (string obj)
+	{
+		Debug.Log (obj);
+		GameSystem.instance.assets.lastRewardFail = DateTime.Now.Ticks;
+	}
+
+	void ContinueReady ()
+	{
+		isContinueReady = true;
+	}
+
+	void Update()
+	{
+		if (Time.time - lastScoreChange >= 6f)
+		{
+			ballCount = 0;
+			lastScoreChange = Time.time;
+			SpawnBall();
+		}
+	}
 
     /// <summary>
     /// Only invoked when the score's value change.
@@ -101,7 +126,8 @@ public class GameManager : MonoBehaviour
 
     public void SpawnBall()
     {
-        Instantiate(Shop.instance.ballPrefabs[GameSystem.instance.assets.ballIndex], ballSpawnPosition.position, Quaternion.identity);
+		//Debug.Log ("SpawnBall");
+		Instantiate (Shop.instance.ballPrefabs [GameSystem.instance.assets.ballIndex], ballSpawnPosition.position, Quaternion.identity);
         //Instantiate (collisionBallPrefab, collisionTestSpawn.position, Quaternion.identity);	
         ballCount++;
         //ballCount++;
@@ -156,7 +182,7 @@ public class GameManager : MonoBehaviour
         else
             gameOverText.text = "GAME OVER";
 
-        gameOver = true;
+        //gameOver = true;
 
         Score.instance.gameOverScoreText.text = Score.instance.scoreText.text;
         Score.instance.highScoreText.text = "Best: " + GameSystem.instance.assets.highScore.ToString();
@@ -166,8 +192,16 @@ public class GameManager : MonoBehaviour
         else
             Score.instance.highScoreText.color = Score.instance.initCol;
 
-        gameOverUI.SetActive(true);
-        gameOverUI.GetComponent<GameOver>().OnGameOver();
+		if (GameSystem.instance.canContinue && SyncSettings.RewardAd && isContinueReady) {
+			continueUI.SetActive (true);
+			GameSystem.instance.canContinue = false;
+		} else {
+			GameManager.instance.gameOver = true;
+			gameOverUI.SetActive (true);
+			gameOverUI.GetComponent<GameOver> ().OnGameOver ();
+			//GameSystem.instance.assets.canContinue = true;
+		}
+        //gameOverUI.GetComponent<GameOver>().OnGameOver();
         Time.timeScale = 0;
     }
 

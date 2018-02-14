@@ -19,8 +19,6 @@ public class PortfolioBallMenu : MonoBehaviour {
 	public GameObject achievementAlertUI;
 	public Text achievementAlertText;
 
-
-
 	public static PortfolioBallMenu instance;
 
 

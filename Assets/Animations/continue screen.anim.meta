@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dcd3e62af8d278d4e9dc2ee3c1f5d0c6
-folderAsset: yes
-timeCreated: 1518558770
+guid: 5c0b67ac0ed52476fa0729bf22f0fdba
+timeCreated: 1518629864
 licenseType: Free
-DefaultImporter:
+NativeFormatImporter:
   externalObjects: {}
+  mainObjectFileID: 7400000
   userData: 
   assetBundleName: 
   assetBundleVariant: 
