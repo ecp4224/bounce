@@ -385,7 +385,7 @@ public class DailyHighscore : MonoBehaviour
     }
 
 
-    private static void PostBackgroundJob(Action action)
+	public static void PostBackgroundJob(Action action)
     {
         new Thread(new ThreadStart(delegate { action(); })).Start();
     }

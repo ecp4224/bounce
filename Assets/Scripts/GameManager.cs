@@ -68,11 +68,13 @@ public class GameManager : MonoBehaviour
 			BannerAd.LoadAd();
         }
 
-		if (SyncSettings.RewardAd && GameSystem.instance.assets.ShouldTryRewardLoad) {
-			RewardVideo.LoadAd (ContinueReady, ContinueFail, null);
-		}
+		DailyHighscore.PostBackgroundJob (delegate {
+			if (SyncSettings.RewardAd && GameSystem.instance.assets.ShouldTryRewardLoad && GameSystem.instance.canContinue) {
+				RewardVideo.LoadAd (ContinueReady, ContinueFail, null);
+			}
+		});
 
-        nextScoreSpawn = spawnBallEvery;
+		nextScoreSpawn = spawnBallEvery + score;
 
         health = GameSystem.instance.assets.maxHealth;
         //Debug.Log (health);
