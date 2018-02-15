@@ -63,7 +63,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        if (SyncSettings.InGameAd)
+		if (SyncSettings.InGameAd && GameSystem.instance.assets.ads)
         {
 			BannerAd.LoadAd();
         }
