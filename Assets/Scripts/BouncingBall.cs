@@ -23,7 +23,9 @@ public class BouncingBall : MonoBehaviour
     public SpriteRenderer ballRenderer;
 
     bool shouldUpdate;
-    bool isDed = false;
+    
+    [HideInInspector]
+    public bool isDed = false;
 
     public FlatFX flatfx;
     public bool isMenu
@@ -83,9 +85,11 @@ public class BouncingBall : MonoBehaviour
                     //			var screenPos = Camera.main.WorldToScreenPoint (this.transform.position);
                     //
                     //			GlobalThings.Particles.AddEffect (screenPos, 1);
-                    GameManager.instance.LoseHealth();
+                    //GameManager.instance.LoseHealth();
                     //Debug.Log (GameManager.health);
-                    isDed = true;
+                    //isDed = true;
+                    
+                    GameManager.instance.HitWall(this);
                     return;
                 }
             }
@@ -107,8 +111,6 @@ public class BouncingBall : MonoBehaviour
         //WHEN WORLDS COLLIDE
         if (other.CompareTag("Ball"))
         {
-
-
             if (other != null)
             {
                 var ball = other.GetComponent<BouncingBall>();
@@ -125,7 +127,7 @@ public class BouncingBall : MonoBehaviour
 
                 if (!isDed && !isMenu)
                 {
-                    GameManager.instance.ClashBall(this.gameObject, other.gameObject, flatfx, this.transform.position);
+                    GameManager.instance.ClashBall(this, ball);
                 }
                 else if (isMenu && !isDed)
                 {
@@ -134,8 +136,6 @@ public class BouncingBall : MonoBehaviour
 
                 isDed = true;
                 ball.isDed = true;
-
-
             }
         }
     }

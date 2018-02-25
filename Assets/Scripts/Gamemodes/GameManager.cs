@@ -45,15 +45,15 @@ public class GameManager : MonoBehaviour
     public bool isMenu;
 
 
-    private int nextScoreSpawn;
-    private float lastScoreChange;
+    protected int nextScoreSpawn;
+    protected float lastScoreChange;
 
     //private BannerView bannerView;
 
     //private int nextSpawn = 10;
     //private int oldScore = 0;
 
-    void Awake()
+	public virtual void Awake()
     {
 		score = GameSystem.instance.assets.initScore;
         instance = this;
@@ -61,7 +61,7 @@ public class GameManager : MonoBehaviour
     }
   
 
-    void Start()
+	public virtual void Start()
     {
 		if (SyncSettings.InGameAd && GameSystem.instance.assets.ads)
         {
@@ -98,7 +98,7 @@ public class GameManager : MonoBehaviour
 		isContinueReady = true;
 	}
 
-	void Update()
+	public virtual void Update()
 	{
 		if (Time.time - lastScoreChange >= 6f)
 		{
@@ -112,7 +112,7 @@ public class GameManager : MonoBehaviour
     /// Only invoked when the score's value change.
     /// </summary>
     /// <param name="oldScore">Old score.</param>
-    public void OnScoreChange()
+    public virtual void OnScoreChange()
     {
         if (score >= nextScoreSpawn && score > 0)
         {
@@ -126,7 +126,7 @@ public class GameManager : MonoBehaviour
         //}
     }
 
-    public void SpawnBall()
+    public virtual void SpawnBall()
     {
 		//Debug.Log ("SpawnBall");
 		Instantiate (Shop.instance.ballPrefabs [GameSystem.instance.assets.ballIndex], ballSpawnPosition.position, Quaternion.identity);
@@ -135,7 +135,7 @@ public class GameManager : MonoBehaviour
         //ballCount++;
     }
 
-    public void LoseHealth()
+    public virtual void LoseHealth()
     {
 
         //ball will be flown off the screen;
@@ -166,7 +166,7 @@ public class GameManager : MonoBehaviour
 
     }
 
-    public void EndGame()
+    public virtual void EndGame()
     {
 
         if (gameOver)
@@ -207,7 +207,52 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0;
     }
 
-    public void ClashBall(GameObject ball1, GameObject ball2, FlatFX flatfx, Vector2 pos)
+	public virtual void HitWall(BouncingBall ball)
+	{
+		LoseHealth();
+		//Debug.Log (GameManager.health);
+		ball.isDed = true;
+	}
+
+	public virtual void HitLine(BouncingBall ball, Line line)
+	{
+
+		if (!GameSystem.instance.isMenu)
+		{
+			GameManager.instance.score += GameManager.instance.scoreInc;
+			GameManager.instance.OnScoreChange();
+		}
+
+		Vector2 dir = ball.rigidbody.velocity;
+		line.isDed = true;
+
+		//destroy line
+		Destroy(line.gameObject, 0.1f);
+
+		if (GameManager.instance != null)
+		{
+			if (ball.colorIndex <= 1)
+			{
+				//Force management
+				if (GameManager.instance.score % 5 == 0)
+				{
+					var newForce = new Vector2(ball.bounceForce * dir.x, ball.bounceForce * dir.y);
+					ball.rigidbody.AddForce(newForce);
+				}
+			}
+		}
+
+		//Particle effects
+		ball.flatfx.settings[1].start.innerColor = ball.colors[ball.colorIndex];
+		ball.flatfx.settings[1].start.outerColor = ball.colors[ball.colorIndex];
+
+		ball.flatfx.settings[1].end.innerColor = ball.endColors[ball.colorIndex];
+		ball.flatfx.settings[1].end.outerColor = ball.endColors[ball.colorIndex];
+
+		ball.flatfx.AddEffect(ball.transform.position, 1);
+	}
+
+    public virtual void ClashBall(BouncingBall ball, BouncingBall ball2)
     {
 
         //Debug.Log ("hi");
@@ -226,7 +271,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    IEnumerator SpawnBall(float waitTime)
+	public virtual IEnumerator SpawnBall(float waitTime)
     {
 
         yield return new WaitForSeconds(waitTime);

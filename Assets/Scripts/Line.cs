@@ -16,7 +16,8 @@ public class Line : MonoBehaviour
     [HideInInspector]
     public Vector2 endPos;
 
-    private bool isDed;
+    [HideInInspector]
+    public bool isDed;
 
     public void UpdateLine(Vector2 mousePos)
     {
@@ -67,64 +68,7 @@ public class Line : MonoBehaviour
                 return;
 
             var ball = other.gameObject.GetComponent<BouncingBall>();
-
-            if (!GameSystem.instance.isMenu)
-            {
-                GameManager.instance.score += GameManager.instance.scoreInc;
-                GameManager.instance.OnScoreChange();
-            }
-
-            Vector2 dir = ball.rigidbody.velocity;
-            isDed = true;
-
-            //destroy line
-            Destroy(this.gameObject, 0.1f);
-
-            if (GameManager.instance != null)
-            {
-                if (ball.colorIndex <= 1)
-                {
-                    //Force management
-                    if (GameManager.instance.score % 5 == 0)
-                    {
-                        var newForce = new Vector2(ball.bounceForce * dir.x, ball.bounceForce * dir.y);
-                        ball.rigidbody.AddForce(newForce);
-                    }
-                }
-
-                //ball and trail color
-                //need to fix this logic to add additional ball/ball trail prefabs!!
-                //need to fix this logic to add additional ball/ball trail prefabs!!
-                //need to fix this logic to add additional ball/ball trail prefabs!!
-
-                //				if (GameManager.instance.score % 5 == 0) {
-                //					if (ball.colorIndex == 0) {
-                //
-                //						ball.colorIndex++;
-                ////						ball.ballTrail.endColor = Color.white;
-                ////						ball.ballTrail.startColor = ball.colors [ball.colorIndex];
-                //						ball.ballRenderer.material = ball.rendColors [ball.colorIndex];
-                //					} else if (ball.colorIndex == 1) {
-                //
-                //						ball.colorIndex++;
-                //						ball.ballTrail.endColor = Color.white;
-                //						ball.ballTrail.startColor = ball.colors [ball.colorIndex];
-                //						ball.ballRenderer.material = ball.rendColors [ball.colorIndex];
-                //
-                //					} 
-                //				}
-            }
-
-            //Particle effects
-            ball.flatfx.settings[1].start.innerColor = ball.colors[ball.colorIndex];
-            ball.flatfx.settings[1].start.outerColor = ball.colors[ball.colorIndex];
-
-            ball.flatfx.settings[1].end.innerColor = ball.endColors[ball.colorIndex];
-            ball.flatfx.settings[1].end.outerColor = ball.endColors[ball.colorIndex];
-
-            ball.flatfx.AddEffect(ball.transform.position, 1);
-
-
+            GameManager.instance.HitLine(ball, this);
         }
     }
 }

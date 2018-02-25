@@ -124,7 +124,7 @@ public class GameOver : MonoBehaviour {
 		GameSystem.instance.canContinue = true;
 		if(GameSystem.instance.assets.initScore>0)
 			GameSystem.instance.assets.initScore = 0;
-		SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex - 1);
+		SceneManager.LoadScene (0);
 	}
 
 	public void Close() {

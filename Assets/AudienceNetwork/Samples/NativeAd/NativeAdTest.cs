@@ -27,6 +27,10 @@ public class NativeAdTest : MonoBehaviour
         callToAction;
     public Button callToActionButton;
 
+    [Header("Ad Choices:")]
+    [SerializeField]
+    private AdChoices adChoices;
+
     void Awake ()
     {
         this.Log ("Native ad ready to load.");
@@ -40,6 +44,9 @@ public class NativeAdTest : MonoBehaviour
         }
         if (nativeAd != null && nativeAd.IconImage != null) {
             iconImage.sprite = nativeAd.IconImage;
+        }
+        if (nativeAd != null && nativeAd.AdChoicesImage != null) {
+            adChoices.SetNativeAd(nativeAd);
         }
     }
 
@@ -70,6 +77,7 @@ public class NativeAdTest : MonoBehaviour
             // Use helper methods to load images from native ad URLs
             StartCoroutine (nativeAd.LoadIconImage (nativeAd.IconImageURL));
             StartCoroutine (nativeAd.LoadCoverImage (nativeAd.CoverImageURL));
+            StartCoroutine (nativeAd.LoadAdChoicesImage (nativeAd.AdChoicesImageURL));
             Debug.Log ("Images loaded.");
             title.text = nativeAd.Title;
             socialContext.text = nativeAd.SocialContext;

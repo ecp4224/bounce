@@ -13,6 +13,8 @@ public class MainMenu : MonoBehaviour {
 	public GameObject portfolioMenuUI;
 	public GameObject leaderboardMenuUI;
 	public GameObject claimLeaderboardUI;
+
+	public GameObject gameModeUI;
 	//public GameObject[] menuWalls;
 
 	public GameObject gear;
@@ -85,9 +87,10 @@ public class MainMenu : MonoBehaviour {
 	}
 
 	public void Play(){
-		
-		GameSystem.instance.isMenu = false;
-		SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex + 1);
+		gameModeUI.SetActive(true);
+		this.gameObject.SetActive(false);
+//GameSystem.instance.isMenu = false;
+		//SceneManager.LoadScene (SceneManager.GetActiveScene ().buildIndex + 1);
 	}
 
 	public void OpenShop() {
